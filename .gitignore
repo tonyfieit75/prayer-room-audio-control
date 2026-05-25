@@ -1,0 +1,12 @@
+# Local OS/editor noise
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# Local logs and temporary outputs
+*.log
+tmp/
+.tmp/
+
+# Optional local machine overrides
+*.local.ps1

@@ -1,0 +1,15 @@
+[
+  {
+    "trigger": "Start Prayer Room",
+    "command": "C:\\Users\\4J5518897\\Documents\\New project\\prayer-room-audio-control\\Start-PrayerRoom.bat",
+    "ground": "foreground",
+    "voice": "start prayer room"
+  },
+  {
+    "trigger": "Stop Prayer Room",
+    "command": "C:\\Users\\4J5518897\\Documents\\New project\\prayer-room-audio-control\\Stop-PrayerRoom.bat",
+    "ground": "foreground",
+    "voice": "stop prayer room"
+  }
+]
+
