@@ -75,6 +75,24 @@ Use only a few commands at first:
 
 Do not use Alexa for live mute/unmute until the basic system has been tested several times. Manual mute buttons in Voicemeeter or a Stream Deck are safer for live audio.
 
+## Virtual Moderator Commands
+
+For Le Cri Du Soir, Alexa can also act as a simple virtual moderator by triggering local scripts that play spoken announcements into the WhatsApp call.
+
+Recommended phrases:
+
+```text
+Alexa, begin worship
+Alexa, begin meditation
+Alexa, begin group prayer
+Alexa, end group prayer
+Alexa, closing prayer
+```
+
+These commands should not attempt to control WhatsApp directly. They should trigger Windows scripts that play clear instructions through Voicemeeter so members hear them inside the call.
+
+See `virtual-moderator-testing-plan.md` for the testing plan.
+
 ## Home Assistant Upgrade
 
 Use Home Assistant if you want one phrase to also control:

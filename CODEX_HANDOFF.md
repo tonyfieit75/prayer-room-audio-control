@@ -107,6 +107,40 @@ Stop-PrayerRoom.bat
 
 Do not use Alexa for live mute/unmute until the basic audio routing has been tested several times.
 
+## Alexa Virtual Moderator Testing
+
+The project now includes:
+
+- `alexa/virtual-moderator-testing-plan.md`
+
+The design is:
+
+```text
+Alexa command
+  -> TRIGGERcmd
+  -> Windows script
+  -> play spoken announcement through Voicemeeter
+  -> WhatsApp members hear the instruction
+```
+
+Alexa should not try to directly mute WhatsApp members. It should provide structure:
+
+- begin worship
+- begin meditation
+- begin group prayer
+- end group prayer
+- closing prayer
+
+Next implementation on the real audio computer should create test scripts such as:
+
+- `Begin-Worship.bat`
+- `Begin-Meditation.bat`
+- `Begin-GroupPrayer.bat`
+- `End-GroupPrayer.bat`
+- `Begin-ClosingPrayer.bat`
+
+First test can use Windows text-to-speech announcements before recording polished audio prompts.
+
 ## Codex Continuation Prompt
 
 When opening this project on another computer, tell Codex:
@@ -114,4 +148,3 @@ When opening this project on another computer, tell Codex:
 ```text
 Read CODEX_HANDOFF.md and continue this prayer-room-audio-control project from the current machine.
 ```
-
