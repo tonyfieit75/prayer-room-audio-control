@@ -31,26 +31,46 @@ function Start-IfExists {
     return $true
 }
 
+function Quote-ArgumentValue {
+    param([string] $Value)
+
+    '"' + ($Value -replace '"', '\"') + '"'
+}
+
 Write-Host "Starting Prayer Room Audio Control..." -ForegroundColor Cyan
+
+Write-Host "Closing stale OBS/WhatsApp processes for a clean start..." -ForegroundColor Cyan
+Get-Process -Name "obs64","WhatsApp.Root","WhatsApp" -ErrorAction SilentlyContinue | Stop-Process -Force
+Start-Sleep -Seconds 2
 
 Start-IfExists "Voicemeeter Potato" $PrayerRoomConfig.VoicemeeterPath | Out-Null
 Start-Sleep -Seconds 4
 
+Write-Host "Applying saved Prayer Room Voicemeeter routing..." -ForegroundColor Cyan
+& "$PSScriptRoot\Apply-Voicemeeter-PrayerRoom.ps1"
+Start-Sleep -Seconds 1
+
+Write-Host "Applying Windows WhatsApp communication audio defaults..." -ForegroundColor Cyan
+& "$PSScriptRoot\Set-PrayerRoomWindowsAudioDefaults.ps1"
+Start-Sleep -Seconds 1
+
 $obsArgs = @()
+
+$obsArgs += "--disable-shutdown-check"
 
 if (-not [string]::IsNullOrWhiteSpace($PrayerRoomConfig.ObsProfile)) {
     $obsArgs += "--profile"
-    $obsArgs += $PrayerRoomConfig.ObsProfile
+    $obsArgs += Quote-ArgumentValue $PrayerRoomConfig.ObsProfile
 }
 
 if (-not [string]::IsNullOrWhiteSpace($PrayerRoomConfig.ObsCollection)) {
     $obsArgs += "--collection"
-    $obsArgs += $PrayerRoomConfig.ObsCollection
+    $obsArgs += Quote-ArgumentValue $PrayerRoomConfig.ObsCollection
 }
 
 if (-not [string]::IsNullOrWhiteSpace($PrayerRoomConfig.ObsScene)) {
     $obsArgs += "--scene"
-    $obsArgs += $PrayerRoomConfig.ObsScene
+    $obsArgs += Quote-ArgumentValue $PrayerRoomConfig.ObsScene
 }
 
 if ($PrayerRoomConfig.StartRecording) {
@@ -85,3 +105,4 @@ Write-Host "- In Voicemeeter, confirm WhatsApp callers are routed to A1 and B1 o
 Write-Host "- Confirm WhatsApp callers are NOT routed to B2."
 Write-Host "- Keep SM58 to A1 off or very low."
 Write-Host "- Start with the Fosi amplifier low, then raise slowly."
+& "$PSScriptRoot\Show-PrayerRoomLegend.ps1"

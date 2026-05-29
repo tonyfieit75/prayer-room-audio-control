@@ -26,15 +26,107 @@ Recommended buses:
 | B1 | OBS recording mix |
 | B2 | WhatsApp microphone send |
 
+## Voicemeeter Strip Legend
+
+The green vertical "Fader Gain" text is only the volume fader label. Use the numbered strip labels instead:
+
+| Strip | Label | Meaning | Safe routing |
+| --- | --- | --- | --- |
+| Stereo Input 1 | `1 MIC -> OBS+WA` | SM58 microphone | `B1` on, `B2` on, `A1` off |
+| Stereo Input 2 | `2 CALLER -> ROOM+OBS` | WhatsApp caller from Cable A | `A1` on, `B1` on, `B2` off |
+| Stereo Input 3 | `3 MUSIC -> ALL` | VLC/music from Cable B | `A1` on, `B1` on, `B2` on |
+| Virtual Input 1 | `6 PC AUDIO -> ROOM+OBS` | Normal computer audio | `A1` on, `B1` on, `B2` off |
+
 Recommended routing:
 
 | Source | A1 Room | B1 OBS | B2 WhatsApp |
 | --- | --- | --- | --- |
 | SM58 mic | Off or very low | On | On |
 | Music/intro | On | On | Optional |
-| WhatsApp callers | On | On | Off |
+| WhatsApp callers through Cable A | On | On | Off |
 
 The safest live-room setting is: ceiling speakers play remote WhatsApp callers and music, but the SM58 is not loudly amplified through the ceiling speakers.
+
+## Current Working WhatsApp Routing
+
+The tested Windows WhatsApp setup uses VB-Audio Cable A for caller audio:
+
+- WhatsApp microphone/input: `Voicemeeter Out B2`
+- WhatsApp speaker/output: `CABLE-A Input (VB-Audio Cable A)`
+- Voicemeeter `Stereo Input 1`: SM58/Focusrite mic, `A1` off, `B1` on, `B2` on
+- Voicemeeter `Stereo Input 2`: `CABLE-A Output (VB-Audio Cable A)`, `A1` on, `B1` on, `B2` off
+- Voicemeeter `Stereo Input 3`: `CABLE-B Output (VB-Audio Cable B)`, `A1` on, `B1` on, `B2` on for music
+- Voicemeeter `A1` hardware output: `Speakers (Focusrite USB Audio)`
+
+OBS uses `C:\Users\tonyf\Downloads\presenter 2.jpg` as the presenter/welcome image in the `Prayer Room` scene.
+
+The OBS `Voicemeeter B1 Recording Mix` source is saved with Force Mono enabled so a one-channel SM58 input records centered and clearer. The SM58 Voicemeeter strip is saved at `+9 dB` gain for stronger OBS recordings.
+
+## Crash / Shutdown Recovery
+
+If the computer restarts or OBS opens in recovery mode, use:
+
+```powershell
+Start-PrayerRoom.bat
+```
+
+The launcher starts Voicemeeter, reapplies the saved Prayer Room routing, then starts OBS and WhatsApp. OBS is launched with shutdown-check bypass and the saved `Prayer Room` profile/scene.
+
+The launcher also sets Windows communication defaults before opening WhatsApp:
+
+- Communication speaker: `CABLE-A Input (VB-Audio Cable A)`
+- Communication microphone: `Voicemeeter Out B2 (VB-Audio Voicemeeter VAIO)`
+
+This is intentional. If WhatsApp resets to `Default Communications Device`, it still lands on the Prayer Room routing.
+
+At startup, the launcher closes stale OBS and WhatsApp processes before reopening them. This prevents duplicate OBS windows and keeps WhatsApp from holding an old audio session.
+
+Do not rely on Voicemeeter reopening by itself after a crash or reboot. Always use `Start-PrayerRoom.bat` so the routing is restored:
+
+- `Stereo Input 1`: SM58, `A1` off, `B1/B2` on
+- `Stereo Input 2`: Cable A caller audio, `A1/B1` on, `B2` off
+- Built-in Voicemeeter recorder/cassette: no room or WhatsApp send routes
+
+The routing script waits for the Voicemeeter Remote API to be fully ready and verifies the critical routes after applying them.
+
+Desktop shortcuts are installed for the service computer:
+
+- `START Prayer Room`: start apps and restore routing
+- `FIX Prayer Room Routing`: reapply Voicemeeter routing if the screen looks wrong
+- `STOP Prayer Room`: close OBS/WhatsApp helpers
+- `PRE-SERVICE Announcements`: play the 30/20/10/start announcements on the 8:00 PM Central schedule
+- `TEST Announcements`: play all announcement files now
+
+## Music And Announcements
+
+Use Cable B for music:
+
+- Use the `START Music to WhatsApp` desktop shortcut to open VLC with output forced to `CABLE-B Input (VB-Audio Cable B)`.
+- Manual fallback in VLC: `Audio` > `Audio Device` > `CABLE-B Input (VB-Audio Cable B)`
+- Voicemeeter `Stereo Input 3`: `CABLE-B Output (VB-Audio Cable B)`
+- `Stereo Input 3` routes: `A1` on, `B1` on, `B2` on
+
+This lets the room, OBS, and WhatsApp callers hear music. Keep WhatsApp caller audio on Cable A with `B2` off.
+
+Pre-recorded announcement files live in `announcements`. Use `PRE-SERVICE Announcements` to play:
+
+- 30 minutes before service
+- 20 minutes before service
+- 10 minutes before service
+- Service starting now
+
+The generated announcement text is French:
+
+- `Bonjour Le Cri du Soir. Le service de priere commencera dans trente minutes.`
+- `Bonjour Le Cri du Soir. Le service de priere commencera dans vingt minutes.`
+- `Bonjour Le Cri du Soir. Le service de priere commencera dans dix minutes.`
+- `Bonjour Le Cri du Soir. Le service de priere commence maintenant.`
+
+On the service computer, plugged-in Windows power settings were set to:
+
+- Sleep after: never
+- Hibernate after: never
+- Turn off display after: never
 
 ## Folder Contents
 

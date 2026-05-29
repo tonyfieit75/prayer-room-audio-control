@@ -3,10 +3,19 @@ $ErrorActionPreference = "Stop"
 $scripts = @(
     "Install-OBS-PrayerRoom.ps1",
     "Apply-Voicemeeter-PrayerRoom.ps1",
+    "Set-PrayerRoomWindowsAudioDefaults.ps1",
     "Install-PrayerRoom-Automation.ps1",
     "Start-PrayerRoom.ps1",
     "Check-PrayerRoom.ps1",
     "Stop-PrayerRoom.ps1"
+    "New-PrayerRoomAnnouncements.ps1"
+    "Play-PrayerRoomAnnouncement.ps1"
+    "Release-VoicemeeterRecorder.ps1"
+    "Start-PreServiceAnnouncements.ps1"
+    "Start-MusicToWhatsApp.ps1"
+    "Create-PrayerRoom-DesktopShortcuts.ps1"
+    "Debug-VoicemeeterState.ps1"
+    "Show-PrayerRoomLegend.ps1"
 )
 
 foreach ($script in $scripts) {

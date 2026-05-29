@@ -62,6 +62,54 @@ On the target audio computer, `Check-PrayerRoom.bat` reported:
 
 This is acceptable. The startup script is configured to launch the Microsoft Store WhatsApp app.
 
+On this machine on May 25, 2026:
+
+- `scripts/Test-ScriptSyntax.ps1` passed.
+- `scripts/Check-PrayerRoom.ps1` found Voicemeeter Potato and OBS Studio.
+- `scripts/Install-PrayerRoom-Automation.ps1` installed the OBS `Prayer Room` profile and scene collection.
+- OBS recording output was configured for `C:\Users\tonyf\Videos\Prayer Room Recordings`.
+- OBS audio source was bound to `Voicemeeter Out B1`.
+- Voicemeeter safe routing was applied successfully through `VoicemeeterRemote64.dll`.
+- `scripts/Start-PrayerRoom.ps1` was updated to bypass the OBS shutdown-check prompt and quote OBS profile/collection/scene arguments.
+- Relaunch verification showed OBS running as `Profile: Prayer Room - Scenes: Prayer Room`.
+
+On this machine on May 26, 2026, the final working live-call routing used VB-Audio Cable A:
+
+- WhatsApp microphone/input: `Voicemeeter Out B2`.
+- WhatsApp speaker/output: `CABLE-A Input (VB-Audio Cable A)`.
+- Voicemeeter `Stereo Input 1`: SM58 / Focusrite mic, `A1` off, `B1` on, `B2` on.
+- Voicemeeter `Stereo Input 2`: `CABLE-A Output (VB-Audio Cable A)`, `A1` on, `B1` on, `B2` off.
+- Voicemeeter `Stereo Input 3`: `CABLE-B Output (VB-Audio Cable B)`, `A1` on, `B1` on, `B2` on for music.
+- Voicemeeter `A1` hardware output: `Speakers (Focusrite USB Audio)`.
+- Focusrite Control outputs were set to playback-only routing:
+  - Monitor Output 1: `Playback 1`
+  - Monitor Output 2: `Playback 2`
+  - Line Output 3: `Playback 1`
+  - Line Output 4: `Playback 2`
+- OBS recordings contain audio; Windows Media Player may fail with "audio playback device is currently in use". VLC played the OBS `.mkv` recordings correctly.
+- OBS presenter/welcome image configured from `C:\Users\tonyf\Downloads\presenter 2.jpg`.
+- OBS `Voicemeeter B1 Recording Mix` is saved with Force Mono enabled so the SM58 records centered instead of sounding weak/unclear from a one-channel stereo input. The SM58 Voicemeeter strip is saved at `+9 dB` gain for stronger OBS recordings.
+- If the computer shuts down/crashes, restart from the project folder with `Start-PrayerRoom.bat`; it now starts Voicemeeter, reapplies the saved Cable A routing, then launches OBS/WhatsApp. OBS is launched with shutdown-check bypass so it should not stop on Safe Mode.
+- The Voicemeeter apply script was fixed to wait for a full Remote API login (`VBVMR_Login() == 0`) and to use accepted route parameter names such as `Strip(0).B1`. It now verifies the critical SM58/Cable A routes after applying them.
+- Voicemeeter strip labels now include numbered routing purposes so the green vertical "Fader Gain" text is not mistaken for the source label:
+  - `1 MIC -> OBS+WA`
+  - `2 CALLER -> ROOM+OBS`
+  - `3 MUSIC -> ALL`
+  - `6 PC AUDIO -> ROOM+OBS`
+  The saved reference is `docs/voicemeeter-strip-legend.md`, and `Show-PrayerRoomLegend.ps1` prints it whenever routing is applied.
+- VLC music can now be launched with `Start-Music-To-WhatsApp.bat` / `START Music to WhatsApp`. It forces VLC to `CABLE-B Input (VB-Audio Cable B)` using endpoint `{0.0.0.00000000}.{57183EF6-A67B-4FA0-ABE5-E939ACEAFF06}` so `3 MUSIC -> ALL` receives the music.
+- Pre-service announcement generator now creates French WAV files and prefers an installed French Windows TTS voice when available.
+- `Start-PrayerRoom.ps1` now runs `Set-PrayerRoomWindowsAudioDefaults.ps1` before opening WhatsApp. This sets Windows communication speaker to `CABLE-A Input` and communication microphone to `Voicemeeter Out B2`, so WhatsApp can reset to `Default Communications Device` without breaking call audio.
+- `Start-PrayerRoom.ps1` now force-closes stale `obs64`, `WhatsApp.Root`, and `WhatsApp` processes before reopening the system, preventing duplicate OBS processes and stale WhatsApp audio sessions.
+- Desktop shortcuts were created:
+  - `START Prayer Room`
+  - `FIX Prayer Room Routing`
+  - `STOP Prayer Room`
+  - `PRE-SERVICE Announcements`
+  - `TEST Announcements`
+- Pre-recorded announcement WAV files live in `announcements`. `Start-PreService-Announcements.bat` schedules 30/20/10/start announcements for 8:00 PM local/Central service time.
+- Plugged-in Windows power settings were set to never sleep, never hibernate, and never turn off the display.
+
 ## What Has Been Automated
 
 The workspace contains scripts to:
@@ -86,7 +134,8 @@ Start-PrayerRoom.bat
 Then verify manually in Voicemeeter:
 
 - A1 hardware output is the Focusrite Scarlett output feeding the Fosi amplifier.
-- Strip 0 is the SM58/Focusrite mic.
+- Strip 0 / Stereo Input 1 is the SM58/Focusrite mic.
+- Strip 1 / Stereo Input 2 is `CABLE-A Output (VB-Audio Cable A)` for WhatsApp caller audio.
 - WhatsApp caller audio is not routed to B2.
 - SM58 is not loudly routed to A1 ceiling speakers.
 

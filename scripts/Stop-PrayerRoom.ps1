@@ -4,6 +4,7 @@ Write-Host "Stopping Prayer Room session helpers..." -ForegroundColor Cyan
 
 $processNames = @(
     "obs64",
+    "WhatsApp.Root",
     "WhatsApp"
 )
 
@@ -14,7 +15,8 @@ foreach ($name in $processNames) {
         $process.CloseMainWindow() | Out-Null
         Start-Sleep -Seconds 2
         if (-not $process.HasExited) {
-            Write-Warning "$($process.ProcessName) is still running. Close it manually if needed."
+            Write-Warning "$($process.ProcessName) is still running. Forcing it closed."
+            $process | Stop-Process -Force
         }
     }
 }

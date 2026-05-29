@@ -1,0 +1,64 @@
+$ErrorActionPreference = "Stop"
+
+$dllPath = "C:\Program Files (x86)\VB\Voicemeeter\VoicemeeterRemote64.dll"
+
+$signature = @"
+using System;
+using System.Runtime.InteropServices;
+
+public static class VmDebugRemote {
+    [DllImport(@"$dllPath", CallingConvention = CallingConvention.StdCall)]
+    public static extern int VBVMR_Login();
+
+    [DllImport(@"$dllPath", CallingConvention = CallingConvention.StdCall)]
+    public static extern int VBVMR_Logout();
+
+    [DllImport(@"$dllPath", CallingConvention = CallingConvention.StdCall, CharSet = CharSet.Ansi)]
+    public static extern int VBVMR_GetParameterFloat(string paramName, out float value);
+}
+"@
+
+Add-Type -TypeDefinition $signature
+
+$login = [VmDebugRemote]::VBVMR_Login()
+Write-Host "Login result: $login"
+if ($login -lt 0) {
+    throw "Could not connect to Voicemeeter Remote API. Code: $login"
+}
+
+try {
+    $parameters = @(
+        "Strip(0).A1",
+        "Strip(0).B1",
+        "Strip(0).B2",
+        "Strip(0).Mono",
+        "Strip(0).Gain",
+        "Strip(1).A1",
+        "Strip(1).B1",
+        "Strip(1).B2",
+        "Strip(2).A1",
+        "Strip(2).B1",
+        "Strip(2).B2",
+        "Strip(2).Gain",
+        "Strip(5).A1",
+        "Strip(5).B1",
+        "Strip(5).B2",
+        "Recorder.A1",
+        "Recorder.B1",
+        "Recorder.B2",
+        "Bus[0].Gain"
+    )
+
+    $parameters | ForEach-Object {
+        $parameter = $_
+        $value = [float] 0
+        $result = [VmDebugRemote]::VBVMR_GetParameterFloat($parameter, [ref] $value)
+        [PSCustomObject]@{
+            Parameter = $parameter
+            Result = $result
+            Value = $value
+        }
+    } | Format-Table -AutoSize
+} finally {
+    [VmDebugRemote]::VBVMR_Logout() | Out-Null
+}

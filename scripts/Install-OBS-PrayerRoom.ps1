@@ -109,8 +109,12 @@ PeakMeterType=0
 Set-Content -LiteralPath (Join-Path $profileDir "basic.ini") -Value $basicIni -Encoding UTF8
 
 $sceneUuid = New-GuidString
+$presenterUuid = New-GuidString
 $audioUuid = New-GuidString
 $textUuid = New-GuidString
+
+$hasPresenterImage = -not [string]::IsNullOrWhiteSpace($PrayerRoomConfig.PresenterImagePath) -and
+    (Test-Path -LiteralPath $PrayerRoomConfig.PresenterImagePath)
 
 $sceneCollection = [ordered]@{
     current_scene = "Prayer Room"
@@ -125,9 +129,35 @@ $sceneCollection = [ordered]@{
             id = "scene"
             versioned_id = "scene"
             settings = [ordered]@{
-                id_counter = 2
+                id_counter = 3
                 custom_size = $false
                 items = @(
+                    [ordered]@{
+                        name = "Presenter Welcome Image"
+                        source_uuid = $presenterUuid
+                        visible = $hasPresenterImage
+                        locked = $false
+                        rot = 0.0
+                        align = 5
+                        bounds_type = 0
+                        bounds_align = 0
+                        bounds_crop = $false
+                        crop_left = 0
+                        crop_top = 0
+                        crop_right = 0
+                        crop_bottom = 0
+                        id = 1
+                        group_item_backup = $false
+                        pos = @{ x = 130.0; y = 0.0 }
+                        scale = @{ x = 1.253; y = 1.253 }
+                        bounds = @{ x = 0.0; y = 0.0 }
+                        scale_filter = "lanczos"
+                        blend_method = "default"
+                        blend_type = "normal"
+                        show_transition = @{ duration = 0 }
+                        hide_transition = @{ duration = 0 }
+                        private_settings = @{}
+                    },
                     [ordered]@{
                         name = "Voicemeeter B1 Recording Mix"
                         source_uuid = $audioUuid
@@ -142,7 +172,7 @@ $sceneCollection = [ordered]@{
                         crop_top = 0
                         crop_right = 0
                         crop_bottom = 0
-                        id = 1
+                        id = 2
                         group_item_backup = $false
                         pos = @{ x = 0.0; y = 0.0 }
                         scale = @{ x = 1.0; y = 1.0 }
@@ -157,7 +187,7 @@ $sceneCollection = [ordered]@{
                     [ordered]@{
                         name = "Prayer Room Label"
                         source_uuid = $textUuid
-                        visible = $true
+                        visible = -not $hasPresenterImage
                         locked = $false
                         rot = 0.0
                         align = 5
@@ -168,7 +198,7 @@ $sceneCollection = [ordered]@{
                         crop_top = 0
                         crop_right = 0
                         crop_bottom = 0
-                        id = 2
+                        id = 3
                         group_item_backup = $false
                         pos = @{ x = 60.0; y = 60.0 }
                         scale = @{ x = 1.0; y = 1.0 }
@@ -197,6 +227,26 @@ $sceneCollection = [ordered]@{
         },
         [ordered]@{
             prev_ver = 520093699
+            name = "Presenter Welcome Image"
+            uuid = $presenterUuid
+            id = "image_source"
+            versioned_id = "image_source"
+            settings = @{ file = $PrayerRoomConfig.PresenterImagePath }
+            mixers = 0
+            sync = 0
+            flags = 0
+            volume = 1.0
+            balance = 0.5
+            enabled = $hasPresenterImage
+            muted = $false
+            hotkeys = @{}
+            deinterlace_mode = 0
+            deinterlace_field_order = 0
+            monitoring_type = 0
+            private_settings = @{}
+        },
+        [ordered]@{
+            prev_ver = 520093699
             name = "Voicemeeter B1 Recording Mix"
             uuid = $audioUuid
             id = "wasapi_input_capture"
@@ -204,7 +254,7 @@ $sceneCollection = [ordered]@{
             settings = @{ device_id = $b1DeviceId }
             mixers = 1
             sync = 0
-            flags = 0
+            flags = 2
             volume = 1.0
             balance = 0.5
             enabled = $true
