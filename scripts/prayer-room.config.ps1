@@ -41,6 +41,8 @@ $PrayerRoomConfig = @{
     # "WDM: Speakers (Focusrite USB Audio)"
     VoicemeeterMicDevice = "Analogue 1 + 2 (Focusrite USB Audio)"
     VoicemeeterA1Device  = "Speakers (Focusrite USB Audio)"
+    MicStripGain = 9
+    MicStripComp = 2.0
 
     # WhatsApp caller audio return path. WhatsApp speaker/output should be set to
     # "CABLE-A Input (VB-Audio Cable A)", then Voicemeeter listens to this device.

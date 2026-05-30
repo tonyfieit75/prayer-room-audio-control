@@ -141,7 +141,9 @@ try {
     Set-VmFloat "Strip(0).B2" 1
     Set-VmFloat "Strip(0).B3" 0
     Set-VmFloat "Strip(0).Mono" 1
-    Set-VmFloat "Strip(0).Gain" 9
+    Set-VmFloat "Strip(0).Gain" $PrayerRoomConfig.MicStripGain
+    Set-VmFloat "Strip(0).Comp" $PrayerRoomConfig.MicStripComp
+    Set-VmFloat "Strip(0).Gate" 0
     Set-VmFloat "Strip(0).Mute" 0
 
     # WhatsApp caller audio returns through Cable A on the second hardware strip.
