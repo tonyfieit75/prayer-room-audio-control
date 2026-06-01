@@ -52,6 +52,7 @@ $PrayerRoomConfig = @{
     # then Voicemeeter listens to this device and sends music to room, OBS, and WhatsApp.
     VoicemeeterMusicDevice = "CABLE-B Output (VB-Audio Cable B)"
     MusicStripGain = -12
+    WeekendMeditationFolder = Join-Path $PSScriptRoot "..\programs\weekend-meditation"
 
     AnnouncementFolder = "$PSScriptRoot\..\announcements"
 }

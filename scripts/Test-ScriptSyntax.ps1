@@ -13,6 +13,7 @@ $scripts = @(
     "Release-VoicemeeterRecorder.ps1"
     "Start-PreServiceAnnouncements.ps1"
     "Start-MusicToWhatsApp.ps1"
+    "Start-WeekendMeditation.ps1"
     "Create-PrayerRoom-DesktopShortcuts.ps1"
     "Debug-VoicemeeterState.ps1"
     "Show-PrayerRoomLegend.ps1"

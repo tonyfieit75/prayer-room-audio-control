@@ -95,6 +95,7 @@ Desktop shortcuts are installed for the service computer:
 - `FIX Prayer Room Routing`: reapply Voicemeeter routing if the screen looks wrong
 - `STOP Prayer Room`: close OBS/WhatsApp helpers
 - `PRE-SERVICE Announcements`: play the 30/20/10/start announcements on the 8:00 PM Central schedule
+- `START Weekend Meditation`: play the Saturday/Sunday ordered meditation program
 - `TEST Announcements`: play all announcement files now
 
 ## Music And Announcements
@@ -107,6 +108,15 @@ Use Cable B for music:
 - `Stereo Input 3` routes: `A1` on, `B1` on, `B2` on
 
 This lets the room, OBS, and WhatsApp callers hear music. Keep WhatsApp caller audio on Cable A with `B2` off.
+
+For Saturday/Sunday guided programs, put the tracks in `programs/weekend-meditation` and name them in order:
+
+- `01-opening-music.mp3`
+- `02-meditation-30min.mp3`
+- `03-transition-music.mp3`
+- `04-prayer-close.mp3`
+
+Then run `Start-Weekend-Meditation.bat` or the `START Weekend Meditation` desktop shortcut. The script builds an ordered VLC playlist, sends it to Cable B, and restores Prayer Room routing after VLC exits.
 
 Pre-recorded announcement files live in `announcements`. Use `PRE-SERVICE Announcements` to play:
 
@@ -131,6 +141,7 @@ On the service computer, plugged-in Windows power settings were set to:
 ## Folder Contents
 
 - `scripts/Start-PrayerRoom.ps1` opens Voicemeeter, OBS, and WhatsApp.
+- `scripts/Start-WeekendMeditation.ps1` plays the ordered weekend meditation playlist through Cable B.
 - `scripts/Install-PrayerRoom-Automation.ps1` installs the OBS profile/scene and applies safe Voicemeeter routing.
 - `scripts/Stop-PrayerRoom.ps1` stops OBS recording if configured and closes the session apps.
 - `scripts/Check-PrayerRoom.ps1` checks whether key programs are found.

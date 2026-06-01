@@ -31,6 +31,11 @@ $shortcuts = @(
         Description = "Start VLC with output forced to CABLE-B for WhatsApp music"
     },
     @{
+        Name = "START Weekend Meditation.lnk"
+        Target = Join-Path $projectRoot "Start-Weekend-Meditation.bat"
+        Description = "Play the ordered weekend meditation program through CABLE-B"
+    },
+    @{
         Name = "TEST Announcements.lnk"
         Target = Join-Path $projectRoot "Test-PreService-Announcements.bat"
         Description = "Play all Prayer Room announcements now for testing"
