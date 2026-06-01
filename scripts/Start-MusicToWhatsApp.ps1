@@ -1,5 +1,6 @@
 param(
-    [string] $Path = ""
+    [string] $Path = "",
+    [switch] $NoRecoverAfterExit
 )
 
 $ErrorActionPreference = "Stop"
@@ -17,7 +18,8 @@ if ([string]::IsNullOrWhiteSpace($musicTarget)) {
 $vlcArgs = @(
     "--aout=mmdevice",
     "--mmdevice-audio-device=$($PrayerRoomConfig.VlcMusicOutputDeviceId)",
-    "--volume=220"
+    "--volume=220",
+    "--play-and-exit"
 )
 
 if (-not [string]::IsNullOrWhiteSpace($musicTarget)) {
@@ -27,8 +29,17 @@ if (-not [string]::IsNullOrWhiteSpace($musicTarget)) {
     $vlcArgs += $musicTarget
 }
 
-Start-Process -FilePath $PrayerRoomConfig.VlcPath -ArgumentList $vlcArgs
+$vlc = Start-Process -FilePath $PrayerRoomConfig.VlcPath -ArgumentList $vlcArgs -PassThru
 
 Write-Host "Started VLC for Prayer Room music." -ForegroundColor Green
 Write-Host "VLC output forced to: $($PrayerRoomConfig.VlcMusicOutputDeviceName)"
 Write-Host "Voicemeeter strip to watch: 3 MUSIC -> ALL"
+
+if (-not $NoRecoverAfterExit) {
+    Write-Host "When VLC exits, Prayer Room routing will be restored automatically."
+    Wait-Process -Id $vlc.Id
+    Start-Sleep -Seconds 1
+    Write-Host "VLC ended. Restoring Prayer Room routing..." -ForegroundColor Cyan
+    & "$PSScriptRoot\Apply-Voicemeeter-PrayerRoom.ps1"
+    & "$PSScriptRoot\Set-PrayerRoomWindowsAudioDefaults.ps1"
+}

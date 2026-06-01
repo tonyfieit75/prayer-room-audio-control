@@ -29,7 +29,7 @@ $PrayerRoomConfig = @{
     WhatsAppMicDeviceId = "{0.0.1.00000000}.{A46A3309-A3D5-43F3-B10D-55C16C6D6A32}"
 
     # Optional OBS presenter/welcome image.
-    PresenterImagePath = "C:\Users\tonyf\Downloads\presenter 2.jpg"
+    PresenterImagePath = Join-Path $PSScriptRoot "..\assets\presenter-le-cri-du-soir.png"
 
     # Optional Voicemeeter preset path. Voicemeeter may still require manual load
     # depending on installed version and command-line support.

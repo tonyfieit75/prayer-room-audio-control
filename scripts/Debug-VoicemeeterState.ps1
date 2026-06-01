@@ -13,6 +13,9 @@ public static class VmDebugRemote {
     [DllImport(@"$dllPath", CallingConvention = CallingConvention.StdCall)]
     public static extern int VBVMR_Logout();
 
+    [DllImport(@"$dllPath", CallingConvention = CallingConvention.StdCall)]
+    public static extern int VBVMR_IsParametersDirty();
+
     [DllImport(@"$dllPath", CallingConvention = CallingConvention.StdCall, CharSet = CharSet.Ansi)]
     public static extern int VBVMR_GetParameterFloat(string paramName, out float value);
 }
@@ -27,6 +30,9 @@ if ($login -lt 0) {
 }
 
 try {
+    [VmDebugRemote]::VBVMR_IsParametersDirty() | Out-Null
+    Start-Sleep -Milliseconds 250
+
     $parameters = @(
         "Strip(0).A1",
         "Strip(0).B1",

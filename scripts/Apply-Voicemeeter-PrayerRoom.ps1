@@ -20,6 +20,9 @@ public static class VmRemote {
     [DllImport(@"$dllPath", CallingConvention = CallingConvention.StdCall)]
     public static extern int VBVMR_RunVoicemeeter(Int64 type);
 
+    [DllImport(@"$dllPath", CallingConvention = CallingConvention.StdCall)]
+    public static extern int VBVMR_IsParametersDirty();
+
     [DllImport(@"$dllPath", CallingConvention = CallingConvention.StdCall, CharSet = CharSet.Ansi)]
     public static extern int VBVMR_SetParameterFloat(string paramName, float value);
 
@@ -50,6 +53,16 @@ function Set-VmString {
     $result = [VmRemote]::VBVMR_SetParameterStringA($Name, $Value)
     if ($result -lt 0) {
         Write-Warning "Voicemeeter rejected $Name = '$Value' with code $result"
+    }
+}
+
+function Sync-VmParameters {
+    for ($attempt = 1; $attempt -le 10; $attempt++) {
+        $dirty = [VmRemote]::VBVMR_IsParametersDirty()
+        if ($dirty -eq 0) {
+            return
+        }
+        Start-Sleep -Milliseconds 250
     }
 }
 
@@ -214,6 +227,18 @@ try {
     Set-VmFloat "Bus(5).Mute" 0
     Set-VmFloat "Bus(6).Gain" 0
     Set-VmFloat "Bus(6).Mute" 0
+    Sync-VmParameters
+
+    # Re-apply the values that affect post-media recovery. Voicemeeter can report
+    # success before the value is visible to other apps, so these are set after a
+    # sync pass as well.
+    Set-VmFloat "Strip(0).Gain" $PrayerRoomConfig.MicStripGain
+    Set-VmFloat "Strip(0).Comp" $PrayerRoomConfig.MicStripComp
+    Set-VmFloat "Strip(2).Gain" $PrayerRoomConfig.MusicStripGain
+    Set-VmFloat "Recorder.A1" 0
+    Set-VmFloat "Recorder.B1" 1
+    Set-VmFloat "Recorder.B2" 0
+    Sync-VmParameters
 
     @(
         "Strip(0).A1=0;Strip(0).A2=0;Strip(0).A3=0;Strip(0).A4=0;Strip(0).A5=0;Strip(0).B1=1;Strip(0).B2=1;Strip(0).B3=0;",
@@ -228,15 +253,21 @@ try {
     }
 
     Start-Sleep -Milliseconds 500
+    Sync-VmParameters
 
     Assert-VmFloat "Strip(0).A1" 0
     Assert-VmFloat "Strip(0).B1" 1
     Assert-VmFloat "Strip(0).B2" 1
+    Assert-VmFloat "Strip(0).Gain" $PrayerRoomConfig.MicStripGain
     Assert-VmFloat "Strip(1).A1" 1
     Assert-VmFloat "Strip(1).B1" 1
     Assert-VmFloat "Strip(1).B2" 0
     Assert-VmFloat "Strip(2).A1" 1
     Assert-VmFloat "Strip(2).B1" 1
+    Assert-VmFloat "Strip(2).Gain" $PrayerRoomConfig.MusicStripGain
+    Assert-VmFloat "Recorder.A1" 0
+    Assert-VmFloat "Recorder.B1" 1
+    Assert-VmFloat "Recorder.B2" 0
 
     Write-Host "Voicemeeter routing applied." -ForegroundColor Green
     Write-Host "Manual check: WhatsApp caller audio must not be routed to B2."
