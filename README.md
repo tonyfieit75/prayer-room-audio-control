@@ -25,6 +25,7 @@ Recommended buses:
 | A1 | Room speakers through Focusrite Output 1/2 |
 | B1 | OBS recording mix |
 | B2 | WhatsApp microphone send |
+| B3 | SM58 mic-only backup for REAPER |
 
 ## Voicemeeter Strip Legend
 
@@ -32,18 +33,18 @@ The green vertical "Fader Gain" text is only the volume fader label. Use the num
 
 | Strip | Label | Meaning | Safe routing |
 | --- | --- | --- | --- |
-| Stereo Input 1 | `1 MIC -> OBS+WA` | SM58 microphone | `B1` on, `B2` on, `A1` off |
-| Stereo Input 2 | `2 CALLER -> ROOM+OBS` | WhatsApp caller from Cable A | `A1` on, `B1` on, `B2` off |
-| Stereo Input 3 | `3 MUSIC -> ALL` | VLC/music from Cable B | `A1` on, `B1` on, `B2` on |
-| Virtual Input 1 | `6 PC AUDIO -> ROOM+OBS` | Normal computer audio | `A1` on, `B1` on, `B2` off |
+| Stereo Input 1 | `1 MIC -> OBS+WA` | SM58 microphone | `B1` on, `B2` on, `B3` on, `A1` off |
+| Stereo Input 2 | `2 CALLER -> ROOM+OBS` | WhatsApp caller from Cable A | `A1` on, `B1` on, `B2` off, `B3` off |
+| Stereo Input 3 | `3 MUSIC -> ALL` | VLC/music from Cable B | `A1` on, `B1` on, `B2` on, `B3` off |
+| Virtual Input 1 | `6 PC AUDIO -> ROOM+OBS` | Normal computer audio | `A1` on, `B1` on, `B2` off, `B3` off |
 
 Recommended routing:
 
-| Source | A1 Room | B1 OBS | B2 WhatsApp |
-| --- | --- | --- | --- |
-| SM58 mic | Off or very low | On | On |
-| Music/intro | On | On | Optional |
-| WhatsApp callers through Cable A | On | On | Off |
+| Source | A1 Room | B1 OBS | B2 WhatsApp | B3 REAPER mic backup |
+| --- | --- | --- | --- | --- |
+| SM58 mic | Off or very low | On | On | On |
+| Music/intro | On | On | Optional | Off |
+| WhatsApp callers through Cable A | On | On | Off | Off |
 
 The safest live-room setting is: ceiling speakers play remote WhatsApp callers and music, but the SM58 is not loudly amplified through the ceiling speakers.
 
@@ -53,14 +54,16 @@ The tested Windows WhatsApp setup uses VB-Audio Cable A for caller audio:
 
 - WhatsApp microphone/input: `Voicemeeter Out B2`
 - WhatsApp speaker/output: `CABLE-A Input (VB-Audio Cable A)`
-- Voicemeeter `Stereo Input 1`: SM58/Focusrite mic, `A1` off, `B1` on, `B2` on
-- Voicemeeter `Stereo Input 2`: `CABLE-A Output (VB-Audio Cable A)`, `A1` on, `B1` on, `B2` off
-- Voicemeeter `Stereo Input 3`: `CABLE-B Output (VB-Audio Cable B)`, `A1` on, `B1` on, `B2` on for music
+- Voicemeeter `Stereo Input 1`: SM58/Focusrite mic, `A1` off, `B1` on, `B2` on, `B3` on
+- Voicemeeter `Stereo Input 2`: `CABLE-A Output (VB-Audio Cable A)`, `A1` on, `B1` on, `B2` off, `B3` off
+- Voicemeeter `Stereo Input 3`: `CABLE-B Output (VB-Audio Cable B)`, `A1` on, `B1` on, `B2` on for music, `B3` off
 - Voicemeeter `A1` hardware output: `Speakers (Focusrite USB Audio)`
 
 OBS uses `C:\Users\tonyf\Downloads\presenter 2.jpg` as the presenter/welcome image in the `Prayer Room` scene.
 
 The OBS `Voicemeeter B1 Recording Mix` source is saved with Force Mono enabled so a one-channel SM58 input records centered and clearer. The SM58 Voicemeeter strip is saved at `+9 dB` gain for stronger OBS recordings.
+
+For stronger post-service voice repair, use REAPER beside OBS. See `docs/reaper-backup-recording.md`. The routing script makes `B3` a mic-only SM58 feed so REAPER can capture voice separately from caller and music.
 
 ## Crash / Shutdown Recovery
 
@@ -83,8 +86,8 @@ At startup, the launcher closes stale OBS and WhatsApp processes before reopenin
 
 Do not rely on Voicemeeter reopening by itself after a crash or reboot. Always use `Start-PrayerRoom.bat` so the routing is restored:
 
-- `Stereo Input 1`: SM58, `A1` off, `B1/B2` on
-- `Stereo Input 2`: Cable A caller audio, `A1/B1` on, `B2` off
+- `Stereo Input 1`: SM58, `A1` off, `B1/B2/B3` on
+- `Stereo Input 2`: Cable A caller audio, `A1/B1` on, `B2/B3` off
 - Built-in Voicemeeter recorder/cassette: no room or WhatsApp send routes
 
 The routing script waits for the Voicemeeter Remote API to be fully ready and verifies the critical routes after applying them.

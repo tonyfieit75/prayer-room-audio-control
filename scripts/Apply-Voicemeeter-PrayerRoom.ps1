@@ -138,6 +138,7 @@ try {
     Set-VmString "Bus(0).Label" "A1 ROOM SPEAKERS"
     Set-VmString "Bus(5).Label" "B1 OBS REC"
     Set-VmString "Bus(6).Label" "B2 WHATSAPP SEND"
+    Set-VmString "Bus(7).Label" "B3 MIC BACKUP"
 
     Set-VmString "Strip(0).Device.wdm" $PrayerRoomConfig.VoicemeeterMicDevice
     Set-VmString "Strip(1).Device.wdm" $PrayerRoomConfig.VoicemeeterWhatsAppReturnDevice
@@ -152,7 +153,7 @@ try {
     Set-VmFloat "Strip(0).A5" 0
     Set-VmFloat "Strip(0).B1" 1
     Set-VmFloat "Strip(0).B2" 1
-    Set-VmFloat "Strip(0).B3" 0
+    Set-VmFloat "Strip(0).B3" 1
     Set-VmFloat "Strip(0).Mono" 1
     Set-VmFloat "Strip(0).Gain" $PrayerRoomConfig.MicStripGain
     Set-VmFloat "Strip(0).Comp" $PrayerRoomConfig.MicStripComp
@@ -241,7 +242,7 @@ try {
     Sync-VmParameters
 
     @(
-        "Strip(0).A1=0;Strip(0).A2=0;Strip(0).A3=0;Strip(0).A4=0;Strip(0).A5=0;Strip(0).B1=1;Strip(0).B2=1;Strip(0).B3=0;",
+        "Strip(0).A1=0;Strip(0).A2=0;Strip(0).A3=0;Strip(0).A4=0;Strip(0).A5=0;Strip(0).B1=1;Strip(0).B2=1;Strip(0).B3=1;",
         "Strip(1).A1=1;Strip(1).A2=0;Strip(1).A3=0;Strip(1).A4=0;Strip(1).A5=0;Strip(1).B1=1;Strip(1).B2=0;Strip(1).B3=0;",
         "Strip(2).A1=1;Strip(2).A2=0;Strip(2).A3=0;Strip(2).A4=0;Strip(2).A5=0;Strip(2).B1=1;Strip(2).B2=1;Strip(2).B3=0;",
         "Strip(5).A1=1;Strip(5).A2=0;Strip(5).A3=0;Strip(5).A4=0;Strip(5).A5=0;Strip(5).B1=1;Strip(5).B2=0;Strip(5).B3=0;",
@@ -258,6 +259,7 @@ try {
     Assert-VmFloat "Strip(0).A1" 0
     Assert-VmFloat "Strip(0).B1" 1
     Assert-VmFloat "Strip(0).B2" 1
+    Assert-VmFloat "Strip(0).B3" 1
     Assert-VmFloat "Strip(0).Gain" $PrayerRoomConfig.MicStripGain
     Assert-VmFloat "Strip(1).A1" 1
     Assert-VmFloat "Strip(1).B1" 1

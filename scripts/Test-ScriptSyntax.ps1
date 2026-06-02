@@ -17,6 +17,7 @@ $scripts = @(
     "Create-PrayerRoom-DesktopShortcuts.ps1"
     "Debug-VoicemeeterState.ps1"
     "Show-PrayerRoomLegend.ps1"
+    "Test-VoicemeeterB3.ps1"
 )
 
 foreach ($script in $scripts) {
