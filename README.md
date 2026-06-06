@@ -61,9 +61,15 @@ The tested Windows WhatsApp setup uses VB-Audio Cable A for caller audio:
 
 OBS uses `C:\Users\tonyf\Downloads\presenter 2.jpg` as the presenter/welcome image in the `Prayer Room` scene.
 
-The OBS `Voicemeeter B1 Recording Mix` source is saved with Force Mono enabled so a one-channel SM58 input records centered and clearer. The SM58 Voicemeeter strip is saved at `+9 dB` gain for stronger OBS recordings.
+The OBS `Voicemeeter B1 Recording Mix` source is saved with Force Mono enabled so a one-channel SM58 input records centered and clearer. The SM58 Voicemeeter strip is saved at `+9 dB` gain for stronger OBS recordings. The OBS installer also adds a gentle compressor and a safety limiter on the B1 recording source so speech stays more even and sharp peaks are caught before clipping.
 
 For stronger post-service voice repair, use REAPER beside OBS. See `docs/reaper-backup-recording.md`. The routing script makes `B3` a mic-only SM58 feed so REAPER can capture voice separately from caller and music.
+
+Recommended recording plan:
+
+- OBS compressor/limiter stays active for every live service. This protects the main video recording from sharp peaks and clipping.
+- REAPER should be added as the next backup layer. REAPER is not for live routing to WhatsApp; it records separate audio so the SM58 voice can be repaired after service if the OBS mix is not enough.
+- Use OBS as the main recording. Use REAPER when a clean mic-only repair track is needed.
 
 ## Crash / Shutdown Recovery
 

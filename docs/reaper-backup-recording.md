@@ -2,6 +2,8 @@
 
 Use REAPER as a backup audio recorder beside OBS. OBS remains the main video recorder. REAPER should not feed WhatsApp live audio.
 
+OBS is the first layer of protection because its B1 recording source has the Prayer Room compressor and limiter. REAPER is the second layer: it gives a separate mic-only track for repair when the mixed OBS recording cannot isolate the SM58 voice.
+
 ## Recommended Tracks
 
 | Track | Input | Purpose |
@@ -24,6 +26,8 @@ This makes `B3` a safe mic-only backup feed.
 OBS currently records one mixed audio feed. If the voice is low after music or caller peaks, the voice cannot be cleanly raised without also raising noise and room artifacts.
 
 REAPER fixes that by recording the SM58 separately. After service, the mic-only track can be compressed, EQ'd, and blended under the OBS recording.
+
+If the OBS recording already sounds good, publish from OBS. If the voice is low, noisy, or buried under caller/music, use the REAPER `B3` mic-only track to repair the voice.
 
 ## First Test
 

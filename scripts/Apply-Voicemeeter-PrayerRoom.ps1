@@ -58,10 +58,7 @@ function Set-VmString {
 
 function Sync-VmParameters {
     for ($attempt = 1; $attempt -le 10; $attempt++) {
-        $dirty = [VmRemote]::VBVMR_IsParametersDirty()
-        if ($dirty -eq 0) {
-            return
-        }
+        [void][VmRemote]::VBVMR_IsParametersDirty()
         Start-Sleep -Milliseconds 250
     }
 }
@@ -236,6 +233,7 @@ try {
     Set-VmFloat "Strip(0).Gain" $PrayerRoomConfig.MicStripGain
     Set-VmFloat "Strip(0).Comp" $PrayerRoomConfig.MicStripComp
     Set-VmFloat "Strip(2).Gain" $PrayerRoomConfig.MusicStripGain
+    Invoke-VmScript ("Strip(0).Gain={0};Strip(2).Gain={1};" -f $PrayerRoomConfig.MicStripGain, $PrayerRoomConfig.MusicStripGain)
     Set-VmFloat "Recorder.A1" 0
     Set-VmFloat "Recorder.B1" 1
     Set-VmFloat "Recorder.B2" 0

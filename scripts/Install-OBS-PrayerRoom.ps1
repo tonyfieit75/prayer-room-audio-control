@@ -113,6 +113,60 @@ $presenterUuid = New-GuidString
 $audioUuid = New-GuidString
 $textUuid = New-GuidString
 
+function New-PrayerRoomObsAudioFilters {
+    @(
+        [ordered]@{
+            prev_ver = 520093699
+            name = "Prayer Room Gentle Compressor"
+            uuid = New-GuidString
+            id = "compressor_filter"
+            versioned_id = "compressor_filter"
+            settings = [ordered]@{
+                ratio = 2.5
+                threshold = -18.0
+                attack_time = 6
+                release_time = 120
+                output_gain = 0.0
+            }
+            mixers = 0
+            sync = 0
+            flags = 0
+            volume = 1.0
+            balance = 0.5
+            enabled = $true
+            muted = $false
+            hotkeys = @{}
+            deinterlace_mode = 0
+            deinterlace_field_order = 0
+            monitoring_type = 0
+            private_settings = @{}
+        },
+        [ordered]@{
+            prev_ver = 520093699
+            name = "Prayer Room Safety Limiter"
+            uuid = New-GuidString
+            id = "limiter_filter"
+            versioned_id = "limiter_filter"
+            settings = [ordered]@{
+                threshold = -2.0
+                release_time = 60
+            }
+            mixers = 0
+            sync = 0
+            flags = 0
+            volume = 1.0
+            balance = 0.5
+            enabled = $true
+            muted = $false
+            hotkeys = @{}
+            deinterlace_mode = 0
+            deinterlace_field_order = 0
+            monitoring_type = 0
+            private_settings = @{}
+        }
+    )
+}
+
 $hasPresenterImage = -not [string]::IsNullOrWhiteSpace($PrayerRoomConfig.PresenterImagePath) -and
     (Test-Path -LiteralPath $PrayerRoomConfig.PresenterImagePath)
 
@@ -244,6 +298,7 @@ $sceneCollection = [ordered]@{
             deinterlace_field_order = 0
             monitoring_type = 0
             private_settings = @{}
+            filters = New-PrayerRoomObsAudioFilters
         },
         [ordered]@{
             prev_ver = 520093699
