@@ -11,6 +11,31 @@ if (-not (Test-Path -LiteralPath $Path)) {
     throw "Announcement file not found: $Path"
 }
 
+function Get-AudioDurationSeconds {
+    param([string] $AudioPath)
+
+    $ffprobe = "C:\ffmpeg\bin\ffprobe.exe"
+    if (-not (Test-Path -LiteralPath $ffprobe)) {
+        $ffprobeCommand = Get-Command ffprobe.exe -ErrorAction SilentlyContinue
+        if ($ffprobeCommand) {
+            $ffprobe = $ffprobeCommand.Source
+        }
+    }
+
+    if (Test-Path -LiteralPath $ffprobe) {
+        $duration = & $ffprobe -v error -show_entries format=duration -of default=noprint_wrappers=1:nokey=1 $AudioPath
+        if ($LASTEXITCODE -eq 0 -and $duration) {
+            return [int] [math]::Ceiling([double] $duration)
+        }
+    }
+
+    return 120
+}
+
+if ($WaitSeconds -le 0) {
+    $WaitSeconds = (Get-AudioDurationSeconds -AudioPath $Path) + 2
+}
+
 $idlePath = Join-Path (Split-Path -Parent $Path) "recorder-idle-valid.wav"
 
 $dllPath = "C:\Program Files (x86)\VB\Voicemeeter\VoicemeeterRemote64.dll"

@@ -127,6 +127,16 @@ For Saturday/Sunday guided programs, put the tracks in `programs/weekend-meditat
 
 Then run `Start-Weekend-Meditation.bat` or the `START Weekend Meditation` desktop shortcut. The script builds an ordered VLC playlist, sends it to Cable B, and restores Prayer Room routing after VLC exits.
 
+For weekday spots, put the daily spot files here:
+
+```text
+C:\Users\tonyf\Music\spots\daily\V3
+```
+
+Use the Stream Deck `Spots` folder. `Today` chooses the current weekday automatically. The weekday buttons force a specific day. Each spot button launches two separate VLC instances through Cable B: the first VLC starts the worship background music, then 3 seconds later the second VLC plays the original spot file. The spot repeats 4 minutes after it stops. The script accepts either French or English day suffixes, such as `Lundi`, `Mardi`, `Mercredi`, `Thursday`, or `Friday`.
+
+Daily spot folder, timing, and VLC levels are controlled in `scripts\prayer-room.config.ps1` with `DailySpotFolder`, `DailySpotSeconds`, `DailySpotRepeatMinutes`, `DailySpotMusicVlcVolume`, and `DailySpotSpotVlcVolume`.
+
 Pre-recorded announcement files live in `announcements`. Use `PRE-SERVICE Announcements` to play:
 
 - 30 minutes before service
@@ -141,6 +151,21 @@ The generated announcement text is French:
 - `Bonjour Le Cri du Soir. Le service de priere commencera dans dix minutes.`
 - `Bonjour Le Cri du Soir. Le service de priere commence maintenant.`
 
+For a polished ElevenLabs welcome, use `ElevenCreative` > `Text to Speech` and paste:
+
+```text
+announcements\elevenlabs-pre-service-welcome-fr.txt
+```
+
+Export the result as MP3 or WAV and save it as one of these exact filenames:
+
+```text
+announcements\pre-service-welcome-elevenlabs.mp3
+announcements\pre-service-welcome-elevenlabs.wav
+```
+
+When `PRE-SERVICE Announcements` or the Stream Deck `Pre Service` button runs, the 10-minute announcement automatically uses the ElevenLabs file if it exists. If not, it falls back to the basic generated Windows TTS announcement.
+
 On the service computer, plugged-in Windows power settings were set to:
 
 - Sleep after: never
@@ -151,6 +176,8 @@ On the service computer, plugged-in Windows power settings were set to:
 
 - `scripts/Start-PrayerRoom.ps1` opens Voicemeeter, OBS, and WhatsApp.
 - `scripts/Start-WeekendMeditation.ps1` plays the ordered weekend meditation playlist through Cable B.
+- `scripts/Start-DailySpot.ps1` starts worship music and repeats the selected weekday spot.
+- `scripts/Stop-DailySpot.ps1` stops the repeating weekday spot loop.
 - `scripts/Install-PrayerRoom-Automation.ps1` installs the OBS profile/scene and applies safe Voicemeeter routing.
 - `scripts/Stop-PrayerRoom.ps1` stops OBS recording if configured and closes the session apps.
 - `scripts/Check-PrayerRoom.ps1` checks whether key programs are found.

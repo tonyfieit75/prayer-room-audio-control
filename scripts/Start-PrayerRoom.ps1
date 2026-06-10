@@ -43,6 +43,13 @@ Write-Host "Closing stale OBS/WhatsApp processes for a clean start..." -Foregrou
 Get-Process -Name "obs64","WhatsApp.Root","WhatsApp" -ErrorAction SilentlyContinue | Stop-Process -Force
 Start-Sleep -Seconds 2
 
+$obsSentinelFolder = Join-Path $env:APPDATA "obs-studio\.sentinel"
+if (Test-Path -LiteralPath $obsSentinelFolder) {
+    Get-ChildItem -LiteralPath $obsSentinelFolder -File -ErrorAction SilentlyContinue |
+        Remove-Item -Force -ErrorAction SilentlyContinue
+    Write-Host "Cleared stale OBS safe-mode sentinel files." -ForegroundColor Cyan
+}
+
 Start-IfExists "Voicemeeter Potato" $PrayerRoomConfig.VoicemeeterPath | Out-Null
 Start-Sleep -Seconds 4
 
@@ -52,6 +59,10 @@ Start-Sleep -Seconds 1
 
 Write-Host "Applying Windows WhatsApp communication audio defaults..." -ForegroundColor Cyan
 & "$PSScriptRoot\Set-PrayerRoomWindowsAudioDefaults.ps1"
+Start-Sleep -Seconds 1
+
+Write-Host "Enabling OBS WebSocket for Stream Deck recording buttons..." -ForegroundColor Cyan
+& "$PSScriptRoot\Enable-ObsWebSocket.ps1"
 Start-Sleep -Seconds 1
 
 $obsArgs = @()

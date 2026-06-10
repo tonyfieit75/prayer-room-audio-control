@@ -4,6 +4,8 @@ $PrayerRoomConfig = @{
     VoicemeeterPath = "C:\Program Files (x86)\VB\Voicemeeter\voicemeeter8x64.exe"
     ObsPath         = "C:\Program Files\obs-studio\bin\64bit\obs64.exe"
     ObsWorkingDir   = "C:\Program Files\obs-studio\bin\64bit"
+    ReaperPath      = "C:\Program Files\REAPER (x64)\reaper.exe"
+    ReaperBackupFolder = "$env:USERPROFILE\Videos\Prayer Room Recordings\REAPER Backups"
 
     # OBS command-line options. Leave recording disabled until sound-check is proven.
     ObsProfile      = "Prayer Room"
@@ -16,11 +18,12 @@ $PrayerRoomConfig = @{
     WhatsAppDesktopPath = "$env:LOCALAPPDATA\WhatsApp\WhatsApp.exe"
     WhatsAppAppUserModelId = "5319275A.WhatsAppDesktop_cv1g1gvanyjgm!App"
     WhatsAppWebUrl      = "https://web.whatsapp.com/"
+    WhatsAppGroupUrl    = "https://chat.whatsapp.com/HzsHWOtqC1kH4OnI6IAzrz"
 
     # Optional music or intro file/folder. Leave blank if not used.
     IntroAudioPath = ""
     VlcPath = "C:\Program Files\VideoLAN\VLC\vlc.exe"
-    MusicFolder = ""
+    MusicFolder = "$env:USERPROFILE\Music\worship sounds.mp3"
     VlcMusicOutputDeviceName = "CABLE-B Input (VB-Audio Cable B)"
     VlcMusicOutputDeviceId = "{0.0.0.00000000}.{57183EF6-A67B-4FA0-ABE5-E939ACEAFF06}"
     WhatsAppSpeakerDeviceName = "CABLE-A Input (VB-Audio Cable A)"
@@ -41,6 +44,8 @@ $PrayerRoomConfig = @{
     # "WDM: Speakers (Focusrite USB Audio)"
     VoicemeeterMicDevice = "Analogue 1 + 2 (Focusrite USB Audio)"
     VoicemeeterA1Device  = "Speakers (Focusrite USB Audio)"
+    VoicemeeterRoomSpeakerDevice = "Speakers (Focusrite USB Audio)"
+    VoicemeeterHeadphoneDevice = "Headphone (Realtek(R) Audio)"
     MicStripGain = 9
     MicStripComp = 2.0
 
@@ -52,7 +57,33 @@ $PrayerRoomConfig = @{
     # then Voicemeeter listens to this device and sends music to room, OBS, and WhatsApp.
     VoicemeeterMusicDevice = "CABLE-B Output (VB-Audio Cable B)"
     MusicStripGain = -12
+    MusicHighStripGain = -6
+    DailySpotFolder = "$env:USERPROFILE\Music\spots\daily\V3"
+    DailySpotSeconds = 32
+    DailySpotRepeatMinutes = 4
+    DailySpotStartDelayMilliseconds = 500
+    DailySpotMusicVlcVolume = 150
+    DailySpotSpotVlcVolume = 200
     WeekendMeditationFolder = Join-Path $PSScriptRoot "..\programs\weekend-meditation"
 
     AnnouncementFolder = "$PSScriptRoot\..\announcements"
+
+    MusicTracks = @(
+        @{
+            Name = "Track 1"
+            Path = "$env:USERPROFILE\Music\Prayer Room YouTube Audio\output\1_Culte_Solo.mp3"
+        },
+        @{
+            Name = "Track 2"
+            Path = "$env:USERPROFILE\Music\Prayer Room YouTube Audio\output\Bishop_Solo.mp3"
+        },
+        @{
+            Name = "Track 3"
+            Path = "$env:USERPROFILE\Music\Prayer Room YouTube Audio\output\solo_3_cleaned.mp3"
+        },
+        @{
+            Name = "Track 4"
+            Path = "$env:USERPROFILE\Music\output\1_worship sounds_(Instrumental).mp3"
+        }
+    )
 }

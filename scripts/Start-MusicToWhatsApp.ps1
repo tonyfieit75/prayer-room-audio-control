@@ -1,5 +1,7 @@
 param(
     [string] $Path = "",
+    [int] $Track = 0,
+    [switch] $StopExisting,
     [switch] $NoRecoverAfterExit
 )
 
@@ -11,8 +13,20 @@ if (-not (Test-Path -LiteralPath $PrayerRoomConfig.VlcPath)) {
 }
 
 $musicTarget = $Path
+if ($Track -gt 0) {
+    $trackIndex = $Track - 1
+    if (-not $PrayerRoomConfig.MusicTracks -or $trackIndex -lt 0 -or $trackIndex -ge $PrayerRoomConfig.MusicTracks.Count) {
+        throw "Music track $Track is not configured in prayer-room.config.ps1."
+    }
+    $musicTarget = $PrayerRoomConfig.MusicTracks[$trackIndex].Path
+}
 if ([string]::IsNullOrWhiteSpace($musicTarget)) {
     $musicTarget = $PrayerRoomConfig.MusicFolder
+}
+
+if ($StopExisting) {
+    Get-Process -Name "vlc" -ErrorAction SilentlyContinue | Stop-Process -Force
+    Start-Sleep -Milliseconds 500
 }
 
 $vlcArgs = @(
@@ -26,10 +40,10 @@ if (-not [string]::IsNullOrWhiteSpace($musicTarget)) {
     if (-not (Test-Path -LiteralPath $musicTarget)) {
         throw "Music path was not found: $musicTarget"
     }
-    $vlcArgs += $musicTarget
+    $vlcArgs += ('"{0}"' -f ($musicTarget -replace '"', '\"'))
 }
 
-$vlc = Start-Process -FilePath $PrayerRoomConfig.VlcPath -ArgumentList $vlcArgs -PassThru
+$vlc = Start-Process -FilePath $PrayerRoomConfig.VlcPath -ArgumentList ($vlcArgs -join " ") -PassThru
 
 Write-Host "Started VLC for Prayer Room music." -ForegroundColor Green
 Write-Host "VLC output forced to: $($PrayerRoomConfig.VlcMusicOutputDeviceName)"

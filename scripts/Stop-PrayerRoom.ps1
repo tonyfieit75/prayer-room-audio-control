@@ -1,11 +1,25 @@
 $ErrorActionPreference = "Stop"
 
-Write-Host "Stopping Prayer Room session helpers..." -ForegroundColor Cyan
+Write-Host "Stopping Prayer Room session..." -ForegroundColor Cyan
+
+try {
+    & "$PSScriptRoot\Stop-DailySpot.ps1"
+} catch {
+    Write-Host "Daily spot loop was not running or could not be stopped."
+}
+
+try {
+    & "$PSScriptRoot\Invoke-ObsRecording.ps1" -Action Stop
+} catch {
+    Write-Host "OBS recording was not running or could not be stopped through WebSocket."
+}
 
 $processNames = @(
     "obs64",
+    "vlc",
     "WhatsApp.Root",
-    "WhatsApp"
+    "WhatsApp",
+    "voicemeeter8x64"
 )
 
 foreach ($name in $processNames) {
@@ -22,6 +36,7 @@ foreach ($name in $processNames) {
 }
 
 Write-Host ""
-Write-Host "Voicemeeter was left open intentionally so the audio engine stays under your control."
-Write-Host "Mute the mic in Voicemeeter and turn down the Fosi amplifier before powering down."
+Write-Host "Prayer Room apps are closed." -ForegroundColor Green
+Write-Host "Stream Deck stays open so you can start the room again."
+Write-Host "Turn down the Fosi amplifier before powering down."
 

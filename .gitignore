@@ -7,6 +7,10 @@ Desktop.ini
 *.log
 tmp/
 .tmp/
+reports/
+programs/daily-spot-mixes/
+programs/daily-spot-runtime/
+programs/reaper-backup/Backups/
 
 # Optional local machine overrides
 *.local.ps1

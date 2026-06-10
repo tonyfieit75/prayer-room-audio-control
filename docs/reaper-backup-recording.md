@@ -32,9 +32,21 @@ If the OBS recording already sounds good, publish from OBS. If the voice is low,
 ## First Test
 
 1. Start Prayer Room normally.
-2. Open REAPER.
-3. Create two tracks.
-4. Set Track 1 input to `Voicemeeter Out B1`.
-5. Set Track 2 input to `Voicemeeter Out B3`.
-6. Arm both tracks and record a 2-minute test with voice, caller, and VLC music.
-7. Confirm Track 2 contains only the SM58 mic.
+2. Press Stream Deck `Recording` > `REAPER Rec`, or run `Start-Reaper-Backup.bat` for a manual project-only launch.
+3. REAPER opens `programs\reaper-backup\Prayer Room REAPER Backup.rpp`.
+4. Confirm both tracks are armed.
+5. Talk into the SM58 and play a little VLC music.
+6. Track `1 FINAL MIX - Voicemeeter B1` should show the full service mix.
+7. Track `2 SM58 MIC ONLY - Voicemeeter B3` should show only the SM58.
+8. Press record in REAPER and make a 2-minute test.
+9. You should not hear live monitoring while recording. That is intentional to prevent echo and feedback.
+10. Stop, then press play in REAPER to hear the recorded playback.
+11. Save. The audio files are saved in `C:\Users\tonyf\Videos\Prayer Room Recordings\REAPER Backups`.
+
+If Track 2 does not show only the SM58, adjust the two input numbers in `scripts\Start-ReaperBackup.ps1`. The current starter values are `5` for B1 and `7` for B3.
+
+## Stream Deck Recording Buttons
+
+Use `Recording` > `REAPER Rec` to open the backup project and start recording.
+
+Use `Recording` > `REAPER Stop` to stop REAPER, accept saved media, and convert the new WAV files to MP3. The WAV files stay in place as the clean backup source. The MP3 copies are created in `C:\Users\tonyf\Videos\Prayer Room Recordings\REAPER Backups\MP3`.

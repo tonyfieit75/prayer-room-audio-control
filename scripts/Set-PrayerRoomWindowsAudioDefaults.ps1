@@ -68,7 +68,7 @@ public static class PolicyConfigFactory {
 }
 "@
 
-Add-Type -TypeDefinition $signature
+Add-Type -TypeDefinition $signature -ErrorAction SilentlyContinue
 
 function Set-DefaultEndpoint {
     param(

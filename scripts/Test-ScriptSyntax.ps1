@@ -7,17 +7,31 @@ $scripts = @(
     "Install-PrayerRoom-Automation.ps1",
     "Start-PrayerRoom.ps1",
     "Check-PrayerRoom.ps1",
-    "Stop-PrayerRoom.ps1"
-    "New-PrayerRoomAnnouncements.ps1"
-    "Play-PrayerRoomAnnouncement.ps1"
-    "Release-VoicemeeterRecorder.ps1"
-    "Start-PreServiceAnnouncements.ps1"
-    "Start-MusicToWhatsApp.ps1"
-    "Start-WeekendMeditation.ps1"
-    "Create-PrayerRoom-DesktopShortcuts.ps1"
-    "Debug-VoicemeeterState.ps1"
-    "Show-PrayerRoomLegend.ps1"
-    "Test-VoicemeeterB3.ps1"
+    "Stop-PrayerRoom.ps1",
+    "New-PrayerRoomAnnouncements.ps1",
+    "Play-PrayerRoomAnnouncement.ps1",
+    "Release-VoicemeeterRecorder.ps1",
+    "Start-PreServiceAnnouncements.ps1",
+    "Start-MusicToWhatsApp.ps1",
+    "Start-DailySpot.ps1",
+    "Stop-DailySpot.ps1",
+    "Start-WeekendMeditation.ps1",
+    "Start-ReaperBackup.ps1",
+    "Start-ReaperRecording.ps1",
+    "Stop-ReaperRecording.ps1",
+    "Create-PrayerRoom-DesktopShortcuts.ps1",
+    "Debug-VoicemeeterState.ps1",
+    "Show-PrayerRoomLegend.ps1",
+    "Test-VoicemeeterB3.ps1",
+    "Convert-LatestRecordingToMp3.ps1",
+    "Convert-YouTubeUrlToMp3.ps1",
+    "Enable-ObsWebSocket.ps1",
+    "Invoke-ObsRecording.ps1",
+    "Open-RecordingsFolder.ps1",
+    "Open-WhatsAppGroup.ps1",
+    "Install-StreamDeckExtraButtons.ps1",
+    "Set-PrayerRoomMode.ps1",
+    "Set-PrayerRoomOutput.ps1"
 )
 
 foreach ($script in $scripts) {

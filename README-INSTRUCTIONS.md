@@ -1,0 +1,148 @@
+# Prayer Room Pre-Service Instructions
+
+Use this checklist before every Le Cri du Soir service.
+
+## 1. Hardware Check
+
+1. Make sure the Focusrite is connected before opening the Prayer Room system.
+2. Make sure the SM58 receiver is on and showing the mic channels.
+3. Keep the Stream Deck connected.
+4. If using headphones, confirm whether you want `Ceiling` or `Headphones` before the call starts.
+
+## 2. Start The Prayer Room System
+
+On Stream Deck:
+
+1. Open `Prayer Room 1`.
+2. Press `Start Room`.
+3. Wait for Voicemeeter, OBS, WhatsApp, and the routing scripts to finish loading.
+4. Press `Fix Routing` once if anything looks wrong.
+
+Expected routing:
+
+- `1 MIC -> OBS+WA`: `B1`, `B2`, and `B3` on. `A1` off.
+- `2 CALLER -> ROOM+OBS`: `A1` and `B1` on. `B2` off.
+- `3 MUSIC -> ALL`: `A1`, `B1`, and `B2` on.
+- OBS records `Voicemeeter Out B1`.
+- WhatsApp mic uses `Voicemeeter Out B2`.
+- WhatsApp speaker uses `CABLE-A Input`.
+
+## 3. Run The Full Service Test
+
+On Stream Deck:
+
+1. Go to page 2.
+2. Open `Service`.
+3. Press `Full Test`.
+4. When the test asks, speak clearly into the SM58 until the countdown finishes.
+5. Read the Notepad report.
+
+You want the report to say:
+
+```text
+SERVICE READY
+```
+
+The test checks:
+
+- Required audio devices are present.
+- Voicemeeter routing is correct.
+- Windows communication defaults are set for WhatsApp.
+- OBS WebSocket is working.
+- OBS start/stop recording works.
+- REAPER backup start/stop works and exports MP3.
+- SM58 signal reaches the WhatsApp send path.
+
+Reports are saved locally under:
+
+```text
+C:\Users\tonyf\Documents\Codex-Projects\prayer-room-audio-control\reports
+```
+
+## 4. Prepare WhatsApp
+
+On Stream Deck, inside `Service`:
+
+1. Press `WA Ready`.
+2. Press `WA Group`.
+3. Start the group call manually in the WhatsApp Windows app.
+4. In the WhatsApp call window, make sure the microphone icon is not muted.
+
+Important: the scripts can fix Windows audio devices and Voicemeeter routing, but they cannot unmute the microphone button inside the WhatsApp call window. If WhatsApp itself is muted, callers will hear silence.
+
+## 5. Start Recording
+
+Recommended before the live service begins:
+
+1. Press `REAPER Rec` for backup audio.
+2. Press `OBS Start` for the main video recording.
+3. Speak one sentence and ask a caller to confirm they hear you.
+4. Confirm OBS audio meters move.
+5. Confirm REAPER is recording.
+
+## 6. Music And Spots
+
+For service music:
+
+- `Music On`: music to room, OBS, and WhatsApp.
+- `Music Low`: lower music under speaking.
+- `Music High`: raise music for listening.
+- `Music Off`: stop sending music and keep mic live.
+
+For daily spots:
+
+1. Open `Spots`.
+2. Use `Today` or the day-specific button.
+3. Use `Spots Off` when finished.
+
+If switching tracks feels slow, wait for VLC to finish launching the next track before speaking over it.
+
+## 7. During Service
+
+Use these buttons when needed:
+
+- `Talk Live`: mic live, music lowered.
+- `Mic Mute`: removes SM58 from OBS, WhatsApp, and REAPER backup.
+- `Mic Live`: restores SM58 to OBS, WhatsApp, and REAPER backup.
+- `Caller Mute`: removes caller from room and OBS.
+- `Caller Live`: restores caller to room and OBS, but not back to WhatsApp.
+- `Panic Safe`: emergency mute for room speaker, mic, and music.
+- `OBS Pause`: pause OBS recording.
+- `OBS Resume`: resume OBS recording.
+
+## 8. After Service
+
+1. Press `OBS Stop`.
+2. Press `REAPER Stop`.
+3. Press `Make MP3` if you need a compressed OBS audio file.
+4. Press `Check Last` in the `Service` folder to review the latest OBS recording for weak levels, clipping, and long silent sections.
+5. Press `Stop Room` when everything is saved.
+
+## 9. If Something Fails
+
+If callers cannot hear you:
+
+1. Press `WA Ready`.
+2. Press `Mic Live`.
+3. Check the WhatsApp call mic icon is unmuted.
+4. In WhatsApp settings, use `Default Communications Device` or `Voicemeeter Out B2` for microphone.
+
+If you cannot hear callers:
+
+1. Press `Fix Routing`.
+2. Press `Caller Live`.
+3. In WhatsApp settings, use `Default Communications Device` or `CABLE-A Input` for speaker.
+
+If OBS buttons fail:
+
+1. Close OBS.
+2. Press `Start Room`.
+3. Run `Full Test` again.
+
+If REAPER buttons fail:
+
+1. Press `REAPER Stop` once.
+2. Press `REAPER Rec` again.
+3. Run `Full Test` before service.
+
+If the report says `NOT READY`, do not start the service until the failed item is fixed.
