@@ -197,8 +197,8 @@ $prayerRoom2.Controllers[0].Actions = [ordered]@{
     "0,2" = New-OpenAction "Track 1" "#e9c46a" "StreamDeck-Track-1.bat"
     "1,2" = New-OpenAction "Track 2" "#f4a261" "StreamDeck-Track-2.bat"
     "2,2" = New-OpenAction "Track 3" "#90dbf4" "StreamDeck-Track-3.bat"
-    "3,2" = New-OpenAction "YT MP3" "#ff0000" "StreamDeck-YouTube-MP3.bat"
-    "4,2" = New-OpenAction "Track 4" "#cdb4db" "StreamDeck-Track-4.bat"
+    "3,2" = New-OpenAction "Track 4" "#cdb4db" "StreamDeck-Track-4.bat"
+    "4,2" = New-OpenAction "Track 5" "#bde0fe" "StreamDeck-Track-5.bat"
 }
 Save-Json $prayerRoom2 $prayerRoom2Manifest
 
@@ -277,6 +277,8 @@ $recordingProfile = [ordered]@{
                 "4,0" = New-OpenAction "OBS Stop" "#ffb3c1" "StreamDeck-OBS-Stop-Recording.bat"
                 "1,1" = New-OpenAction "Make MP3" "#06d6a0" "StreamDeck-Make-MP3.bat"
                 "2,1" = New-OpenAction "Open Recs" "#bde0fe" "StreamDeck-Open-Recordings.bat"
+                "3,1" = New-OpenAction "YT MP3" "#ff0000" "StreamDeck-YouTube-MP3.bat"
+                "4,1" = New-OpenAction "Browser Audio" "#8ecae6" "StreamDeck-Browser-Audio.bat"
             }
         }
     )

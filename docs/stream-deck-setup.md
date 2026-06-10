@@ -82,8 +82,8 @@ Use this folder for safety controls, tracks, WhatsApp group access, recordings, 
 | Track 1 | `C:\Users\tonyf\Documents\Codex-Projects\prayer-room-audio-control\StreamDeck-Track-1.bat` | Starts configured music track 1 |
 | Track 2 | `C:\Users\tonyf\Documents\Codex-Projects\prayer-room-audio-control\StreamDeck-Track-2.bat` | Starts configured music track 2 |
 | Track 3 | `C:\Users\tonyf\Documents\Codex-Projects\prayer-room-audio-control\StreamDeck-Track-3.bat` | Starts configured music track 3 |
-| YT MP3 | `C:\Users\tonyf\Documents\Codex-Projects\prayer-room-audio-control\StreamDeck-YouTube-MP3.bat` | Prompts for a YouTube URL and converts permitted audio to MP3 |
 | Track 4 | `C:\Users\tonyf\Documents\Codex-Projects\prayer-room-audio-control\StreamDeck-Track-4.bat` | Starts configured music track 4 |
+| Track 5 | `C:\Users\tonyf\Documents\Codex-Projects\prayer-room-audio-control\StreamDeck-Track-5.bat` | Starts configured music track 5 |
 
 ### Prayer Room 2 Layout
 
@@ -102,7 +102,7 @@ Panic Safe | Open Recs | WA Group | Ceiling | Headphones
 Bottom row:
 
 ```text
-Track 1 | Track 2 | Track 3 | YT MP3 | Track 4
+Track 1 | Track 2 | Track 3 | Track 4 | Track 5
 ```
 
 ## Recording
@@ -117,6 +117,8 @@ Use this folder for REAPER and OBS recording controls.
 | OBS Stop | `C:\Users\tonyf\Documents\Codex-Projects\prayer-room-audio-control\StreamDeck-OBS-Stop-Recording.bat` | Stops OBS recording |
 | Make MP3 | `C:\Users\tonyf\Documents\Codex-Projects\prayer-room-audio-control\StreamDeck-Make-MP3.bat` | Converts the newest OBS recording to MP3 |
 | Open Recs | `C:\Users\tonyf\Documents\Codex-Projects\prayer-room-audio-control\StreamDeck-Open-Recordings.bat` | Opens the recording folder |
+| YT MP3 | `C:\Users\tonyf\Documents\Codex-Projects\prayer-room-audio-control\StreamDeck-YouTube-MP3.bat` | Prompts for a YouTube URL and converts permitted audio to MP3 |
+| Browser Audio | `C:\Users\tonyf\Documents\Codex-Projects\prayer-room-audio-control\StreamDeck-Browser-Audio.bat` | Routes Chrome/Edge/default playback to CABLE-B Input for OBS and REAPER final-mix recording |
 
 ### Recording Layout
 
@@ -129,8 +131,23 @@ Back | REAPER Rec | REAPER Stop | OBS Start | OBS Stop
 Second row:
 
 ```text
-Empty | Make MP3 | Open Recs | Empty | Empty
+Empty | Make MP3 | Open Recs | YT MP3 | Browser Audio
 ```
+
+`Browser Audio` does four things:
+
+1. Reapplies the safe Prayer Room Voicemeeter routing.
+2. Turns `Music On` so strip `3 MUSIC -> ALL` sends audio to `A1`, `B1`, and `B2`.
+3. Restores caller audio to the room and OBS.
+4. Sets Windows normal playback to `CABLE-B Input (VB-Audio Cable B)`.
+
+Browser audio path:
+
+```text
+Chrome/Edge -> CABLE-B Input -> Voicemeeter strip 3 MUSIC -> ALL -> A1/B1/B2
+```
+
+If Chrome or Edge was already open and does not move strip `3 MUSIC -> ALL`, close and reopen the browser.
 
 REAPER WAV files are saved in:
 
@@ -206,6 +223,7 @@ Current defaults:
 | Track 2 | `C:\Users\tonyf\Music\Prayer Room YouTube Audio\output\Bishop_Solo.mp3` |
 | Track 3 | `C:\Users\tonyf\Music\Prayer Room YouTube Audio\output\solo_3_cleaned.mp3` |
 | Track 4 | `C:\Users\tonyf\Music\output\1_worship sounds_(Instrumental).mp3` |
+| Track 5 | `C:\Users\tonyf\Music\music\Sound_Background_Music.mp3` |
 
 ## OBS Recording
 
@@ -232,7 +250,7 @@ The folder opens with the finished MP3 selected.
 
 ## YouTube MP3 Prep
 
-Use `YT MP3` in `Prayer Room 2` only for videos you own or have permission to download/use. The button prompts for a YouTube URL, extracts one video by default, converts it to MP3, and saves it here:
+Use `YT MP3` in `Recording` only for videos you own or have permission to download/use. The button prompts for a YouTube URL, extracts one video by default, converts it to MP3, and saves it here:
 
 ```text
 C:\Users\tonyf\Music\Prayer Room YouTube Audio
@@ -266,7 +284,7 @@ This changes only what you hear in the room/headphones. It does not change the O
    - `3 MUSIC -> ALL`: `A1`, `B1`, and `B2` on
 5. Play VLC music through `CABLE-B Input`.
 6. Press `Music On`, `Music Low`, `Music High`, and `Music Off` while watching strip 3 in Voicemeeter.
-7. Press `Track 1` through `Track 4`; each button should close the previous VLC playback and start its configured track through `CABLE-B Input`.
+7. Press `Track 1` through `Track 5`; each button should close the previous VLC playback and start its configured track through `CABLE-B Input`.
 8. Press `OBS Start`, confirm OBS shows recording time moving, then press `OBS Stop`.
 9. Test `OBS Pause` and `OBS Resume` during a short recording before using them in service.
 10. Test `Mic Mute` and `Mic Live` with OBS meters visible before using them during service.

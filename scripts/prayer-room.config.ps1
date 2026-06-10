@@ -30,6 +30,8 @@ $PrayerRoomConfig = @{
     WhatsAppSpeakerDeviceId = "{0.0.0.00000000}.{0607CD08-B0DC-4EF1-A4F5-B1180C153F3B}"
     WhatsAppMicDeviceName = "Voicemeeter Out B2 (VB-Audio Voicemeeter VAIO)"
     WhatsAppMicDeviceId = "{0.0.1.00000000}.{A46A3309-A3D5-43F3-B10D-55C16C6D6A32}"
+    BrowserAudioDeviceName = "Voicemeeter Input (VB-Audio Voicemeeter VAIO)"
+    BrowserAudioDeviceId = "{0.0.0.00000000}.{2001BF3F-94C4-45EE-AC4C-7DB8FB757C98}"
 
     # Optional OBS presenter/welcome image.
     PresenterImagePath = Join-Path $PSScriptRoot "..\assets\presenter-le-cri-du-soir.png"
@@ -84,6 +86,10 @@ $PrayerRoomConfig = @{
         @{
             Name = "Track 4"
             Path = "$env:USERPROFILE\Music\output\1_worship sounds_(Instrumental).mp3"
+        },
+        @{
+            Name = "Track 5"
+            Path = "$env:USERPROFILE\Music\music\Sound_Background_Music.mp3"
         }
     )
 }

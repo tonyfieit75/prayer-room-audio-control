@@ -88,6 +88,7 @@ For service music:
 - `Music Low`: lower music under speaking.
 - `Music High`: raise music for listening.
 - `Music Off`: stop sending music and keep mic live.
+- `Track 5`: plays `C:\Users\tonyf\Music\music\Sound_Background_Music.mp3`.
 
 For daily spots:
 
@@ -118,7 +119,42 @@ Use these buttons when needed:
 4. Press `Check Last` in the `Service` folder to review the latest OBS recording for weak levels, clipping, and long silent sections.
 5. Press `Stop Room` when everything is saved.
 
-## 9. If Something Fails
+## 9. Browser Audio Recording
+
+Use this when you want Chrome or Edge audio to be recorded by OBS and REAPER.
+
+When you press `Browser Audio`, it:
+
+1. Reapplies the safe Prayer Room Voicemeeter routing.
+2. Turns `Music On` so strip `3 MUSIC -> ALL` sends audio to `A1`, `B1`, and `B2`.
+3. Restores caller audio to the room and OBS.
+4. Changes Windows normal playback output to `CABLE-B Input (VB-Audio Cable B)`.
+
+Audio path:
+
+```text
+Chrome/Edge -> CABLE-B Input -> Voicemeeter strip 3 MUSIC -> ALL -> A1/B1/B2
+```
+
+That means browser audio should be heard in the room/headphones, recorded by OBS, recorded by the REAPER final mix, and sent to WhatsApp callers.
+
+On Stream Deck:
+
+1. Open `Recording`.
+2. Press `Browser Audio`.
+3. Close and reopen Chrome or Edge if it was already open and does not show in Voicemeeter.
+4. Play the browser audio.
+
+Expected behavior:
+
+- Browser audio should move strip `3 MUSIC -> ALL`.
+- OBS records it through `B1`.
+- REAPER final mix records it through `B1`.
+- The mic-only REAPER backup remains SM58-only through `B3`.
+
+If the browser still bypasses Voicemeeter, open Windows Volume Mixer and set Chrome/Edge output to `Default` or `CABLE-B Input`.
+
+## 10. If Something Fails
 
 If callers cannot hear you:
 
