@@ -19,6 +19,11 @@ $PrayerRoomConfig = @{
     WhatsAppAppUserModelId = "5319275A.WhatsAppDesktop_cv1g1gvanyjgm!App"
     WhatsAppWebUrl      = "https://web.whatsapp.com/"
     WhatsAppGroupUrl    = "https://chat.whatsapp.com/HzsHWOtqC1kH4OnI6IAzrz"
+    ZoomPath            = "$env:APPDATA\Zoom\bin\Zoom.exe"
+    ZoomMicDeviceName   = "Voicemeeter Out B2 (VB-Audio Voicemeeter VAIO)"
+    ZoomMicDeviceId     = "{0.0.1.00000000}.{A46A3309-A3D5-43F3-B10D-55C16C6D6A32}"
+    ZoomSpeakerDeviceName = "CABLE-A Input (VB-Audio Cable A)"
+    ZoomSpeakerDeviceId = "{0.0.0.00000000}.{0607CD08-B0DC-4EF1-A4F5-B1180C153F3B}"
 
     # Optional music or intro file/folder. Leave blank if not used.
     IntroAudioPath = ""

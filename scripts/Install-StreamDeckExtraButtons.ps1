@@ -7,7 +7,8 @@ param(
     [string] $FastingPrayerId = "B0F84F93-F8D4-4F7D-A51C-1191853830D9",
     [string] $SpotsId = "7C9C154A-612D-4C0E-96D9-0E2571B96E0B",
     [string] $RecordingId = "3486C803-2D1B-444C-8F8D-1E45CDB0833D",
-    [string] $ServiceId = "E7F3B060-0E68-4FE3-B7A3-60A1E5E24E16"
+    [string] $ServiceId = "E7F3B060-0E68-4FE3-B7A3-60A1E5E24E16",
+    [string] $ZoomTestId = "F2A44D58-E277-4A62-A22F-39D62A863443"
 )
 
 $ErrorActionPreference = "Stop"
@@ -208,6 +209,7 @@ $page2Images = Join-Path (Split-Path -Parent $page2Manifest) "Images"
 New-Item -ItemType Directory -Force -Path $page2Images | Out-Null
 Copy-Item -LiteralPath (Join-Path $projectRoot "assets\stream-deck\prayer-room-folder.png") -Destination (Join-Path $page2Images "PrayerRoomNice.png") -Force
 Set-Action $page2.Controllers[0].Actions "0,0" (New-FolderAction "Service" $ServiceId "Images/PrayerRoomNice.png")
+Set-Action $page2.Controllers[0].Actions "1,0" (New-FolderAction "Zoom Test" $ZoomTestId "Images/PrayerRoomNice.png")
 Save-Json $page2 $page2Manifest
 
 $fastingDir = Join-Path $profilesRoot $FastingPrayerId
@@ -314,6 +316,33 @@ $serviceProfile = [ordered]@{
 }
 
 Save-Json $serviceProfile $serviceManifest
+
+$zoomDir = Join-Path $profilesRoot $ZoomTestId
+New-Item -ItemType Directory -Force -Path $zoomDir | Out-Null
+$zoomManifest = Join-Path $zoomDir "manifest.json"
+
+$zoomProfile = [ordered]@{
+    Controllers = @(
+        [ordered]@{
+            Type = "Keypad"
+            Actions = [ordered]@{
+                "0,0" = New-ParentAction
+                "1,0" = New-OpenAction "Zoom Ready" "#2d8cff" "StreamDeck-Zoom-Ready.bat"
+                "2,0" = New-OpenAction "Open Zoom" "#8ecae6" "StreamDeck-Open-Zoom.bat"
+                "3,0" = New-OpenAction "Fix Routing" "#ffd166" "StreamDeck-Fix-Routing.bat"
+                "4,0" = New-OpenAction "Full Test" "#32d26f" "StreamDeck-Service-Full-Test.bat"
+                "1,1" = New-OpenAction "REAPER Rec" "#ff595e" "StreamDeck-Reaper-Rec.bat"
+                "2,1" = New-OpenAction "REAPER Stop" "#80ed99" "StreamDeck-Reaper-Stop.bat"
+                "3,1" = New-OpenAction "OBS Start" "#ff595e" "StreamDeck-OBS-Start-Recording.bat"
+                "4,1" = New-OpenAction "OBS Stop" "#ffb3c1" "StreamDeck-OBS-Stop-Recording.bat"
+            }
+        }
+    )
+    Icon = ""
+    Name = ""
+}
+
+Save-Json $zoomProfile $zoomManifest
 
 Write-Host "Backed up Stream Deck profile to $backupRoot" -ForegroundColor Cyan
 Write-Host "Installed Prayer Room folders while preserving the default Stream Deck buttons." -ForegroundColor Green
