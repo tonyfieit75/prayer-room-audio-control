@@ -39,7 +39,7 @@ $PrayerRoomConfig = @{
     BrowserAudioDeviceId = "{0.0.0.00000000}.{2001BF3F-94C4-45EE-AC4C-7DB8FB757C98}"
 
     # Optional OBS presenter/welcome image.
-    PresenterImagePath = Join-Path $PSScriptRoot "..\assets\presenter-le-cri-du-soir.png"
+    PresenterImagePath = Join-Path $PSScriptRoot "..\assets\presenter-le-cri-du-soir-zoom.png"
 
     # Optional Voicemeeter preset path. Voicemeeter may still require manual load
     # depending on installed version and command-line support.
