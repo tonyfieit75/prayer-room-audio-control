@@ -12,7 +12,7 @@ Zoom uses the same Voicemeeter send/return pattern as the WhatsApp setup:
 
 ```text
 SM58 + music -> Voicemeeter B2 -> Zoom microphone
-Zoom speaker -> CABLE-A Input -> CABLE-A Output -> Voicemeeter strip 2 CALLER -> ROOM+OBS
+Zoom speaker -> CABLE-A Input -> CABLE-A Output -> Voicemeeter strip 2 ZOOM/WA -> ROOM
 Final mix -> B1 -> OBS + REAPER final mix
 SM58 backup -> B3 -> REAPER mic-only backup
 ```
@@ -23,7 +23,7 @@ On page 2, open `Zoom Test`.
 
 Buttons:
 
-- `Zoom Ready`: applies Voicemeeter routing, sets Windows communication devices for Zoom, updates Zoom local audio hints, and launches Zoom.
+- `Zoom Ready`: closes Zoom, applies Voicemeeter routing, sets Windows communication devices for Zoom, updates Zoom local audio hints, and launches Zoom again.
 - `Open Zoom`: opens Zoom only.
 - `Fix Routing`: reapplies the stable Prayer Room routing.
 - `Full Test`: runs the current service test.
@@ -42,6 +42,8 @@ Inside a Zoom test meeting:
    - SM58 voice clearly.
    - Track/VLC music.
    - Browser audio if `Browser Audio` is active.
+
+If Zoom is already open when audio settings change, press `Zoom Ready` again. It must restart Zoom so the Speaker dropdown stops using an old cached device.
 
 ## Transition Plan
 

@@ -128,13 +128,13 @@ try {
     Write-Host "Applying safe Prayer Room routing..." -ForegroundColor Cyan
 
     Set-VmString "Strip(0).Label" "1 MIC -> OBS+WA"
-    Set-VmString "Strip(1).Label" "2 CALLER -> ROOM+OBS"
+    Set-VmString "Strip(1).Label" "2 ZOOM/WA -> ROOM"
     Set-VmString "Strip(2).Label" "3 MUSIC -> ALL"
     Set-VmString "Strip(5).Label" "6 PC AUDIO -> ROOM+OBS"
     Set-VmString "Strip(6).Label" "7 AUX -> ROOM+OBS"
     Set-VmString "Bus(0).Label" "A1 ROOM SPEAKERS"
     Set-VmString "Bus(5).Label" "B1 OBS REC"
-    Set-VmString "Bus(6).Label" "B2 WHATSAPP SEND"
+    Set-VmString "Bus(6).Label" "B2 ZOOM/WA SEND"
     Set-VmString "Bus(7).Label" "B3 MIC BACKUP"
 
     Set-VmString "Strip(0).Device.wdm" $PrayerRoomConfig.VoicemeeterMicDevice
@@ -157,7 +157,7 @@ try {
     Set-VmFloat "Strip(0).Gate" 0
     Set-VmFloat "Strip(0).Mute" 0
 
-    # WhatsApp caller audio returns through Cable A on the second hardware strip.
+    # Zoom and WhatsApp caller audio return through Cable A on the second hardware strip.
     # Send it to the room and OBS, but never back to WhatsApp's mic send.
     Set-VmFloat "Strip(1).A1" 1
     Set-VmFloat "Strip(1).A2" 0

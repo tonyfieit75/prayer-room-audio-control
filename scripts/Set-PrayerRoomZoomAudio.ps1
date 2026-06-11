@@ -101,6 +101,14 @@ if (-not (Test-Path -LiteralPath $PrayerRoomConfig.ZoomPath)) {
 }
 
 Write-Host "Preparing Zoom audio routing..." -ForegroundColor Cyan
+
+$zoomProcesses = Get-Process -Name "Zoom","CptHost" -ErrorAction SilentlyContinue
+if ($zoomProcesses) {
+    Write-Host "Closing Zoom so the speaker and microphone settings can be applied cleanly..." -ForegroundColor Yellow
+    $zoomProcesses | Stop-Process -Force
+    Start-Sleep -Seconds 3
+}
+
 & "$PSScriptRoot\Apply-Voicemeeter-PrayerRoom.ps1"
 & "$PSScriptRoot\Set-PrayerRoomMode.ps1" -Mode MicLive
 & "$PSScriptRoot\Set-PrayerRoomMode.ps1" -Mode CallerLive
@@ -145,7 +153,7 @@ if (Test-Path -LiteralPath $viperPath) {
 Write-Host ""
 Write-Host "Zoom microphone should be: $($PrayerRoomConfig.ZoomMicDeviceName)" -ForegroundColor Green
 Write-Host "Zoom speaker should be: $($PrayerRoomConfig.ZoomSpeakerDeviceName)" -ForegroundColor Green
-Write-Host "Zoom caller return should move Voicemeeter strip 2 CALLER -> ROOM+OBS." -ForegroundColor Cyan
+Write-Host "Zoom caller return should move Voicemeeter strip 2 ZOOM/WA CALLER -> ROOM+OBS." -ForegroundColor Cyan
 Write-Host "Your SM58 and music should reach Zoom through B2." -ForegroundColor Cyan
 Write-Host ""
 Write-Host "Manual Zoom settings to verify in the test meeting:" -ForegroundColor Yellow
