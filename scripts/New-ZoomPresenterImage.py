@@ -14,8 +14,6 @@ OUT_PNG = ASSET_DIR / "presenter-le-cri-du-soir-zoom.png"
 OUT_JPG = ASSET_DIR / "presenter-le-cri-du-soir-zoom.jpg"
 
 ZOOM_LINK = "https://us06web.zoom.us/j/83226656854?pwd=yRacgtj0oHlzR2WK7yjriqoBEy0G4z.1"
-MEETING_ID = "832 2665 6854"
-PASSCODE = "435543"
 TIME_TEXT = "Lundi au Vendredi  |  8:00 PM - 9:30 PM"
 TIME_ZONE = "Heure centrale"
 
@@ -286,7 +284,7 @@ def build() -> None:
     rounded_panel(img, (214, 708, 1066, 878), 28, (255, 255, 255, 22), (255, 255, 255, 44), 1)
     left_text(draw, (260, 740), "Comment rejoindre :", FONTS["sans_b"], (255, 239, 207), True)
     left_text(draw, (260, 795), "1. Scannez le code QR avec votre téléphone", FONTS["small"], soft)
-    left_text(draw, (260, 834), "2. Ou ouvrez Zoom et entrez l’ID + le code", FONTS["small"], soft)
+    left_text(draw, (260, 834), "2. Ou cliquez le lien Zoom envoyé dans WhatsApp", FONTS["small"], soft)
 
     qr = qr_image(ZOOM_LINK, 392)
     draw.rounded_rectangle((1298, 164, 1730, 612), radius=28, fill=(255, 255, 255), outline=(12, 54, 82), width=3)
@@ -295,9 +293,9 @@ def build() -> None:
     centered_text(draw, (1514, 661), "Rejoindre avec Zoom", FONTS["small_b"], (255, 255, 255), False)
     centered_text(draw, (1514, 691), "Scannez le code", FONTS["small_b"], (255, 255, 255), False)
     draw.rounded_rectangle((1306, 746, 1722, 878), radius=20, fill=(255, 255, 255, 150), outline=(18, 108, 181), width=2)
-    centered_text(draw, (1514, 774), "Meeting ID", FONTS["tiny_b"], ink, False)
-    centered_text(draw, (1514, 818), MEETING_ID, FONTS["sans_b"], ink, False)
-    centered_text(draw, (1514, 854), f"Passcode: {PASSCODE}", FONTS["small_b"], ink, False)
+    centered_text(draw, (1514, 780), "Aucun ID à entrer", FONTS["small_b"], ink, False)
+    centered_text(draw, (1514, 820), "Le lien ouvre Zoom", FONTS["small_b"], ink, False)
+    centered_text(draw, (1514, 854), "automatiquement", FONTS["small_b"], ink, False)
     draw.rounded_rectangle((1294, 900, 1734, 934), radius=17, fill=green)
     centered_text(draw, (1514, 917), "Les micros sont coupés à l’entrée", FONTS["tiny_b"], (255, 255, 255), False)
     draw.rounded_rectangle((146, 966, W - 146, 1018), radius=18, fill=(0, 13, 31, 170), outline=(255, 255, 255, 42), width=1)

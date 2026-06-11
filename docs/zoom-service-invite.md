@@ -18,6 +18,8 @@ Meeting ID: 832 2665 6854
 
 Passcode: 435543
 
+Members should use the full join link above or the QR code on the presenter. They should not need to type the Meeting ID because the link already includes the meeting and passcode information.
+
 ## Recommended Zoom Settings
 
 - Waiting Room: off
