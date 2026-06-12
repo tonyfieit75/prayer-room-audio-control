@@ -115,6 +115,7 @@ Use this folder for REAPER and OBS recording controls.
 | REAPER Stop | `C:\Users\tonyf\Documents\Codex-Projects\prayer-room-audio-control\StreamDeck-Reaper-Stop.bat` | Stops REAPER recording, accepts saved media, and converts the new WAV files to MP3 |
 | OBS Start | `C:\Users\tonyf\Documents\Codex-Projects\prayer-room-audio-control\StreamDeck-OBS-Start-Recording.bat` | Starts OBS recording |
 | OBS Stop | `C:\Users\tonyf\Documents\Codex-Projects\prayer-room-audio-control\StreamDeck-OBS-Stop-Recording.bat` | Stops OBS recording |
+| Open OBS | `C:\Users\tonyf\Documents\Codex-Projects\prayer-room-audio-control\StreamDeck-Open-OBS.bat` | Opens OBS with the Zoom presenter scene ready |
 | Make MP3 | `C:\Users\tonyf\Documents\Codex-Projects\prayer-room-audio-control\StreamDeck-Make-MP3.bat` | Converts the newest OBS recording to MP3 |
 | Open Recs | `C:\Users\tonyf\Documents\Codex-Projects\prayer-room-audio-control\StreamDeck-Open-Recordings.bat` | Opens the recording folder |
 | YT MP3 | `C:\Users\tonyf\Documents\Codex-Projects\prayer-room-audio-control\StreamDeck-YouTube-MP3.bat` | Prompts for a YouTube URL and converts permitted audio to MP3 |
@@ -229,6 +230,7 @@ Current defaults:
 
 `Start Room` enables OBS WebSocket before opening OBS. Use:
 
+- `Open OBS` in the Zoom folder to open OBS with the Zoom presenter image.
 - `OBS Start` to begin recording.
 - `OBS Stop` to end recording.
 - `OBS Pause` to temporarily stop recording into the current file.

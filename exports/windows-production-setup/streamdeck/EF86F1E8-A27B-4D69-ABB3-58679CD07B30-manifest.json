@@ -1,0 +1,509 @@
+﻿{
+    "Controllers":  [
+                        {
+                            "Actions":  {
+                                            "0,0":  {
+                                                        "ActionID":  "655a0fd5-853a-48ec-ad05-c9248a6c382a",
+                                                        "LinkedTitle":  true,
+                                                        "Name":  "Create Folder",
+                                                        "Plugin":  {
+                                                                       "Name":  "Create Folder",
+                                                                       "UUID":  "com.elgato.streamdeck.profile.openchild",
+                                                                       "Version":  "1.0"
+                                                                   },
+                                                        "Resources":  null,
+                                                        "Settings":  {
+                                                                         "ProfileUUID":  "3cffbc46-569a-4a50-ac41-2a5e599aa560"
+                                                                     },
+                                                        "State":  0,
+                                                        "States":  [
+                                                                       {
+                                                                           "FontFamily":  "",
+                                                                           "FontSize":  12,
+                                                                           "FontStyle":  "",
+                                                                           "FontUnderline":  false,
+                                                                           "Image":  "Images/FF7FMA19452RL2PP6Q517DVSE0Z.png",
+                                                                           "OutlineThickness":  2,
+                                                                           "ShowTitle":  true,
+                                                                           "Title":  "Apps",
+                                                                           "TitleAlignment":  "bottom",
+                                                                           "TitleColor":  "#ffffff"
+                                                                       }
+                                                                   ],
+                                                        "UUID":  "com.elgato.streamdeck.profile.openchild"
+                                                    },
+                                            "0,1":  {
+                                                        "ActionID":  "a5803a92-d8fe-458e-a4ec-d2d468f4e47f",
+                                                        "LinkedTitle":  true,
+                                                        "Name":  "Create Folder",
+                                                        "Plugin":  {
+                                                                       "Name":  "Create Folder",
+                                                                       "UUID":  "com.elgato.streamdeck.profile.openchild",
+                                                                       "Version":  "1.0"
+                                                                   },
+                                                        "Resources":  null,
+                                                        "Settings":  {
+                                                                         "ProfileUUID":  "0fe2ce3f-3f00-4a31-b78d-80d3d3d05517"
+                                                                     },
+                                                        "State":  0,
+                                                        "States":  [
+                                                                       {
+                                                                           "FontFamily":  "",
+                                                                           "FontSize":  12,
+                                                                           "FontStyle":  "",
+                                                                           "FontUnderline":  false,
+                                                                           "Image":  "Images/16DFVQON750FLEASM534TO2CD0Z.png",
+                                                                           "OutlineThickness":  2,
+                                                                           "ShowTitle":  true,
+                                                                           "Title":  "Tutorials",
+                                                                           "TitleAlignment":  "bottom",
+                                                                           "TitleColor":  "#ffffff"
+                                                                       }
+                                                                   ],
+                                                        "UUID":  "com.elgato.streamdeck.profile.openchild"
+                                                    },
+                                            "0,2":  {
+                                                        "ActionID":  "55375789-0ee3-4d0b-8e7c-125b76ebde21",
+                                                        "LinkedTitle":  true,
+                                                        "Name":  "Multimedia",
+                                                        "Plugin":  {
+                                                                       "Name":  "Multimedia",
+                                                                       "UUID":  "com.elgato.streamdeck.system.multimedia",
+                                                                       "Version":  "1.0"
+                                                                   },
+                                                        "Resources":  null,
+                                                        "Settings":  {
+                                                                         "actionIdx":  4
+                                                                     },
+                                                        "State":  0,
+                                                        "States":  [
+                                                                       {
+                                                                           "Image":  "Images/T2TFWLDLKP7WD1117INQB63EVKZ.png"
+                                                                       }
+                                                                   ],
+                                                        "UUID":  "com.elgato.streamdeck.system.multimedia"
+                                                    },
+                                            "1,0":  {
+                                                        "ActionID":  "c9b3928e-6e99-4bba-9f30-0f6938130216",
+                                                        "LinkedTitle":  true,
+                                                        "Name":  "Create Folder",
+                                                        "Plugin":  {
+                                                                       "Name":  "Create Folder",
+                                                                       "UUID":  "com.elgato.streamdeck.profile.openchild",
+                                                                       "Version":  "1.0"
+                                                                   },
+                                                        "Resources":  null,
+                                                        "Settings":  {
+                                                                         "ProfileUUID":  "3085fc46-1c60-4959-b0ca-6838ebb6cc2a"
+                                                                     },
+                                                        "State":  0,
+                                                        "States":  [
+                                                                       {
+                                                                           "FontFamily":  "",
+                                                                           "FontSize":  12,
+                                                                           "FontStyle":  "",
+                                                                           "FontUnderline":  false,
+                                                                           "Image":  "Images/T43SBL4S7P14597QETA5DFD9O8Z.png",
+                                                                           "OutlineThickness":  2,
+                                                                           "ShowTitle":  true,
+                                                                           "Title":  "Links",
+                                                                           "TitleAlignment":  "bottom",
+                                                                           "TitleColor":  "#ffffff"
+                                                                       }
+                                                                   ],
+                                                        "UUID":  "com.elgato.streamdeck.profile.openchild"
+                                                    },
+                                            "1,1":  {
+                                                        "ActionID":  "54cda6b0-9861-4486-b3d1-d67bff222e23",
+                                                        "LinkedTitle":  true,
+                                                        "Name":  "Create Folder",
+                                                        "Plugin":  {
+                                                                       "Name":  "Create Folder",
+                                                                       "UUID":  "com.elgato.streamdeck.profile.openchild",
+                                                                       "Version":  "1.0"
+                                                                   },
+                                                        "Resources":  null,
+                                                        "Settings":  {
+                                                                         "ProfileUUID":  "db46ad94-6a0f-43db-b0dd-bdf7eaa73d23"
+                                                                     },
+                                                        "State":  0,
+                                                        "States":  [
+                                                                       {
+                                                                           "FontFamily":  "",
+                                                                           "FontSize":  12,
+                                                                           "FontStyle":  "",
+                                                                           "FontUnderline":  false,
+                                                                           "Image":  "Images/754ASOC60P1CL546AJ0NROV9VGZ.png",
+                                                                           "OutlineThickness":  2,
+                                                                           "ShowTitle":  true,
+                                                                           "Title":  "Emojis",
+                                                                           "TitleAlignment":  "bottom",
+                                                                           "TitleColor":  "#ffffff"
+                                                                       }
+                                                                   ],
+                                                        "UUID":  "com.elgato.streamdeck.profile.openchild"
+                                                    },
+                                            "1,2":  {
+                                                        "ActionID":  "8a68c411-922b-4f7a-afe4-fbcb85c83308",
+                                                        "LinkedTitle":  true,
+                                                        "Name":  "Multimedia",
+                                                        "Plugin":  {
+                                                                       "Name":  "Multimedia",
+                                                                       "UUID":  "com.elgato.streamdeck.system.multimedia",
+                                                                       "Version":  "1.0"
+                                                                   },
+                                                        "Resources":  null,
+                                                        "Settings":  {
+                                                                         "actionIdx":  6
+                                                                     },
+                                                        "State":  0,
+                                                        "States":  [
+                                                                       {
+                                                                           "Image":  "Images/N0JFJW87OH4BL72H9OC8EDNTJGZ.png"
+                                                                       }
+                                                                   ],
+                                                        "UUID":  "com.elgato.streamdeck.system.multimedia"
+                                                    },
+                                            "2,0":  {
+                                                        "ActionID":  "8a970bea-8e8e-4aca-9c66-87844002758c",
+                                                        "LinkedTitle":  true,
+                                                        "Name":  "Hotkey",
+                                                        "Plugin":  {
+                                                                       "Name":  "Activate a Key Command",
+                                                                       "UUID":  "com.elgato.streamdeck.system.hotkey",
+                                                                       "Version":  "1.0"
+                                                                   },
+                                                        "Resources":  null,
+                                                        "Settings":  {
+                                                                         "Coalesce":  true,
+                                                                         "Hotkeys":  [
+                                                                                         {
+                                                                                             "KeyCmd":  true,
+                                                                                             "KeyCtrl":  false,
+                                                                                             "KeyModifiers":  9,
+                                                                                             "KeyOption":  false,
+                                                                                             "KeyShift":  true,
+                                                                                             "NativeCode":  83,
+                                                                                             "QTKeyCode":  83,
+                                                                                             "VKeyCode":  83
+                                                                                         },
+                                                                                         {
+                                                                                             "KeyCmd":  false,
+                                                                                             "KeyCtrl":  false,
+                                                                                             "KeyModifiers":  0,
+                                                                                             "KeyOption":  false,
+                                                                                             "KeyShift":  false,
+                                                                                             "NativeCode":  146,
+                                                                                             "QTKeyCode":  33554431,
+                                                                                             "VKeyCode":  -1
+                                                                                         },
+                                                                                         {
+                                                                                             "KeyCmd":  false,
+                                                                                             "KeyCtrl":  false,
+                                                                                             "KeyModifiers":  0,
+                                                                                             "KeyOption":  false,
+                                                                                             "KeyShift":  false,
+                                                                                             "NativeCode":  146,
+                                                                                             "QTKeyCode":  33554431,
+                                                                                             "VKeyCode":  -1
+                                                                                         },
+                                                                                         {
+                                                                                             "KeyCmd":  false,
+                                                                                             "KeyCtrl":  false,
+                                                                                             "KeyModifiers":  0,
+                                                                                             "KeyOption":  false,
+                                                                                             "KeyShift":  false,
+                                                                                             "NativeCode":  146,
+                                                                                             "QTKeyCode":  33554431,
+                                                                                             "VKeyCode":  -1
+                                                                                         }
+                                                                                     ]
+                                                                     },
+                                                        "State":  0,
+                                                        "States":  [
+                                                                       {
+                                                                           "FontFamily":  "",
+                                                                           "FontSize":  12,
+                                                                           "FontStyle":  "",
+                                                                           "FontUnderline":  false,
+                                                                           "Image":  "Images/JGQFTRWQS96H540GWJMHTV7O78Z.png",
+                                                                           "OutlineThickness":  2,
+                                                                           "ShowTitle":  true,
+                                                                           "Title":  "Screen\n\n\n\nShot",
+                                                                           "TitleAlignment":  "bottom",
+                                                                           "TitleColor":  "#ffffff"
+                                                                       }
+                                                                   ],
+                                                        "UUID":  "com.elgato.streamdeck.system.hotkey"
+                                                    },
+                                            "2,1":  {
+                                                        "ActionID":  "1733f3be-136a-4f1f-a14e-9ef8c91c3c37",
+                                                        "LinkedTitle":  true,
+                                                        "Name":  "Hotkey",
+                                                        "Plugin":  {
+                                                                       "Name":  "Activate a Key Command",
+                                                                       "UUID":  "com.elgato.streamdeck.system.hotkey",
+                                                                       "Version":  "1.0"
+                                                                   },
+                                                        "Resources":  null,
+                                                        "Settings":  {
+                                                                         "Coalesce":  true,
+                                                                         "Hotkeys":  [
+                                                                                         {
+                                                                                             "KeyCmd":  true,
+                                                                                             "KeyCtrl":  false,
+                                                                                             "KeyModifiers":  8,
+                                                                                             "KeyOption":  false,
+                                                                                             "KeyShift":  false,
+                                                                                             "NativeCode":  68,
+                                                                                             "QTKeyCode":  68,
+                                                                                             "VKeyCode":  68
+                                                                                         },
+                                                                                         {
+                                                                                             "KeyCmd":  false,
+                                                                                             "KeyCtrl":  false,
+                                                                                             "KeyModifiers":  0,
+                                                                                             "KeyOption":  false,
+                                                                                             "KeyShift":  false,
+                                                                                             "NativeCode":  146,
+                                                                                             "QTKeyCode":  33554431,
+                                                                                             "VKeyCode":  -1
+                                                                                         },
+                                                                                         {
+                                                                                             "KeyCmd":  false,
+                                                                                             "KeyCtrl":  false,
+                                                                                             "KeyModifiers":  0,
+                                                                                             "KeyOption":  false,
+                                                                                             "KeyShift":  false,
+                                                                                             "NativeCode":  146,
+                                                                                             "QTKeyCode":  33554431,
+                                                                                             "VKeyCode":  -1
+                                                                                         },
+                                                                                         {
+                                                                                             "KeyCmd":  false,
+                                                                                             "KeyCtrl":  false,
+                                                                                             "KeyModifiers":  0,
+                                                                                             "KeyOption":  false,
+                                                                                             "KeyShift":  false,
+                                                                                             "NativeCode":  146,
+                                                                                             "QTKeyCode":  33554431,
+                                                                                             "VKeyCode":  -1
+                                                                                         }
+                                                                                     ]
+                                                                     },
+                                                        "State":  0,
+                                                        "States":  [
+                                                                       {
+                                                                           "FontFamily":  "",
+                                                                           "FontSize":  12,
+                                                                           "FontStyle":  "",
+                                                                           "FontUnderline":  false,
+                                                                           "Image":  "Images/5T60Q7EID97H56V5PMN4TTOH98Z.png",
+                                                                           "OutlineThickness":  2,
+                                                                           "ShowTitle":  true,
+                                                                           "Title":  "Show\n\n\n\nDesktop",
+                                                                           "TitleAlignment":  "bottom",
+                                                                           "TitleColor":  "#ffffff"
+                                                                       }
+                                                                   ],
+                                                        "UUID":  "com.elgato.streamdeck.system.hotkey"
+                                                    },
+                                            "2,2":  {
+                                                        "ActionID":  "daecb243-b6cc-45ac-97ec-f50ddd9adcb7",
+                                                        "LinkedTitle":  true,
+                                                        "Name":  "Multimedia",
+                                                        "Plugin":  {
+                                                                       "Name":  "Multimedia",
+                                                                       "UUID":  "com.elgato.streamdeck.system.multimedia",
+                                                                       "Version":  "1.0"
+                                                                   },
+                                                        "Resources":  null,
+                                                        "Settings":  {
+                                                                         "actionIdx":  5
+                                                                     },
+                                                        "State":  0,
+                                                        "States":  [
+                                                                       {
+                                                                           "Image":  "Images/CFKLHJ028561F8QHW8G9LRS4NSZ.png"
+                                                                       }
+                                                                   ],
+                                                        "UUID":  "com.elgato.streamdeck.system.multimedia"
+                                                    },
+                                            "3,0":  {
+                                                        "ActionID":  "b62612c5-d494-4f2a-bafa-c6023082a6c0",
+                                                        "LinkedTitle":  true,
+                                                        "Name":  "Folder",
+                                                        "Plugin":  {
+                                                                       "Name":  "Profiles",
+                                                                       "UUID":  "com.elgato.streamdeck.profile",
+                                                                       "Version":  "1.0"
+                                                                   },
+                                                        "Resources":  null,
+                                                        "Settings":  {
+                                                                         "ProfileUUID":  "F9F42588-129F-4D3D-847C-F5183C3AD43A"
+                                                                     },
+                                                        "State":  0,
+                                                        "States":  [
+                                                                       {
+                                                                           "FontFamily":  "",
+                                                                           "FontSize":  12,
+                                                                           "FontStyle":  "",
+                                                                           "FontUnderline":  false,
+                                                                           "Image":  "Images/PrayerRoomNice.png",
+                                                                           "OutlineThickness":  2,
+                                                                           "ShowTitle":  true,
+                                                                           "Title":  "Prayer Room 1",
+                                                                           "TitleAlignment":  "bottom",
+                                                                           "TitleColor":  "#ffffff"
+                                                                       }
+                                                                   ],
+                                                        "UUID":  "com.elgato.streamdeck.profile.openchild"
+                                                    },
+                                            "3,1":  {
+                                                        "ActionID":  "cbc91e97-49a2-40a3-87cd-571eafdc7555",
+                                                        "LinkedTitle":  true,
+                                                        "Name":  "Folder",
+                                                        "Plugin":  {
+                                                                       "Name":  "Profiles",
+                                                                       "UUID":  "com.elgato.streamdeck.profile",
+                                                                       "Version":  "1.0"
+                                                                   },
+                                                        "Resources":  null,
+                                                        "Settings":  {
+                                                                         "ProfileUUID":  "B0F84F93-F8D4-4F7D-A51C-1191853830D9"
+                                                                     },
+                                                        "State":  0,
+                                                        "States":  [
+                                                                       {
+                                                                           "FontFamily":  "",
+                                                                           "FontSize":  12,
+                                                                           "FontStyle":  "",
+                                                                           "FontUnderline":  false,
+                                                                           "Image":  "Images/PrayerRoomNice.png",
+                                                                           "OutlineThickness":  2,
+                                                                           "ShowTitle":  true,
+                                                                           "Title":  "Fasting",
+                                                                           "TitleAlignment":  "bottom",
+                                                                           "TitleColor":  "#ffffff"
+                                                                       }
+                                                                   ],
+                                                        "UUID":  "com.elgato.streamdeck.profile.openchild"
+                                                    },
+                                            "4,0":  {
+                                                        "ActionID":  "4b0f5ca9-5561-49d5-8845-49a200c99c0c",
+                                                        "LinkedTitle":  true,
+                                                        "Name":  "Folder",
+                                                        "Plugin":  {
+                                                                       "Name":  "Profiles",
+                                                                       "UUID":  "com.elgato.streamdeck.profile",
+                                                                       "Version":  "1.0"
+                                                                   },
+                                                        "Resources":  null,
+                                                        "Settings":  {
+                                                                         "ProfileUUID":  "6A5C8433-7C48-4B95-A425-AFA88E12D22F"
+                                                                     },
+                                                        "State":  0,
+                                                        "States":  [
+                                                                       {
+                                                                           "FontFamily":  "",
+                                                                           "FontSize":  12,
+                                                                           "FontStyle":  "",
+                                                                           "FontUnderline":  false,
+                                                                           "Image":  "Images/PrayerRoomNice.png",
+                                                                           "OutlineThickness":  2,
+                                                                           "ShowTitle":  true,
+                                                                           "Title":  "Prayer Room 2",
+                                                                           "TitleAlignment":  "bottom",
+                                                                           "TitleColor":  "#ffffff"
+                                                                       }
+                                                                   ],
+                                                        "UUID":  "com.elgato.streamdeck.profile.openchild"
+                                                    },
+                                            "4,2":  {
+                                                        "ActionID":  "01afb9b2-c6ce-41b9-95d1-9eaf182ae7f7",
+                                                        "LinkedTitle":  true,
+                                                        "Name":  "Next Page",
+                                                        "Plugin":  {
+                                                                       "Name":  "Pages",
+                                                                       "UUID":  "com.elgato.streamdeck.page",
+                                                                       "Version":  "1.0"
+                                                                   },
+                                                        "Resources":  null,
+                                                        "Settings":  {
+
+                                                                     },
+                                                        "State":  0,
+                                                        "States":  [
+                                                                       {
+                                                                           "Image":  "Images/85QDMQC1J130HDOJI5G2MDDGHKZ.png"
+                                                                       }
+                                                                   ],
+                                                        "UUID":  "com.elgato.streamdeck.page.next"
+                                                    },
+                                            "4,1":  {
+                                                        "ActionID":  "56231587-3a29-4d6b-91ba-f21554743e68",
+                                                        "LinkedTitle":  true,
+                                                        "Name":  "Folder",
+                                                        "Plugin":  {
+                                                                       "Name":  "Profiles",
+                                                                       "UUID":  "com.elgato.streamdeck.profile",
+                                                                       "Version":  "1.0"
+                                                                   },
+                                                        "Resources":  null,
+                                                        "Settings":  {
+                                                                         "ProfileUUID":  "7C9C154A-612D-4C0E-96D9-0E2571B96E0B"
+                                                                     },
+                                                        "State":  0,
+                                                        "States":  [
+                                                                       {
+                                                                           "FontFamily":  "",
+                                                                           "FontSize":  12,
+                                                                           "FontStyle":  "",
+                                                                           "FontUnderline":  false,
+                                                                           "Image":  "Images/PrayerRoomNice.png",
+                                                                           "OutlineThickness":  2,
+                                                                           "ShowTitle":  true,
+                                                                           "Title":  "Spots",
+                                                                           "TitleAlignment":  "bottom",
+                                                                           "TitleColor":  "#ffffff"
+                                                                       }
+                                                                   ],
+                                                        "UUID":  "com.elgato.streamdeck.profile.openchild"
+                                                    },
+                                            "3,2":  {
+                                                        "ActionID":  "c3531d5e-6fb2-4d57-bdeb-a29e69129fbf",
+                                                        "LinkedTitle":  true,
+                                                        "Name":  "Folder",
+                                                        "Plugin":  {
+                                                                       "Name":  "Profiles",
+                                                                       "UUID":  "com.elgato.streamdeck.profile",
+                                                                       "Version":  "1.0"
+                                                                   },
+                                                        "Resources":  null,
+                                                        "Settings":  {
+                                                                         "ProfileUUID":  "3486C803-2D1B-444C-8F8D-1E45CDB0833D"
+                                                                     },
+                                                        "State":  0,
+                                                        "States":  [
+                                                                       {
+                                                                           "FontFamily":  "",
+                                                                           "FontSize":  12,
+                                                                           "FontStyle":  "",
+                                                                           "FontUnderline":  false,
+                                                                           "Image":  "Images/PrayerRoomNice.png",
+                                                                           "OutlineThickness":  2,
+                                                                           "ShowTitle":  true,
+                                                                           "Title":  "Recording",
+                                                                           "TitleAlignment":  "bottom",
+                                                                           "TitleColor":  "#ffffff"
+                                                                       }
+                                                                   ],
+                                                        "UUID":  "com.elgato.streamdeck.profile.openchild"
+                                                    }
+                                        },
+                            "Type":  "Keypad"
+                        }
+                    ],
+    "Icon":  "",
+    "Name":  ""
+}

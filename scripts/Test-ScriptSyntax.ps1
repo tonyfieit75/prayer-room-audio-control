@@ -27,6 +27,7 @@ $scripts = @(
     "Convert-YouTubeUrlToMp3.ps1",
     "Enable-ObsWebSocket.ps1",
     "Invoke-ObsRecording.ps1",
+    "Open-ZoomObsPresenter.ps1",
     "Open-RecordingsFolder.ps1",
     "Open-WhatsAppGroup.ps1",
     "Install-StreamDeckExtraButtons.ps1",

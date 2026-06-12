@@ -25,10 +25,13 @@ Buttons:
 
 - `Zoom Ready`: closes Zoom, applies Voicemeeter routing, sets Windows communication devices for Zoom, updates Zoom local audio hints, and launches Zoom again.
 - `Open Zoom`: opens Zoom only.
+- `Open OBS`: refreshes the OBS Prayer Room scene with the Zoom presenter image, then opens OBS in that scene.
 - `Fix Routing`: reapplies the stable Prayer Room routing.
 - `Full Test`: runs the current service test.
 - `REAPER Rec` / `REAPER Stop`: backup recording test.
 - `OBS Start` / `OBS Stop`: OBS recording test.
+
+Use `Open OBS` first, then `OBS Start` when you are ready to record. Use `OBS Stop` to finish the recording.
 
 ## Manual Zoom Settings To Verify
 

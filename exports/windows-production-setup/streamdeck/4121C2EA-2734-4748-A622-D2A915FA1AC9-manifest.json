@@ -1,0 +1,533 @@
+﻿{
+    "Controllers":  [
+                        {
+                            "Actions":  {
+                                            "0,2":  {
+                                                        "ActionID":  "5f321e6b-c787-4baf-ad2c-4e44cd265232",
+                                                        "LinkedTitle":  true,
+                                                        "Name":  "Previous Page",
+                                                        "Plugin":  {
+                                                                       "Name":  "Pages",
+                                                                       "UUID":  "com.elgato.streamdeck.page",
+                                                                       "Version":  "1.0"
+                                                                   },
+                                                        "Resources":  null,
+                                                        "Settings":  {
+
+                                                                     },
+                                                        "State":  0,
+                                                        "States":  [
+                                                                       {
+                                                                           "Image":  "Images/OMQMRT7HEP1NP5T0C2BLKPGA3GZ.png"
+                                                                       }
+                                                                   ],
+                                                        "UUID":  "com.elgato.streamdeck.page.previous"
+                                                    },
+                                            "1,0":  {
+                                                        "ActionID":  "1713f8d9-61b7-4bfb-9f12-380f2d98917d",
+                                                        "LinkedTitle":  true,
+                                                        "Name":  "Folder",
+                                                        "Plugin":  {
+                                                                       "Name":  "Profiles",
+                                                                       "UUID":  "com.elgato.streamdeck.profile",
+                                                                       "Version":  "1.0"
+                                                                   },
+                                                        "Resources":  null,
+                                                        "Settings":  {
+                                                                         "ProfileUUID":  "F2A44D58-E277-4A62-A22F-39D62A863443"
+                                                                     },
+                                                        "State":  0,
+                                                        "States":  [
+                                                                       {
+                                                                           "FontFamily":  "",
+                                                                           "FontSize":  12,
+                                                                           "FontStyle":  "",
+                                                                           "FontUnderline":  false,
+                                                                           "Image":  "Images/PrayerRoomNice.png",
+                                                                           "OutlineThickness":  2,
+                                                                           "ShowTitle":  true,
+                                                                           "Title":  "Zoom Test",
+                                                                           "TitleAlignment":  "bottom",
+                                                                           "TitleColor":  "#ffffff"
+                                                                       }
+                                                                   ],
+                                                        "UUID":  "com.elgato.streamdeck.profile.openchild"
+                                                    },
+                                            "1,1":  {
+                                                        "ActionID":  "2f15213d-c89d-4c6e-8510-0b1739eb8eea",
+                                                        "LinkedTitle":  true,
+                                                        "Name":  "Hotkey",
+                                                        "Plugin":  {
+                                                                       "Name":  "Activate a Key Command",
+                                                                       "UUID":  "com.elgato.streamdeck.system.hotkey",
+                                                                       "Version":  "1.0"
+                                                                   },
+                                                        "Resources":  null,
+                                                        "Settings":  {
+                                                                         "Coalesce":  true,
+                                                                         "Hotkeys":  [
+                                                                                         {
+                                                                                             "KeyCmd":  false,
+                                                                                             "KeyCtrl":  false,
+                                                                                             "KeyModifiers":  0,
+                                                                                             "KeyOption":  false,
+                                                                                             "KeyShift":  false,
+                                                                                             "NativeCode":  146,
+                                                                                             "QTKeyCode":  33554431,
+                                                                                             "VKeyCode":  -1
+                                                                                         },
+                                                                                         {
+                                                                                             "KeyCmd":  false,
+                                                                                             "KeyCtrl":  false,
+                                                                                             "KeyModifiers":  0,
+                                                                                             "KeyOption":  false,
+                                                                                             "KeyShift":  false,
+                                                                                             "NativeCode":  146,
+                                                                                             "QTKeyCode":  33554431,
+                                                                                             "VKeyCode":  -1
+                                                                                         },
+                                                                                         {
+                                                                                             "KeyCmd":  false,
+                                                                                             "KeyCtrl":  false,
+                                                                                             "KeyModifiers":  0,
+                                                                                             "KeyOption":  false,
+                                                                                             "KeyShift":  false,
+                                                                                             "NativeCode":  146,
+                                                                                             "QTKeyCode":  33554431,
+                                                                                             "VKeyCode":  -1
+                                                                                         },
+                                                                                         {
+                                                                                             "KeyCmd":  false,
+                                                                                             "KeyCtrl":  false,
+                                                                                             "KeyModifiers":  0,
+                                                                                             "KeyOption":  false,
+                                                                                             "KeyShift":  false,
+                                                                                             "NativeCode":  146,
+                                                                                             "QTKeyCode":  33554431,
+                                                                                             "VKeyCode":  -1
+                                                                                         }
+                                                                                     ]
+                                                                     },
+                                                        "State":  0,
+                                                        "States":  [
+                                                                       {
+                                                                           "Image":  "Images/DDVWI6H1916MW41EA85FW81JLGZ.png"
+                                                                       }
+                                                                   ],
+                                                        "UUID":  "com.elgato.streamdeck.system.hotkey"
+                                                    },
+                                            "2,0":  {
+                                                        "ActionID":  "2029f396-b1b0-4c86-b5e8-b8febb4289ef",
+                                                        "LinkedTitle":  true,
+                                                        "Name":  "Hotkey",
+                                                        "Plugin":  {
+                                                                       "Name":  "Activate a Key Command",
+                                                                       "UUID":  "com.elgato.streamdeck.system.hotkey",
+                                                                       "Version":  "1.0"
+                                                                   },
+                                                        "Resources":  null,
+                                                        "Settings":  {
+                                                                         "Coalesce":  true,
+                                                                         "Hotkeys":  [
+                                                                                         {
+                                                                                             "KeyCmd":  false,
+                                                                                             "KeyCtrl":  false,
+                                                                                             "KeyModifiers":  0,
+                                                                                             "KeyOption":  false,
+                                                                                             "KeyShift":  false,
+                                                                                             "NativeCode":  146,
+                                                                                             "QTKeyCode":  33554431,
+                                                                                             "VKeyCode":  -1
+                                                                                         },
+                                                                                         {
+                                                                                             "KeyCmd":  false,
+                                                                                             "KeyCtrl":  false,
+                                                                                             "KeyModifiers":  0,
+                                                                                             "KeyOption":  false,
+                                                                                             "KeyShift":  false,
+                                                                                             "NativeCode":  146,
+                                                                                             "QTKeyCode":  33554431,
+                                                                                             "VKeyCode":  -1
+                                                                                         },
+                                                                                         {
+                                                                                             "KeyCmd":  false,
+                                                                                             "KeyCtrl":  false,
+                                                                                             "KeyModifiers":  0,
+                                                                                             "KeyOption":  false,
+                                                                                             "KeyShift":  false,
+                                                                                             "NativeCode":  146,
+                                                                                             "QTKeyCode":  33554431,
+                                                                                             "VKeyCode":  -1
+                                                                                         },
+                                                                                         {
+                                                                                             "KeyCmd":  false,
+                                                                                             "KeyCtrl":  false,
+                                                                                             "KeyModifiers":  0,
+                                                                                             "KeyOption":  false,
+                                                                                             "KeyShift":  false,
+                                                                                             "NativeCode":  146,
+                                                                                             "QTKeyCode":  33554431,
+                                                                                             "VKeyCode":  -1
+                                                                                         }
+                                                                                     ]
+                                                                     },
+                                                        "State":  0,
+                                                        "States":  [
+                                                                       {
+                                                                           "Image":  "Images/7V8CG0BPL16JF1N6SSB465WP8OZ.png"
+                                                                       }
+                                                                   ],
+                                                        "UUID":  "com.elgato.streamdeck.system.hotkey"
+                                                    },
+                                            "2,1":  {
+                                                        "ActionID":  "2d574d29-23a3-4ec5-a9b9-039359a81cc7",
+                                                        "LinkedTitle":  true,
+                                                        "Name":  "Hotkey",
+                                                        "Plugin":  {
+                                                                       "Name":  "Activate a Key Command",
+                                                                       "UUID":  "com.elgato.streamdeck.system.hotkey",
+                                                                       "Version":  "1.0"
+                                                                   },
+                                                        "Resources":  null,
+                                                        "Settings":  {
+                                                                         "Coalesce":  true,
+                                                                         "Hotkeys":  [
+                                                                                         {
+                                                                                             "KeyCmd":  false,
+                                                                                             "KeyCtrl":  false,
+                                                                                             "KeyModifiers":  0,
+                                                                                             "KeyOption":  false,
+                                                                                             "KeyShift":  false,
+                                                                                             "NativeCode":  146,
+                                                                                             "QTKeyCode":  33554431,
+                                                                                             "VKeyCode":  -1
+                                                                                         },
+                                                                                         {
+                                                                                             "KeyCmd":  false,
+                                                                                             "KeyCtrl":  false,
+                                                                                             "KeyModifiers":  0,
+                                                                                             "KeyOption":  false,
+                                                                                             "KeyShift":  false,
+                                                                                             "NativeCode":  146,
+                                                                                             "QTKeyCode":  33554431,
+                                                                                             "VKeyCode":  -1
+                                                                                         },
+                                                                                         {
+                                                                                             "KeyCmd":  false,
+                                                                                             "KeyCtrl":  false,
+                                                                                             "KeyModifiers":  0,
+                                                                                             "KeyOption":  false,
+                                                                                             "KeyShift":  false,
+                                                                                             "NativeCode":  146,
+                                                                                             "QTKeyCode":  33554431,
+                                                                                             "VKeyCode":  -1
+                                                                                         },
+                                                                                         {
+                                                                                             "KeyCmd":  false,
+                                                                                             "KeyCtrl":  false,
+                                                                                             "KeyModifiers":  0,
+                                                                                             "KeyOption":  false,
+                                                                                             "KeyShift":  false,
+                                                                                             "NativeCode":  146,
+                                                                                             "QTKeyCode":  33554431,
+                                                                                             "VKeyCode":  -1
+                                                                                         }
+                                                                                     ]
+                                                                     },
+                                                        "State":  0,
+                                                        "States":  [
+                                                                       {
+                                                                           "Image":  "Images/S285V7WLP16N11MEAQP8BA3K88Z.png"
+                                                                       }
+                                                                   ],
+                                                        "UUID":  "com.elgato.streamdeck.system.hotkey"
+                                                    },
+                                            "3,0":  {
+                                                        "ActionID":  "4057a8c3-1330-4939-8c23-be3f3f1cc058",
+                                                        "LinkedTitle":  true,
+                                                        "Name":  "Hotkey",
+                                                        "Plugin":  {
+                                                                       "Name":  "Activate a Key Command",
+                                                                       "UUID":  "com.elgato.streamdeck.system.hotkey",
+                                                                       "Version":  "1.0"
+                                                                   },
+                                                        "Resources":  null,
+                                                        "Settings":  {
+                                                                         "Coalesce":  true,
+                                                                         "Hotkeys":  [
+                                                                                         {
+                                                                                             "KeyCmd":  false,
+                                                                                             "KeyCtrl":  false,
+                                                                                             "KeyModifiers":  0,
+                                                                                             "KeyOption":  false,
+                                                                                             "KeyShift":  false,
+                                                                                             "NativeCode":  146,
+                                                                                             "QTKeyCode":  33554431,
+                                                                                             "VKeyCode":  -1
+                                                                                         },
+                                                                                         {
+                                                                                             "KeyCmd":  false,
+                                                                                             "KeyCtrl":  false,
+                                                                                             "KeyModifiers":  0,
+                                                                                             "KeyOption":  false,
+                                                                                             "KeyShift":  false,
+                                                                                             "NativeCode":  146,
+                                                                                             "QTKeyCode":  33554431,
+                                                                                             "VKeyCode":  -1
+                                                                                         },
+                                                                                         {
+                                                                                             "KeyCmd":  false,
+                                                                                             "KeyCtrl":  false,
+                                                                                             "KeyModifiers":  0,
+                                                                                             "KeyOption":  false,
+                                                                                             "KeyShift":  false,
+                                                                                             "NativeCode":  146,
+                                                                                             "QTKeyCode":  33554431,
+                                                                                             "VKeyCode":  -1
+                                                                                         },
+                                                                                         {
+                                                                                             "KeyCmd":  false,
+                                                                                             "KeyCtrl":  false,
+                                                                                             "KeyModifiers":  0,
+                                                                                             "KeyOption":  false,
+                                                                                             "KeyShift":  false,
+                                                                                             "NativeCode":  146,
+                                                                                             "QTKeyCode":  33554431,
+                                                                                             "VKeyCode":  -1
+                                                                                         }
+                                                                                     ]
+                                                                     },
+                                                        "State":  0,
+                                                        "States":  [
+                                                                       {
+                                                                           "Image":  "Images/RHBL7Q1TGP5F36PWP64LTP1C5SZ.png"
+                                                                       }
+                                                                   ],
+                                                        "UUID":  "com.elgato.streamdeck.system.hotkey"
+                                                    },
+                                            "3,1":  {
+                                                        "ActionID":  "90a33130-8097-414f-8638-9ce050bd8c40",
+                                                        "LinkedTitle":  true,
+                                                        "Name":  "Hotkey",
+                                                        "Plugin":  {
+                                                                       "Name":  "Activate a Key Command",
+                                                                       "UUID":  "com.elgato.streamdeck.system.hotkey",
+                                                                       "Version":  "1.0"
+                                                                   },
+                                                        "Resources":  null,
+                                                        "Settings":  {
+                                                                         "Coalesce":  true,
+                                                                         "Hotkeys":  [
+                                                                                         {
+                                                                                             "KeyCmd":  false,
+                                                                                             "KeyCtrl":  false,
+                                                                                             "KeyModifiers":  0,
+                                                                                             "KeyOption":  false,
+                                                                                             "KeyShift":  false,
+                                                                                             "NativeCode":  146,
+                                                                                             "QTKeyCode":  33554431,
+                                                                                             "VKeyCode":  -1
+                                                                                         },
+                                                                                         {
+                                                                                             "KeyCmd":  false,
+                                                                                             "KeyCtrl":  false,
+                                                                                             "KeyModifiers":  0,
+                                                                                             "KeyOption":  false,
+                                                                                             "KeyShift":  false,
+                                                                                             "NativeCode":  146,
+                                                                                             "QTKeyCode":  33554431,
+                                                                                             "VKeyCode":  -1
+                                                                                         },
+                                                                                         {
+                                                                                             "KeyCmd":  false,
+                                                                                             "KeyCtrl":  false,
+                                                                                             "KeyModifiers":  0,
+                                                                                             "KeyOption":  false,
+                                                                                             "KeyShift":  false,
+                                                                                             "NativeCode":  146,
+                                                                                             "QTKeyCode":  33554431,
+                                                                                             "VKeyCode":  -1
+                                                                                         },
+                                                                                         {
+                                                                                             "KeyCmd":  false,
+                                                                                             "KeyCtrl":  false,
+                                                                                             "KeyModifiers":  0,
+                                                                                             "KeyOption":  false,
+                                                                                             "KeyShift":  false,
+                                                                                             "NativeCode":  146,
+                                                                                             "QTKeyCode":  33554431,
+                                                                                             "VKeyCode":  -1
+                                                                                         }
+                                                                                     ]
+                                                                     },
+                                                        "State":  0,
+                                                        "States":  [
+                                                                       {
+                                                                           "Image":  "Images/ICFOQ6AI6D351AENG4RNJRV24GZ.png"
+                                                                       }
+                                                                   ],
+                                                        "UUID":  "com.elgato.streamdeck.system.hotkey"
+                                                    },
+                                            "4,0":  {
+                                                        "ActionID":  "83a372e4-99d0-435f-a3a6-c7ccedea0ca8",
+                                                        "LinkedTitle":  true,
+                                                        "Name":  "Hotkey",
+                                                        "Plugin":  {
+                                                                       "Name":  "Activate a Key Command",
+                                                                       "UUID":  "com.elgato.streamdeck.system.hotkey",
+                                                                       "Version":  "1.0"
+                                                                   },
+                                                        "Resources":  null,
+                                                        "Settings":  {
+                                                                         "Coalesce":  true,
+                                                                         "Hotkeys":  [
+                                                                                         {
+                                                                                             "KeyCmd":  false,
+                                                                                             "KeyCtrl":  false,
+                                                                                             "KeyModifiers":  0,
+                                                                                             "KeyOption":  false,
+                                                                                             "KeyShift":  false,
+                                                                                             "NativeCode":  146,
+                                                                                             "QTKeyCode":  33554431,
+                                                                                             "VKeyCode":  -1
+                                                                                         },
+                                                                                         {
+                                                                                             "KeyCmd":  false,
+                                                                                             "KeyCtrl":  false,
+                                                                                             "KeyModifiers":  0,
+                                                                                             "KeyOption":  false,
+                                                                                             "KeyShift":  false,
+                                                                                             "NativeCode":  146,
+                                                                                             "QTKeyCode":  33554431,
+                                                                                             "VKeyCode":  -1
+                                                                                         },
+                                                                                         {
+                                                                                             "KeyCmd":  false,
+                                                                                             "KeyCtrl":  false,
+                                                                                             "KeyModifiers":  0,
+                                                                                             "KeyOption":  false,
+                                                                                             "KeyShift":  false,
+                                                                                             "NativeCode":  146,
+                                                                                             "QTKeyCode":  33554431,
+                                                                                             "VKeyCode":  -1
+                                                                                         },
+                                                                                         {
+                                                                                             "KeyCmd":  false,
+                                                                                             "KeyCtrl":  false,
+                                                                                             "KeyModifiers":  0,
+                                                                                             "KeyOption":  false,
+                                                                                             "KeyShift":  false,
+                                                                                             "NativeCode":  146,
+                                                                                             "QTKeyCode":  33554431,
+                                                                                             "VKeyCode":  -1
+                                                                                         }
+                                                                                     ]
+                                                                     },
+                                                        "State":  0,
+                                                        "States":  [
+                                                                       {
+                                                                           "Image":  "Images/CRIVPCNR0P5O12QH37NH1FIG3OZ.png"
+                                                                       }
+                                                                   ],
+                                                        "UUID":  "com.elgato.streamdeck.system.hotkey"
+                                                    },
+                                            "4,1":  {
+                                                        "ActionID":  "5722e518-2f6b-48b1-9e89-5a6069f94b46",
+                                                        "LinkedTitle":  true,
+                                                        "Name":  "Hotkey",
+                                                        "Plugin":  {
+                                                                       "Name":  "Activate a Key Command",
+                                                                       "UUID":  "com.elgato.streamdeck.system.hotkey",
+                                                                       "Version":  "1.0"
+                                                                   },
+                                                        "Resources":  null,
+                                                        "Settings":  {
+                                                                         "Coalesce":  true,
+                                                                         "Hotkeys":  [
+                                                                                         {
+                                                                                             "KeyCmd":  false,
+                                                                                             "KeyCtrl":  false,
+                                                                                             "KeyModifiers":  0,
+                                                                                             "KeyOption":  false,
+                                                                                             "KeyShift":  false,
+                                                                                             "NativeCode":  146,
+                                                                                             "QTKeyCode":  33554431,
+                                                                                             "VKeyCode":  -1
+                                                                                         },
+                                                                                         {
+                                                                                             "KeyCmd":  false,
+                                                                                             "KeyCtrl":  false,
+                                                                                             "KeyModifiers":  0,
+                                                                                             "KeyOption":  false,
+                                                                                             "KeyShift":  false,
+                                                                                             "NativeCode":  146,
+                                                                                             "QTKeyCode":  33554431,
+                                                                                             "VKeyCode":  -1
+                                                                                         },
+                                                                                         {
+                                                                                             "KeyCmd":  false,
+                                                                                             "KeyCtrl":  false,
+                                                                                             "KeyModifiers":  0,
+                                                                                             "KeyOption":  false,
+                                                                                             "KeyShift":  false,
+                                                                                             "NativeCode":  146,
+                                                                                             "QTKeyCode":  33554431,
+                                                                                             "VKeyCode":  -1
+                                                                                         },
+                                                                                         {
+                                                                                             "KeyCmd":  false,
+                                                                                             "KeyCtrl":  false,
+                                                                                             "KeyModifiers":  0,
+                                                                                             "KeyOption":  false,
+                                                                                             "KeyShift":  false,
+                                                                                             "NativeCode":  146,
+                                                                                             "QTKeyCode":  33554431,
+                                                                                             "VKeyCode":  -1
+                                                                                         }
+                                                                                     ]
+                                                                     },
+                                                        "State":  0,
+                                                        "States":  [
+                                                                       {
+                                                                           "Image":  "Images/KOBFHN9PWL3FP0Q4J5IIB62KJGZ.png"
+                                                                       }
+                                                                   ],
+                                                        "UUID":  "com.elgato.streamdeck.system.hotkey"
+                                                    },
+                                            "0,0":  {
+                                                        "ActionID":  "91883e5d-1f6f-4b15-b0a9-d79598dc639a",
+                                                        "LinkedTitle":  true,
+                                                        "Name":  "Folder",
+                                                        "Plugin":  {
+                                                                       "Name":  "Profiles",
+                                                                       "UUID":  "com.elgato.streamdeck.profile",
+                                                                       "Version":  "1.0"
+                                                                   },
+                                                        "Resources":  null,
+                                                        "Settings":  {
+                                                                         "ProfileUUID":  "E7F3B060-0E68-4FE3-B7A3-60A1E5E24E16"
+                                                                     },
+                                                        "State":  0,
+                                                        "States":  [
+                                                                       {
+                                                                           "FontFamily":  "",
+                                                                           "FontSize":  12,
+                                                                           "FontStyle":  "",
+                                                                           "FontUnderline":  false,
+                                                                           "Image":  "Images/PrayerRoomNice.png",
+                                                                           "OutlineThickness":  2,
+                                                                           "ShowTitle":  true,
+                                                                           "Title":  "Service",
+                                                                           "TitleAlignment":  "bottom",
+                                                                           "TitleColor":  "#ffffff"
+                                                                       }
+                                                                   ],
+                                                        "UUID":  "com.elgato.streamdeck.profile.openchild"
+                                                    }
+                                        },
+                            "Type":  "Keypad"
+                        }
+                    ],
+    "Icon":  "",
+    "Name":  ""
+}

@@ -1,0 +1,224 @@
+﻿{
+    "Controllers":  [
+                        {
+                            "Type":  "Keypad",
+                            "Actions":  {
+                                            "0,0":  {
+                                                        "ActionID":  "4b21ddff-d9a9-4b4c-9e06-0c35dec28f28",
+                                                        "LinkedTitle":  true,
+                                                        "Name":  "Parent Folder",
+                                                        "Plugin":  {
+                                                                       "Name":  "Open Parent Folder",
+                                                                       "UUID":  "com.elgato.streamdeck.profile.backtoparent",
+                                                                       "Version":  "1.0"
+                                                                   },
+                                                        "Resources":  null,
+                                                        "Settings":  {
+
+                                                                     },
+                                                        "State":  0,
+                                                        "States":  [
+                                                                       {
+
+                                                                       }
+                                                                   ],
+                                                        "UUID":  "com.elgato.streamdeck.profile.backtoparent"
+                                                    },
+                                            "1,0":  {
+                                                        "ActionID":  "61b90294-f5e5-45b0-9fa0-dbb04e5d20ec",
+                                                        "LinkedTitle":  true,
+                                                        "Name":  "Open",
+                                                        "Resources":  null,
+                                                        "Settings":  {
+                                                                         "path":  "\"C:\\Users\\tonyf\\Documents\\Codex-Projects\\prayer-room-audio-control\\StreamDeck-WA-Ready.bat\""
+                                                                     },
+                                                        "State":  0,
+                                                        "States":  [
+                                                                       {
+                                                                           "FontFamily":  "",
+                                                                           "FontSize":  12,
+                                                                           "FontStyle":  "",
+                                                                           "FontUnderline":  false,
+                                                                           "OutlineThickness":  2,
+                                                                           "ShowTitle":  true,
+                                                                           "Title":  "WA Ready",
+                                                                           "TitleAlignment":  "bottom",
+                                                                           "TitleColor":  "#25D366"
+                                                                       }
+                                                                   ],
+                                                        "UUID":  "com.elgato.streamdeck.system.open"
+                                                    },
+                                            "2,0":  {
+                                                        "ActionID":  "82e555d4-0740-4695-a91f-b87d92ca522e",
+                                                        "LinkedTitle":  true,
+                                                        "Name":  "Open",
+                                                        "Resources":  null,
+                                                        "Settings":  {
+                                                                         "path":  "\"C:\\Users\\tonyf\\Documents\\Codex-Projects\\prayer-room-audio-control\\StreamDeck-Service-Full-Test.bat\""
+                                                                     },
+                                                        "State":  0,
+                                                        "States":  [
+                                                                       {
+                                                                           "FontFamily":  "",
+                                                                           "FontSize":  12,
+                                                                           "FontStyle":  "",
+                                                                           "FontUnderline":  false,
+                                                                           "OutlineThickness":  2,
+                                                                           "ShowTitle":  true,
+                                                                           "Title":  "Full Test",
+                                                                           "TitleAlignment":  "bottom",
+                                                                           "TitleColor":  "#32d26f"
+                                                                       }
+                                                                   ],
+                                                        "UUID":  "com.elgato.streamdeck.system.open"
+                                                    },
+                                            "3,0":  {
+                                                        "ActionID":  "f38cd840-0f55-4a21-badb-7ba94b133361",
+                                                        "LinkedTitle":  true,
+                                                        "Name":  "Open",
+                                                        "Resources":  null,
+                                                        "Settings":  {
+                                                                         "path":  "\"C:\\Users\\tonyf\\Documents\\Codex-Projects\\prayer-room-audio-control\\StreamDeck-Check-Last-Audio.bat\""
+                                                                     },
+                                                        "State":  0,
+                                                        "States":  [
+                                                                       {
+                                                                           "FontFamily":  "",
+                                                                           "FontSize":  12,
+                                                                           "FontStyle":  "",
+                                                                           "FontUnderline":  false,
+                                                                           "OutlineThickness":  2,
+                                                                           "ShowTitle":  true,
+                                                                           "Title":  "Check Last",
+                                                                           "TitleAlignment":  "bottom",
+                                                                           "TitleColor":  "#ffd166"
+                                                                       }
+                                                                   ],
+                                                        "UUID":  "com.elgato.streamdeck.system.open"
+                                                    },
+                                            "4,0":  {
+                                                        "ActionID":  "bc7375c9-49c2-4c52-96ab-0167513083bf",
+                                                        "LinkedTitle":  true,
+                                                        "Name":  "Open",
+                                                        "Resources":  null,
+                                                        "Settings":  {
+                                                                         "path":  "\"C:\\Users\\tonyf\\Documents\\Codex-Projects\\prayer-room-audio-control\\StreamDeck-Open-WhatsApp-Group.bat\""
+                                                                     },
+                                                        "State":  0,
+                                                        "States":  [
+                                                                       {
+                                                                           "FontFamily":  "",
+                                                                           "FontSize":  12,
+                                                                           "FontStyle":  "",
+                                                                           "FontUnderline":  false,
+                                                                           "OutlineThickness":  2,
+                                                                           "ShowTitle":  true,
+                                                                           "Title":  "WA Group",
+                                                                           "TitleAlignment":  "bottom",
+                                                                           "TitleColor":  "#25D366"
+                                                                       }
+                                                                   ],
+                                                        "UUID":  "com.elgato.streamdeck.system.open"
+                                                    },
+                                            "1,1":  {
+                                                        "ActionID":  "a9df0889-d2f4-44b0-a29c-5a3e5f1af31a",
+                                                        "LinkedTitle":  true,
+                                                        "Name":  "Open",
+                                                        "Resources":  null,
+                                                        "Settings":  {
+                                                                         "path":  "\"C:\\Users\\tonyf\\Documents\\Codex-Projects\\prayer-room-audio-control\\StreamDeck-Fix-Routing.bat\""
+                                                                     },
+                                                        "State":  0,
+                                                        "States":  [
+                                                                       {
+                                                                           "FontFamily":  "",
+                                                                           "FontSize":  12,
+                                                                           "FontStyle":  "",
+                                                                           "FontUnderline":  false,
+                                                                           "OutlineThickness":  2,
+                                                                           "ShowTitle":  true,
+                                                                           "Title":  "Fix Routing",
+                                                                           "TitleAlignment":  "bottom",
+                                                                           "TitleColor":  "#ffd166"
+                                                                       }
+                                                                   ],
+                                                        "UUID":  "com.elgato.streamdeck.system.open"
+                                                    },
+                                            "2,1":  {
+                                                        "ActionID":  "bc10b3bb-89e1-47f5-b52b-347f73f4d625",
+                                                        "LinkedTitle":  true,
+                                                        "Name":  "Open",
+                                                        "Resources":  null,
+                                                        "Settings":  {
+                                                                         "path":  "\"C:\\Users\\tonyf\\Documents\\Codex-Projects\\prayer-room-audio-control\\StreamDeck-Reaper-Rec.bat\""
+                                                                     },
+                                                        "State":  0,
+                                                        "States":  [
+                                                                       {
+                                                                           "FontFamily":  "",
+                                                                           "FontSize":  12,
+                                                                           "FontStyle":  "",
+                                                                           "FontUnderline":  false,
+                                                                           "OutlineThickness":  2,
+                                                                           "ShowTitle":  true,
+                                                                           "Title":  "REAPER Rec",
+                                                                           "TitleAlignment":  "bottom",
+                                                                           "TitleColor":  "#ff595e"
+                                                                       }
+                                                                   ],
+                                                        "UUID":  "com.elgato.streamdeck.system.open"
+                                                    },
+                                            "3,1":  {
+                                                        "ActionID":  "3d9b286e-8230-4f6e-8089-f53cbc46598d",
+                                                        "LinkedTitle":  true,
+                                                        "Name":  "Open",
+                                                        "Resources":  null,
+                                                        "Settings":  {
+                                                                         "path":  "\"C:\\Users\\tonyf\\Documents\\Codex-Projects\\prayer-room-audio-control\\StreamDeck-Reaper-Stop.bat\""
+                                                                     },
+                                                        "State":  0,
+                                                        "States":  [
+                                                                       {
+                                                                           "FontFamily":  "",
+                                                                           "FontSize":  12,
+                                                                           "FontStyle":  "",
+                                                                           "FontUnderline":  false,
+                                                                           "OutlineThickness":  2,
+                                                                           "ShowTitle":  true,
+                                                                           "Title":  "REAPER Stop",
+                                                                           "TitleAlignment":  "bottom",
+                                                                           "TitleColor":  "#80ed99"
+                                                                       }
+                                                                   ],
+                                                        "UUID":  "com.elgato.streamdeck.system.open"
+                                                    },
+                                            "4,1":  {
+                                                        "ActionID":  "c56ea079-869c-455f-a393-b05a399cb393",
+                                                        "LinkedTitle":  true,
+                                                        "Name":  "Open",
+                                                        "Resources":  null,
+                                                        "Settings":  {
+                                                                         "path":  "\"C:\\Users\\tonyf\\Documents\\Codex-Projects\\prayer-room-audio-control\\StreamDeck-Open-Recordings.bat\""
+                                                                     },
+                                                        "State":  0,
+                                                        "States":  [
+                                                                       {
+                                                                           "FontFamily":  "",
+                                                                           "FontSize":  12,
+                                                                           "FontStyle":  "",
+                                                                           "FontUnderline":  false,
+                                                                           "OutlineThickness":  2,
+                                                                           "ShowTitle":  true,
+                                                                           "Title":  "Open Recs",
+                                                                           "TitleAlignment":  "bottom",
+                                                                           "TitleColor":  "#bde0fe"
+                                                                       }
+                                                                   ],
+                                                        "UUID":  "com.elgato.streamdeck.system.open"
+                                                    }
+                                        }
+                        }
+                    ],
+    "Icon":  "",
+    "Name":  ""
+}

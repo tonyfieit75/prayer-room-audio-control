@@ -1,0 +1,11 @@
+﻿
+Path                                                      ProductVersion FileVersion
+----                                                      -------------- -----------
+C:\Program Files\obs-studio\bin\64bit\obs64.exe           32.1.2         32.1.2     
+C:\Program Files (x86)\VB\Voicemeeter\voicemeeter8x64.exe 3, 1, 1, 9     3, 1, 1, 9 
+C:\Program Files\REAPER (x64)\reaper.exe                  7.74           7.74       
+C:\Program Files\VideoLAN\VLC\vlc.exe                     3,0,23,0       3.0.23     
+C:\Users\tonyf\AppData\Roaming\Zoom\bin\Zoom.exe          6.7.8.32670    6.7.8.32670
+C:\Program Files\Elgato\StreamDeck\StreamDeck.exe         7.4.2.22730    7.4.2.22730
+
+
