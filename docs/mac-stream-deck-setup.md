@@ -8,10 +8,23 @@ Use the Stream Deck app to create a Le Cri Du Soir profile with buttons that run
 | --- | --- | --- |
 | Start Room | Open | `scripts/macos/Start-LeCriDuSoir-Mac.command` |
 | Check Room | Open | `scripts/macos/Check-LeCriDuSoir-Mac.command` |
-| Lundi Presenter | Open | `scripts/macos/Set-OBS-Presenter-Day.command` |
-| OBS Virtual Cam | Open | `scripts/macos/Start-OBS-Virtual-Camera.command` |
+| Presenter Today | Open | `scripts/macos/Start-Today-Presenter-Camera.command` |
 | Music On | Open | `scripts/macos/Start-BackgroundMusic.command` |
 | Music Off | Open | `scripts/macos/Stop-BackgroundMusic.command` |
+
+## Presenter Buttons
+
+For the normal service, use `Presenter Today`. It chooses the weekday presenter automatically:
+
+| Day | Presenter script |
+| --- | --- |
+| Lundi | `scripts/macos/Start-Lundi-Presenter-Camera.command` |
+| Mardi | `scripts/macos/Start-Mardi-Presenter-Camera.command` |
+| Mercredi | `scripts/macos/Start-Mercredi-Presenter-Camera.command` |
+| Jeudi | `scripts/macos/Start-Jeudi-Presenter-Camera.command` |
+| Vendredi | `scripts/macos/Start-Vendredi-Presenter-Camera.command` |
+
+Each presenter script sets the OBS `Presenter Welcome Image` source, opens OBS, and starts OBS Virtual Camera for Zoom.
 
 ## Background Music Folder
 
@@ -55,8 +68,8 @@ Before adding more buttons, test:
 3. Zoom speaker: `LC Zoom Return`
 4. Zoom camera: `OBS Virtual Camera`
 5. Start OBS recording
-6. Press OBS Virtual Cam
-7. Confirm Zoom shows the Lundi presenter image
+6. Press Presenter Today
+7. Confirm Zoom shows the correct weekday presenter image
 8. Press Music On
 9. Confirm the remote Zoom tester hears the SM58 and VLC music
 10. Confirm OBS records the SM58 clearly

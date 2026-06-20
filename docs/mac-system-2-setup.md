@@ -16,13 +16,25 @@ Presenter images are checked into the repo:
 - `assets/presenters/jeudi.png`
 - `assets/presenters/vendredi.png`
 
-The live OBS Prayer Room scene has been set to:
+The live OBS Prayer Room scene can be set to any weekday presenter:
 
-```text
-assets/presenters/lundi.png
+```bash
+scripts/macos/Start-Lundi-Presenter-Camera.command
+scripts/macos/Start-Mardi-Presenter-Camera.command
+scripts/macos/Start-Mercredi-Presenter-Camera.command
+scripts/macos/Start-Jeudi-Presenter-Camera.command
+scripts/macos/Start-Vendredi-Presenter-Camera.command
 ```
 
-Use this script to switch the OBS image source:
+For normal service setup, use:
+
+```bash
+scripts/macos/Start-Today-Presenter-Camera.command
+```
+
+It chooses the weekday presenter, opens OBS, and starts OBS Virtual Camera for Zoom. On Saturday or Sunday, it defaults to `lundi`.
+
+Lower-level script to switch only the OBS image source:
 
 ```bash
 scripts/macos/Set-OBS-Presenter-Day.command lundi
@@ -39,7 +51,7 @@ Stable OBS voice baseline is locked:
 - Scene collection: `Prayer Room`
 - Scene: `Prayer Room`
 - Presenter source: `Presenter Welcome Image`
-- Presenter image: `assets/presenters/lundi.png`
+- Presenter images: `assets/presenters/lundi.png` through `assets/presenters/vendredi.png`
 - Audio input: `Scarlett 4i4 USB`
 - Mono/center: enabled
 - Filter: `SM58 Gain +15 dB`
@@ -60,7 +72,7 @@ Measured level:
 
 ## OBS Virtual Camera
 
-OBS Virtual Camera was started for Zoom with:
+OBS Virtual Camera is started for Zoom by the presenter camera scripts. It can also be started directly with:
 
 ```bash
 scripts/macos/Start-OBS-Virtual-Camera.command
@@ -80,10 +92,11 @@ Do not depend on `LC Program Record` for the main SM58 recording until Loopback 
 
 ## Tomorrow Service Priority
 
-1. Confirm OBS shows the Lundi presenter image.
-2. Confirm OBS Virtual Camera is selectable in Zoom.
-3. Confirm OBS `Scarlett 4i4 USB` meter moves strongly when speaking.
-4. Confirm Zoom receives the SM58.
-5. Confirm Zoom return is heard through the ceiling speakers.
-6. Confirm VLC music reaches Zoom only when intentionally playing.
-7. Confirm OBS records the SM58 clearly.
+1. Run `scripts/macos/Start-Today-Presenter-Camera.command`.
+2. Confirm OBS shows the correct weekday presenter image.
+3. Confirm OBS Virtual Camera is selectable in Zoom.
+4. Confirm OBS `Scarlett 4i4 USB` meter moves strongly when speaking.
+5. Confirm Zoom receives the SM58.
+6. Confirm Zoom return is heard through the ceiling speakers.
+7. Confirm VLC music reaches Zoom only when intentionally playing.
+8. Confirm OBS records the SM58 clearly.

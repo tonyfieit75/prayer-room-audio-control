@@ -384,7 +384,8 @@ OBS has been configured on macOS:
 - Profile: `Prayer Room`
 - Scene collection: `Prayer Room`
 - Scene: `Prayer Room`
-- Presenter image: `assets/presenter-le-cri-du-soir-zoom.png`
+- Presenter images: `assets/presenters/lundi.png` through `assets/presenters/vendredi.png`
+- Weekday presenter launcher: `scripts/macos/Start-Today-Presenter-Camera.command`
 - Audio input: `Scarlett 4i4 USB`
 - Audio source mode: mono/center
 - Audio filter: `SM58 Gain +15 dB`
