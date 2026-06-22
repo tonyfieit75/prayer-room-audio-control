@@ -16,18 +16,21 @@ Use this checklist before every Le Cri du Soir service.
 For the current Zoom service workflow:
 
 1. Open the Stream Deck `Zoom Test` / Zoom folder.
-2. Press `Zoom Ready`.
-3. Wait for Zoom, Voicemeeter, OBS Virtual Camera, and the countdown music to finish loading.
-4. In Zoom, verify:
+2. If anything is already open or confusing, press `Clean Reset` first.
+3. Press `Zoom Ready`.
+4. Wait 30-45 seconds for Zoom, Voicemeeter, OBS Virtual Camera, and the countdown music to finish loading.
+5. In Zoom, verify:
    - Microphone: `Voicemeeter Out B2`
    - Speaker: `CABLE-A Input`
    - Camera: `OBS Virtual Camera`
    - Microphone mode: `Original sound for musicians`
    - High-fidelity music mode: on
    - Echo cancellation: off
-5. When service begins, press `Zoom Presenter`.
+6. When service begins, press `Zoom Presenter`.
 
 `Zoom Ready` is the clean daily start. It closes stale Zoom/OBS/VLC processes, releases old Voicemeeter recorder playback, reapplies the safe routing, launches Zoom, starts OBS Virtual Camera, shows the countdown, and starts the quieter 30-minute background music. The countdown music is pre-lowered before Zoom receives it to prevent cracking.
+
+`Clean Reset` is the panic/reset button. It closes Zoom, OBS, VLC, and old recorder playback, then leaves Voicemeeter quiet and ready. After `Clean Reset`, press `Zoom Ready` once.
 
 The presenter image is selected automatically by weekday from:
 

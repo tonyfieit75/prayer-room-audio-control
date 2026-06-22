@@ -2,7 +2,22 @@ $ErrorActionPreference = "Stop"
 
 Write-Host "Cleaning current Zoom/Prayer Room audio session..." -ForegroundColor Cyan
 
-Get-Process -Name "vlc" -ErrorAction SilentlyContinue | Stop-Process -Force
+function Stop-PrayerRoomProcess {
+    param([string] $Name)
+
+    $processes = Get-Process -Name $Name -ErrorAction SilentlyContinue
+    foreach ($process in $processes) {
+        Write-Host "Closing $($process.ProcessName)..."
+        $process.CloseMainWindow() | Out-Null
+        Start-Sleep -Milliseconds 750
+        if (-not $process.HasExited) {
+            Write-Warning "$($process.ProcessName) did not close by itself. Forcing it closed."
+            $process | Stop-Process -Force
+        }
+    }
+}
+
+Stop-PrayerRoomProcess "vlc"
 
 try {
     & "$PSScriptRoot\Release-VoicemeeterRecorder.ps1"
@@ -19,7 +34,11 @@ try {
 & "$PSScriptRoot\Apply-Voicemeeter-PrayerRoom.ps1"
 & "$PSScriptRoot\Set-PrayerRoomMode.ps1" -Mode MusicOff
 & "$PSScriptRoot\Set-PrayerRoomMode.ps1" -Mode MicLive
-& "$PSScriptRoot\Invoke-ObsZoomVideo.ps1" -Action Countdown
+
+Stop-PrayerRoomProcess "obs64"
+Stop-PrayerRoomProcess "Zoom"
+Stop-PrayerRoomProcess "CptHost"
 
 Write-Host "Clean reset complete." -ForegroundColor Green
-Write-Host "Stopped VLC and Voicemeeter recorder playback. Routing is quiet and ready for Countdown."
+Write-Host "Zoom, OBS, VLC, and old recorder playback are closed."
+Write-Host "Voicemeeter is quiet and ready. Next step: press Zoom Ready."
