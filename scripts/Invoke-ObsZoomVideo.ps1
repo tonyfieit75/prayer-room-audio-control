@@ -92,30 +92,42 @@ try {
             [object] $RequestData = $null
         )
 
-        $requestId = [guid]::NewGuid().ToString()
-        $payload = [ordered]@{
-            op = 6
-            d = [ordered]@{
-                requestType = $RequestType
-                requestId = $requestId
-            }
-        }
-
-        if ($null -ne $RequestData) {
-            $payload.d.requestData = $RequestData
-        }
-
-        Send-WebSocketJson $socket $payload
-
-        while ($true) {
-            $message = Receive-WebSocketText $socket | ConvertFrom-Json
-            if ($message.op -eq 7 -and $message.d.requestId -eq $requestId) {
-                if (-not $message.d.requestStatus.result) {
-                    throw "OBS $RequestType failed: $($message.d.requestStatus.comment)"
+        for ($attempt = 1; $attempt -le 12; $attempt++) {
+            $requestId = [guid]::NewGuid().ToString()
+            $payload = [ordered]@{
+                op = 6
+                d = [ordered]@{
+                    requestType = $RequestType
+                    requestId = $requestId
                 }
-                return $message.d.responseData
+            }
+
+            if ($null -ne $RequestData) {
+                $payload.d.requestData = $RequestData
+            }
+
+            Send-WebSocketJson $socket $payload
+
+            while ($true) {
+                $message = Receive-WebSocketText $socket | ConvertFrom-Json
+                if ($message.op -eq 7 -and $message.d.requestId -eq $requestId) {
+                    if ($message.d.requestStatus.result) {
+                        return $message.d.responseData
+                    }
+
+                    $comment = [string] $message.d.requestStatus.comment
+                    if ($comment -match "not ready|currently busy|not available" -and $attempt -lt 12) {
+                        Write-Host "OBS is not ready for $RequestType yet. Retry $attempt/12..." -ForegroundColor Yellow
+                        Start-Sleep -Seconds 2
+                        break
+                    }
+
+                    throw "OBS $RequestType failed: $comment"
+                }
             }
         }
+
+        throw "OBS $RequestType failed because OBS did not become ready."
     }
 
     switch ($Action) {
