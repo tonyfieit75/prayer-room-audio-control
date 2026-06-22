@@ -12,6 +12,8 @@ $scripts = @(
     "Play-PrayerRoomAnnouncement.ps1",
     "Release-VoicemeeterRecorder.ps1",
     "Start-PreServiceAnnouncements.ps1",
+    "Start-ZoomServiceClean.ps1",
+    "Start-ZoomCountdown.ps1",
     "Start-MusicToWhatsApp.ps1",
     "Start-DailySpot.ps1",
     "Stop-DailySpot.ps1",
@@ -27,12 +29,18 @@ $scripts = @(
     "Convert-YouTubeUrlToMp3.ps1",
     "Enable-ObsWebSocket.ps1",
     "Invoke-ObsRecording.ps1",
+    "Invoke-ObsZoomVideo.ps1",
+    "Show-ZoomPresenter.ps1",
     "Open-ZoomObsPresenter.ps1",
+    "Install-OBS-ZoomScenes.ps1",
+    "Install-OBS-ZoomDirectAudio.ps1",
     "Open-RecordingsFolder.ps1",
     "Open-WhatsAppGroup.ps1",
     "Install-StreamDeckExtraButtons.ps1",
     "Set-PrayerRoomMode.ps1",
-    "Set-PrayerRoomOutput.ps1"
+    "Set-PrayerRoomOutput.ps1",
+    "Set-PrayerRoomZoomAudio.ps1",
+    "Clear-ZoomSession.ps1"
 )
 
 foreach ($script in $scripts) {

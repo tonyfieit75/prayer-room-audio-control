@@ -21,6 +21,12 @@ The Prayer Room routing script sends:
 
 This makes `B3` a safe mic-only backup feed.
 
+If a recording contains only the SM58 mic, the B1 final mix and B3 mic-only
+WAVs can be identical. That is not a failure by itself; B1 and B3 are carrying
+the same mic signal in that moment. During a real service with VLC music, Zoom,
+WhatsApp caller audio, browser audio, or other computer audio, the B1 final mix
+should be different from the B3 mic-only backup.
+
 ## Why This Matters
 
 OBS currently records one mixed audio feed. If the voice is low after music or caller peaks, the voice cannot be cleanly raised without also raising noise and room artifacts.
@@ -50,3 +56,8 @@ If Track 2 does not show only the SM58, adjust the two input numbers in `scripts
 Use `Recording` > `REAPER Rec` to open the backup project and start recording.
 
 Use `Recording` > `REAPER Stop` to stop REAPER, accept saved media, and convert the new WAV files to MP3. The WAV files stay in place as the clean backup source. The MP3 copies are created in `C:\Users\tonyf\Videos\Prayer Room Recordings\REAPER Backups\MP3`.
+
+After conversion, the stop script compares the newest final-mix WAV and SM58
+mic-only WAV. It prints a green message if the files are different. If they are
+identical, it prints a yellow warning so you know to check whether the recording
+was truly mic-only or whether B3 routing needs attention.

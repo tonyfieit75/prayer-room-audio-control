@@ -23,9 +23,11 @@ On page 2, open `Zoom Test`.
 
 Buttons:
 
-- `Zoom Ready`: closes Zoom, applies Voicemeeter routing, sets Windows communication devices for Zoom, updates Zoom local audio hints, and launches Zoom again.
+- `Zoom Ready`: clean daily Zoom start. It closes stale Zoom/OBS/VLC processes, releases old Voicemeeter recorder playback, applies Voicemeeter routing, sets Windows communication devices for Zoom, launches Zoom, starts OBS Virtual Camera on the countdown scene, and starts the quieter countdown music.
 - `Open Zoom`: opens Zoom only.
 - `Open OBS`: refreshes the OBS Prayer Room scene with the Zoom presenter image, then opens OBS in that scene.
+- `Zoom Countdown`: restarts only the Zoom countdown scene and the quieter countdown music.
+- `Zoom Presenter`: switches OBS Virtual Camera to today's full-screen presenter and stops countdown music.
 - `Fix Routing`: reapplies the stable Prayer Room routing.
 - `Full Test`: runs the current service test.
 - `REAPER Rec` / `REAPER Stop`: backup recording test.
@@ -39,9 +41,13 @@ Inside a Zoom test meeting:
 
 1. Microphone: `Same as System` or `Voicemeeter Out B2`.
 2. Speaker: `Same as System` or `CABLE-A Input`.
-3. Turn on `Original Sound for Musicians` if available.
-4. For music tests, disable or lower Zoom noise suppression where possible.
-5. Ask a remote tester to confirm they hear:
+3. Microphone mode: `Original sound for musicians`.
+4. High-fidelity music mode: on.
+5. Echo cancellation: off for countdown/music tests.
+6. Windows audio enhancements / signal processing: off if Zoom exposes those advanced options.
+7. If music crackles, confirm `Zoom Ready` was used after the quieter countdown update.
+8. If your own Zoom preview shows reversed text, turn off Zoom `Mirror my video`. Do not flip OBS unless a remote viewer also sees reversed text.
+9. Ask a remote tester to confirm they hear:
    - SM58 voice clearly.
    - Track/VLC music.
    - Browser audio if `Browser Audio` is active.
@@ -50,6 +56,4 @@ If Zoom is already open when audio settings change, press `Zoom Ready` again. It
 
 ## Transition Plan
 
-For this week, keep WhatsApp as the live service platform.
-
-Use Zoom only for testing with a small group. When Zoom passes voice, music, OBS, and REAPER tests, communicate the official switch date to the full group.
+Zoom is now the intended live service platform. Keep WhatsApp as backup communication only.

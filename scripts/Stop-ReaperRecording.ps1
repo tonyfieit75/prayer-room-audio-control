@@ -104,6 +104,29 @@ foreach ($wav in $wavFiles) {
     Write-StopLog "Converted $($wav.FullName) -> $mp3Path"
 }
 
+$finalMixWav = $wavFiles |
+    Where-Object { $_.BaseName -like "*FINAL MIX*" } |
+    Sort-Object LastWriteTime -Descending |
+    Select-Object -First 1
+$micOnlyWav = $wavFiles |
+    Where-Object { $_.BaseName -like "*SM58 MIC ONLY*" } |
+    Sort-Object LastWriteTime -Descending |
+    Select-Object -First 1
+
+if ($finalMixWav -and $micOnlyWav) {
+    $finalHash = (Get-FileHash -Algorithm SHA256 -LiteralPath $finalMixWav.FullName).Hash
+    $micHash = (Get-FileHash -Algorithm SHA256 -LiteralPath $micOnlyWav.FullName).Hash
+
+    if ($finalHash -eq $micHash) {
+        $message = "REAPER final mix and SM58 mic-only WAVs are identical. This is expected only when the recording contained SM58 mic audio by itself. During a service with music/caller/computer audio, they should be different."
+        Write-StopLog $message
+        Write-Host $message -ForegroundColor Yellow
+    } else {
+        Write-StopLog "REAPER final mix and SM58 mic-only WAVs are different, so the backup tracks are separated."
+        Write-Host "REAPER final mix and SM58 mic-only tracks are separated." -ForegroundColor Green
+    }
+}
+
 Remove-Item -LiteralPath $statePath -Force -ErrorAction SilentlyContinue
 
 Write-Host "REAPER recording stopped and saved." -ForegroundColor Green

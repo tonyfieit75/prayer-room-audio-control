@@ -330,12 +330,17 @@ $zoomProfile = [ordered]@{
                 "1,0" = New-OpenAction "Zoom Ready" "#2d8cff" "StreamDeck-Zoom-Ready.bat"
                 "2,0" = New-OpenAction "Open Zoom" "#8ecae6" "StreamDeck-Open-Zoom.bat"
                 "3,0" = New-OpenAction "Open OBS" "#ff595e" "StreamDeck-Open-OBS.bat"
-                "4,0" = New-OpenAction "Fix Routing" "#ffd166" "StreamDeck-Fix-Routing.bat"
-                "0,1" = New-OpenAction "Full Test" "#32d26f" "StreamDeck-Service-Full-Test.bat"
-                "1,1" = New-OpenAction "REAPER Rec" "#ff595e" "StreamDeck-Reaper-Rec.bat"
-                "2,1" = New-OpenAction "REAPER Stop" "#80ed99" "StreamDeck-Reaper-Stop.bat"
+                "4,0" = New-OpenAction "VCam On" "#80ed99" "StreamDeck-Zoom-VCam-Start.bat"
+                "0,1" = New-OpenAction "Countdown" "#00aaff" "StreamDeck-Zoom-Countdown.bat"
+                "1,1" = New-OpenAction "Presenter" "#ffd166" "StreamDeck-Zoom-Presenter.bat"
+                "2,1" = New-OpenAction "Fix Routing" "#ffd166" "StreamDeck-Fix-Routing.bat"
                 "3,1" = New-OpenAction "OBS Start" "#ff595e" "StreamDeck-OBS-Start-Recording.bat"
                 "4,1" = New-OpenAction "OBS Stop" "#ffb3c1" "StreamDeck-OBS-Stop-Recording.bat"
+                "0,2" = New-OpenAction "Full Test" "#32d26f" "StreamDeck-Service-Full-Test.bat"
+                "1,2" = New-OpenAction "REAPER Rec" "#ff595e" "StreamDeck-Reaper-Rec.bat"
+                "2,2" = New-OpenAction "REAPER Stop" "#80ed99" "StreamDeck-Reaper-Stop.bat"
+                "3,2" = New-OpenAction "VCam Off" "#ef476f" "StreamDeck-Zoom-VCam-Stop.bat"
+                "4,2" = New-OpenAction "Clean Reset" "#ff9f1c" "StreamDeck-Zoom-Clean-Reset.bat"
             }
         }
     )

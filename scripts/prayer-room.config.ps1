@@ -22,8 +22,14 @@ $PrayerRoomConfig = @{
     ZoomPath            = "$env:APPDATA\Zoom\bin\Zoom.exe"
     ZoomMicDeviceName   = "Voicemeeter Out B2 (VB-Audio Voicemeeter VAIO)"
     ZoomMicDeviceId     = "{0.0.1.00000000}.{A46A3309-A3D5-43F3-B10D-55C16C6D6A32}"
+    ZoomObsMicDeviceName = "CABLE-B Output (VB-Audio Cable B)"
+    ZoomObsMicDeviceId   = "{0.0.1.00000000}.{5FCF76D9-A739-4803-85BA-1B65550CB365}"
     ZoomSpeakerDeviceName = "CABLE-A Input (VB-Audio Cable A)"
     ZoomSpeakerDeviceId = "{0.0.0.00000000}.{0607CD08-B0DC-4EF1-A4F5-B1180C153F3B}"
+    ObsZoomMonitorDeviceName = "CABLE-B Input (VB-Audio Cable B)"
+    ObsZoomMonitorDeviceId = "{0.0.0.00000000}.{57183EF6-A67B-4FA0-ABE5-E939ACEAFF06}"
+    ObsZoomSm58DeviceName = "Analogue 1 + 2 (Focusrite USB Audio)"
+    ObsZoomSm58DeviceId = "{0.0.1.00000000}.{173EF0BC-39B9-4B55-8A2A-CE893111700E}"
 
     # Optional music or intro file/folder. Leave blank if not used.
     IntroAudioPath = ""
@@ -40,6 +46,11 @@ $PrayerRoomConfig = @{
 
     # Optional OBS presenter/welcome image.
     PresenterImagePath = Join-Path $PSScriptRoot "..\assets\presenter-le-cri-du-soir-zoom.png"
+    DailyPresenterFolder = "$env:USERPROFILE\Documents\Presenter\Presenter"
+    ZoomCountdownScene = "Zoom Countdown"
+    ZoomPresenterScene = "Zoom Presenter"
+    ZoomCountdownMinutes = 30
+    ZoomCountdownMusicFolder = "$env:USERPROFILE\Music\backgound"
 
     # Optional Voicemeeter preset path. Voicemeeter may still require manual load
     # depending on installed version and command-line support.

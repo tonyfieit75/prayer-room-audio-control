@@ -150,6 +150,36 @@ Chrome/Edge -> CABLE-B Input -> Voicemeeter strip 3 MUSIC -> ALL -> A1/B1/B2
 
 If Chrome or Edge was already open and does not move strip `3 MUSIC -> ALL`, close and reopen the browser.
 
+## Zoom Test / Zoom Service
+
+Use the Zoom folder for the live Zoom service flow.
+
+| Button label | File to open | Purpose |
+| --- | --- | --- |
+| Zoom Ready | `C:\Users\tonyf\Documents\Codex-Projects\prayer-room-audio-control\StreamDeck-Zoom-Ready.bat` | Clean daily start: closes stale Zoom/OBS/VLC, reapplies routing, launches Zoom, starts OBS Virtual Camera countdown, and starts quieter countdown music |
+| Zoom Countdown | `C:\Users\tonyf\Documents\Codex-Projects\prayer-room-audio-control\StreamDeck-Zoom-Countdown.bat` | Restarts the countdown scene and quieter background music |
+| Zoom Presenter | `C:\Users\tonyf\Documents\Codex-Projects\prayer-room-audio-control\StreamDeck-Zoom-Presenter.bat` | Switches OBS Virtual Camera to today's presenter and stops countdown music |
+| Open Zoom | `C:\Users\tonyf\Documents\Codex-Projects\prayer-room-audio-control\StreamDeck-Open-Zoom.bat` | Opens Zoom only |
+| Open OBS | `C:\Users\tonyf\Documents\Codex-Projects\prayer-room-audio-control\StreamDeck-Open-OBS.bat` | Opens OBS on the Zoom countdown/presenter setup |
+
+`Zoom Ready` uses the daily presenter image automatically. Required presenter files live in:
+
+```text
+C:\Users\tonyf\Documents\Presenter\Presenter
+```
+
+Expected weekday images:
+
+```text
+lundi.png
+mardi.png
+mercredi.png
+jeudi.png
+vendredi.png
+```
+
+The countdown background music is rendered into a quieter 30-minute WAV at 25% volume before Voicemeeter sends it to Zoom. This prevents the loud cracking that happened when Zoom received a near-clipping B2 feed.
+
 REAPER WAV files are saved in:
 
 ```text

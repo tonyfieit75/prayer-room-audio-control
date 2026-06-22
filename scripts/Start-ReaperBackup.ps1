@@ -63,6 +63,9 @@ $recordingFolderForRpp = $recordingFolder -replace "\\", "\\"
 
 # Voicemeeter Virtual ASIO exposes eight inputs in REAPER on this machine.
 # Current starter mapping: B1 final mix = 5, B3 mic-only backup = 7.
+# If only the SM58 is active, the B1 and B3 WAVs can be identical because both
+# buses are carrying the same mic. They should diverge as soon as music, Zoom,
+# WhatsApp caller audio, or computer audio is present on B1.
 # If the meter test shows the wrong channels, adjust only these two values.
 $finalMixInput = 5
 $micOnlyInput = 7

@@ -1,5 +1,6 @@
 param(
-    [switch] $NoLaunch
+    [switch] $NoLaunch,
+    [switch] $UseObsAudio
 )
 
 $ErrorActionPreference = "Stop"
@@ -102,6 +103,13 @@ if (-not (Test-Path -LiteralPath $PrayerRoomConfig.ZoomPath)) {
 
 Write-Host "Preparing Zoom audio routing..." -ForegroundColor Cyan
 
+$targetMicName = $PrayerRoomConfig.ZoomMicDeviceName
+$targetMicId = $PrayerRoomConfig.ZoomMicDeviceId
+if ($UseObsAudio) {
+    $targetMicName = $PrayerRoomConfig.ZoomObsMicDeviceName
+    $targetMicId = $PrayerRoomConfig.ZoomObsMicDeviceId
+}
+
 $zoomProcesses = Get-Process -Name "Zoom","CptHost" -ErrorAction SilentlyContinue
 if ($zoomProcesses) {
     Write-Host "Closing Zoom so the speaker and microphone settings can be applied cleanly..." -ForegroundColor Yellow
@@ -119,8 +127,8 @@ Set-DefaultEndpoint `
     -Roles @([ZoomAudioRole]::eCommunications)
 
 Set-DefaultEndpoint `
-    -DeviceId $PrayerRoomConfig.ZoomMicDeviceId `
-    -DeviceName $PrayerRoomConfig.ZoomMicDeviceName `
+    -DeviceId $targetMicId `
+    -DeviceName $targetMicName `
     -Roles @([ZoomAudioRole]::eCommunications)
 
 $zoomDataFolder = Join-Path $env:APPDATA "Zoom\data"
@@ -130,7 +138,7 @@ if (Test-Path -LiteralPath $viperPath) {
     Copy-Item -LiteralPath $viperPath -Destination $backupPath -Force
 
     $viper = Get-Content -LiteralPath $viperPath -Raw
-    $micHex = ConvertTo-HexAscii $PrayerRoomConfig.ZoomMicDeviceName
+    $micHex = ConvertTo-HexAscii $targetMicName
     $speakerHex = ConvertTo-HexAscii $PrayerRoomConfig.ZoomSpeakerDeviceId
 
     if ($viper -match "(?m)^AECBSMIC=") {
@@ -151,7 +159,7 @@ if (Test-Path -LiteralPath $viperPath) {
 }
 
 Write-Host ""
-Write-Host "Zoom microphone should be: $($PrayerRoomConfig.ZoomMicDeviceName)" -ForegroundColor Green
+Write-Host "Zoom microphone should be: $targetMicName" -ForegroundColor Green
 Write-Host "Zoom speaker should be: $($PrayerRoomConfig.ZoomSpeakerDeviceName)" -ForegroundColor Green
 Write-Host "Zoom caller return should move Voicemeeter strip 2 ZOOM/WA CALLER -> ROOM+OBS." -ForegroundColor Cyan
 Write-Host "Your SM58 and music should reach Zoom through B2." -ForegroundColor Cyan

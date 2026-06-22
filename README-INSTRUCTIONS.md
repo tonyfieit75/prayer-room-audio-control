@@ -11,6 +11,44 @@ Use this checklist before every Le Cri du Soir service.
 
 ## 2. Start The Prayer Room System
 
+### Zoom service path
+
+For the current Zoom service workflow:
+
+1. Open the Stream Deck `Zoom Test` / Zoom folder.
+2. Press `Zoom Ready`.
+3. Wait for Zoom, Voicemeeter, OBS Virtual Camera, and the countdown music to finish loading.
+4. In Zoom, verify:
+   - Microphone: `Voicemeeter Out B2`
+   - Speaker: `CABLE-A Input`
+   - Camera: `OBS Virtual Camera`
+   - Microphone mode: `Original sound for musicians`
+   - High-fidelity music mode: on
+   - Echo cancellation: off
+5. When service begins, press `Zoom Presenter`.
+
+`Zoom Ready` is the clean daily start. It closes stale Zoom/OBS/VLC processes, releases old Voicemeeter recorder playback, reapplies the safe routing, launches Zoom, starts OBS Virtual Camera, shows the countdown, and starts the quieter 30-minute background music. The countdown music is pre-lowered before Zoom receives it to prevent cracking.
+
+The presenter image is selected automatically by weekday from:
+
+```text
+C:\Users\tonyf\Documents\Presenter\Presenter
+```
+
+Expected files:
+
+```text
+lundi.png
+mardi.png
+mercredi.png
+jeudi.png
+vendredi.png
+```
+
+If your own Zoom preview shows the countdown backward, turn off Zoom `Mirror my video`. Do not flip OBS unless a remote viewer also sees backward text.
+
+### WhatsApp legacy path
+
 On Stream Deck:
 
 1. Open `Prayer Room 1`.
