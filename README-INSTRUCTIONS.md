@@ -27,8 +27,17 @@ For the current Zoom service workflow:
    - High-fidelity music mode: on
    - Echo cancellation: off
 6. When service begins, press `Zoom Presenter`.
+   - This switches Zoom to the presenter and keeps the background music low.
+   - Press `Music Low`, `Music High`, or `Music Off` during service as needed.
 
 `Zoom Ready` is the clean daily start. It closes stale Zoom/OBS/VLC processes, releases old Voicemeeter recorder playback, reapplies the safe routing, launches Zoom, starts OBS Virtual Camera, shows the countdown, and starts the quieter 30-minute background music. The countdown music is pre-lowered before Zoom receives it to prevent cracking.
+
+For Zoom countdown music, the Stream Deck music buttons now control the Voicemeeter recorder player:
+
+- `Music Low`: lowers the background music under speaking.
+- `Music High`: raises the background music for listening.
+- `Music On`: returns the background music to normal level.
+- `Music Off`: removes the background music from the room, OBS, and Zoom send.
 
 `Clean Reset` is the panic/reset button. It closes Zoom, OBS, VLC, and old recorder playback, then leaves Voicemeeter quiet and ready. After `Clean Reset`, press `Zoom Ready` once.
 

@@ -12,6 +12,9 @@ if (-not $KeepMusic) {
     & "$PSScriptRoot\Release-VoicemeeterRecorder.ps1"
     & "$PSScriptRoot\Set-PrayerRoomMode.ps1" -Mode MusicOff
     Write-Host "Countdown background music stopped." -ForegroundColor Green
+} else {
+    & "$PSScriptRoot\Set-PrayerRoomMode.ps1" -Mode MusicLow
+    Write-Host "Countdown background music kept at low service level." -ForegroundColor Green
 }
 
 & "$PSScriptRoot\Set-PrayerRoomMode.ps1" -Mode MicLive

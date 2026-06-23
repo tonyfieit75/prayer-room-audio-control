@@ -56,24 +56,24 @@ try {
 
     switch ($Mode) {
         "TalkLive" {
-            Invoke-VmScript "$serviceMicLiveScript Strip(2).Mute=0;Strip(2).Gain=-24;Strip(2).A1=1;Strip(2).B1=1;Strip(2).B2=1;"
+            Invoke-VmScript "$serviceMicLiveScript Strip(2).Mute=0;Strip(2).Gain=-24;Strip(2).A1=1;Strip(2).B1=1;Strip(2).B2=1;Recorder.A1=1;Recorder.B1=1;Recorder.B2=1;Recorder.Gain=-24;"
             Write-Host "Talk Live mode: mic on, music lowered." -ForegroundColor Green
         }
         "MusicOn" {
-            Invoke-VmScript ("{0} Strip(2).Mute=0;Strip(2).Gain={1};Strip(2).A1=1;Strip(2).B1=1;Strip(2).B2=1;Strip(2).B3=0;" -f $serviceMicLiveScript, $PrayerRoomConfig.MusicStripGain)
-            Write-Host "Music On mode: music to room, OBS, and WhatsApp." -ForegroundColor Green
+            Invoke-VmScript ("{0} Strip(2).Mute=0;Strip(2).Gain={1};Strip(2).A1=1;Strip(2).B1=1;Strip(2).B2=1;Strip(2).B3=0;Recorder.A1=1;Recorder.B1=1;Recorder.B2=1;Recorder.Gain=0;" -f $serviceMicLiveScript, $PrayerRoomConfig.MusicStripGain)
+            Write-Host "Music On mode: music to room, OBS, and Zoom send." -ForegroundColor Green
         }
         "MusicHigh" {
-            Invoke-VmScript ("{0} Strip(2).Mute=0;Strip(2).Gain={1};Strip(2).A1=1;Strip(2).B1=1;Strip(2).B2=1;Strip(2).B3=0;" -f $serviceMicLiveScript, $PrayerRoomConfig.MusicHighStripGain)
+            Invoke-VmScript ("{0} Strip(2).Mute=0;Strip(2).Gain={1};Strip(2).A1=1;Strip(2).B1=1;Strip(2).B2=1;Strip(2).B3=0;Recorder.A1=1;Recorder.B1=1;Recorder.B2=1;Recorder.Gain=0;" -f $serviceMicLiveScript, $PrayerRoomConfig.MusicHighStripGain)
             Write-Host "Music High mode: music raised for listening." -ForegroundColor Green
         }
         "MusicLow" {
-            Invoke-VmScript "$serviceMicLiveScript Strip(2).Mute=0;Strip(2).Gain=-24;Strip(2).A1=1;Strip(2).B1=1;Strip(2).B2=1;Strip(2).B3=0;"
+            Invoke-VmScript "$serviceMicLiveScript Strip(2).Mute=0;Strip(2).Gain=-24;Strip(2).A1=1;Strip(2).B1=1;Strip(2).B2=1;Strip(2).B3=0;Recorder.A1=1;Recorder.B1=1;Recorder.B2=1;Recorder.Gain=-24;"
             Write-Host "Music Low mode: background music level." -ForegroundColor Green
         }
         "MusicOff" {
-            Invoke-VmScript "$serviceMicLiveScript Strip(2).Mute=1;Strip(2).B2=0;"
-            Write-Host "Music Off mode: music muted, removed from WhatsApp send, and mic kept live." -ForegroundColor Green
+            Invoke-VmScript "$serviceMicLiveScript Strip(2).Mute=1;Strip(2).B2=0;Recorder.A1=0;Recorder.B1=0;Recorder.B2=0;"
+            Write-Host "Music Off mode: music muted, removed from Zoom send, and mic kept live." -ForegroundColor Green
         }
         "MicMute" {
             Invoke-VmScript "Strip(0).Mute=1;Strip(0).B1=0;Strip(0).B2=0;Strip(0).B3=0;"

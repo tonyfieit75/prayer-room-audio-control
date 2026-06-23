@@ -138,7 +138,7 @@ if ($login -ne 0) {
 }
 
 try {
-    Invoke-VmScript "Recorder.A1=1;Recorder.A2=0;Recorder.A3=0;Recorder.A4=0;Recorder.A5=0;Recorder.B1=1;Recorder.B2=1;Recorder.B3=0;"
+    Invoke-VmScript "Recorder.A1=1;Recorder.A2=0;Recorder.A3=0;Recorder.A4=0;Recorder.A5=0;Recorder.B1=1;Recorder.B2=1;Recorder.B3=0;Recorder.Gain=0;"
     Set-VmFloat "Recorder.Stop" 1
     Start-Sleep -Milliseconds 250
     Set-VmString "Recorder.Load" $playbackFile
