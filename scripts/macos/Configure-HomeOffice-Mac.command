@@ -19,11 +19,11 @@ echo
 pkill -x Loopback >/dev/null 2>&1 || true
 pkill -x loopbackd >/dev/null 2>&1 || true
 pkill -x arkaudiod >/dev/null 2>&1 || true
+killall cfprefsd >/dev/null 2>&1 || true
 
 swift "${script_dir}/Configure-Loopback-HomeOffice.swift"
 swift "${script_dir}/Install-OBS-HomeOffice-Mac.swift"
 
-killall cfprefsd >/dev/null 2>&1 || true
 pkill -x loopbackd >/dev/null 2>&1 || true
 pkill -x arkaudiod >/dev/null 2>&1 || true
 open -a Loopback >/dev/null 2>&1 || true
@@ -33,7 +33,8 @@ echo "Home-office automation finished."
 echo
 echo "Set Zoom manually:"
 echo "- Voice only: Microphone = Scarlett Solo 4th Gen; Speaker = Scarlett Solo 4th Gen/headphones."
-echo "- Voice + music: Microphone = LCS Zoom Mic + Program; Speaker = LCS Zoom Return."
+echo "- Voice + music: Microphone = LC Service Send; Speaker = LC Zoom Return."
+echo "- If the LCS devices are visible in Zoom, LCS Zoom Mic + Program and LCS Zoom Return are also valid."
 echo
 echo "If Zoom was already open, quit and reopen Zoom before selecting the new LCS devices."
 echo "Do a short OBS recording before trusting the setup live."

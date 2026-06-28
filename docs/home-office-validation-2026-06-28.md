@@ -8,6 +8,8 @@ The Scarlett Solo 4th Gen is connected and visible to macOS. Loopback home-offic
 
 The KRK monitor is not connected yet, so KRK mono monitoring is configured but cannot be validated today.
 
+Live screenshot note: Focusrite Control showed the microphone signal on `Analogue 2`, not `Analogue 1`. Loopback routing now centers Scarlett Solo input 2 for the new `LCS` devices and the older visible `LC` devices.
+
 ## Detected macOS Audio Devices
 
 Detected by `system_profiler SPAudioDataType` and `scripts/macos/List-CoreAudioDevices.swift`:
@@ -38,7 +40,7 @@ The old service devices still exist and are not the home-office baseline:
 - `LC Program Record`
 - `LC Zoom Return`
 
-The old `LC Service Send` still referenced the Scarlett 4i4. The old `LC Service Send` and `LC Program Record` also showed self-feed routes. The home-office setup avoids this by creating separate `LCS ...` devices for Scarlett Solo.
+The old `LC Service Send` still referenced the Scarlett 4i4. The old `LC Service Send` and `LC Program Record` also showed self-feed routes. The home-office setup creates separate `LCS ...` devices for Scarlett Solo and now also repairs the visible `LC ...` devices to use Scarlett Solo, so the Loopback sidebar does not show missing Scarlett 4i4 hardware during home-office use.
 
 ## Applied Home-Office Automation
 
@@ -78,7 +80,7 @@ Use this as the Zoom microphone when Zoom needs both voice and VLC music.
 
 Sources:
 
-- Scarlett Solo input 1, centered to channels 1 and 2
+- Scarlett Solo input 2, centered to channels 1 and 2
 - VLC, optional program music
 
 Does not include Zoom return audio.
@@ -89,9 +91,19 @@ Use this as the OBS/Reaper full-service recording mix only when needed.
 
 Sources:
 
-- Scarlett Solo input 1, centered
+- Scarlett Solo input 2, centered
 - VLC
 - `LCS Zoom Return`
+
+## Repaired Visible LC Devices
+
+These older visible devices are also repaired for home-office use:
+
+```text
+LC Service Send: Scarlett Solo input 2 + VLC
+LC Program Record: Scarlett Solo input 2 + VLC + LC Zoom Return
+LC Zoom Return: monitored to Scarlett Solo outputs/headphones
+```
 
 ### `LCS Zoom Return`
 
@@ -142,11 +154,13 @@ Speaker: Scarlett Solo 4th Gen/headphones
 Voice + music mode:
 
 ```text
-Microphone: LCS Zoom Mic + Program
-Speaker: LCS Zoom Return
+Microphone: LC Service Send
+Speaker: LC Zoom Return
 ```
 
-Do not use `LCS Record Mix` as the Zoom microphone because it can include Zoom return audio.
+If the `LCS` devices are visible in Zoom, `LCS Zoom Mic + Program` and `LCS Zoom Return` are also valid. The visible `LC` names are preferred for this Mac because they are already registered in CoreAudio and now repaired to Scarlett Solo.
+
+Do not use `LC Program Record` or `LCS Record Mix` as the Zoom microphone because they can include Zoom return audio.
 
 ## Completed
 

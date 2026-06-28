@@ -107,6 +107,10 @@ let zoomMicUID = uidForDevice(named: "LCS Zoom Mic + Program")
 let recordMixUID = uidForDevice(named: "LCS Record Mix")
 let zoomReturnUID = uidForDevice(named: "LCS Zoom Return")
 let krkMonitorUID = uidForDevice(named: "LCS KRK Mono Monitor")
+let legacyServiceUID = uidForDevice(named: "LC Service Send")
+let legacyRecordUID = uidForDevice(named: "LC Program Record")
+let legacyZoomReturnUID = uidForDevice(named: "LC Zoom Return")
+let micInputChannel = 2
 
 func gid(from uid: String) -> String {
     guard let range = uid.range(of: ":", options: .backwards) else {
@@ -239,7 +243,7 @@ virtualDevices[zoomMicUID] = baseDevice(
     name: "LCS Zoom Mic + Program",
     uid: zoomMicUID,
     sources: [
-        source(rawDref: soloInputDref, map: monoCenteredMap(source: 1)),
+        source(rawDref: soloInputDref, map: monoCenteredMap(source: micInputChannel)),
         appSource(bundleID: "org.videolan.vlc", name: "VLC", hiddenFromNormalOutput: false)
     ]
 )
@@ -248,7 +252,7 @@ virtualDevices[recordMixUID] = baseDevice(
     name: "LCS Record Mix",
     uid: recordMixUID,
     sources: [
-        source(rawDref: soloInputDref, map: monoCenteredMap(source: 1)),
+        source(rawDref: soloInputDref, map: monoCenteredMap(source: micInputChannel)),
         appSource(bundleID: "org.videolan.vlc", name: "VLC", hiddenFromNormalOutput: false),
         source(rawDref: loopbackDref(uid: zoomReturnUID, input: false, outputDevice: true), map: stereoInputMap())
     ]
@@ -276,6 +280,36 @@ virtualDevices[krkMonitorUID] = baseDevice(
     ]
 )
 
+virtualDevices[legacyServiceUID] = baseDevice(
+    name: "LC Service Send",
+    uid: legacyServiceUID,
+    sources: [
+        source(rawDref: soloInputDref, map: monoCenteredMap(source: micInputChannel)),
+        appSource(bundleID: "org.videolan.vlc", name: "VLC", hiddenFromNormalOutput: false)
+    ]
+)
+
+virtualDevices[legacyRecordUID] = baseDevice(
+    name: "LC Program Record",
+    uid: legacyRecordUID,
+    sources: [
+        source(rawDref: soloInputDref, map: monoCenteredMap(source: micInputChannel)),
+        appSource(bundleID: "org.videolan.vlc", name: "VLC", hiddenFromNormalOutput: false),
+        source(rawDref: loopbackDref(uid: legacyZoomReturnUID, input: false, outputDevice: true), map: stereoInputMap())
+    ]
+)
+
+virtualDevices[legacyZoomReturnUID] = baseDevice(
+    name: "LC Zoom Return",
+    uid: legacyZoomReturnUID,
+    sources: [
+        source(rawDref: loopbackDref(uid: legacyZoomReturnUID, input: false, outputDevice: true), map: stereoInputMap(), volume: 0.8)
+    ],
+    players: [
+        player(rawDref: soloOutputDref, map: stereoOutputMap())
+    ]
+)
+
 root["virtual-devices"] = virtualDevices
 
 if var registry = root["client-registry"] as? [[String: Any]] {
@@ -294,10 +328,13 @@ let output = try PropertyListSerialization.data(fromPropertyList: root, format: 
 try output.write(to: prefsURL, options: .atomic)
 
 print("Configured Loopback home-office devices:")
-print("- LCS Zoom Mic + Program: Scarlett Solo input 1 centered + optional VLC")
-print("- LCS Record Mix: Scarlett Solo input 1 centered + optional VLC + LCS Zoom Return")
+print("- LCS Zoom Mic + Program: Scarlett Solo input \(micInputChannel) centered + optional VLC")
+print("- LCS Record Mix: Scarlett Solo input \(micInputChannel) centered + optional VLC + LCS Zoom Return")
 print("- LCS Zoom Return: Zoom speaker return monitored to Scarlett Solo outputs/headphones")
 print("- LCS KRK Mono Monitor: stereo playback summed to Scarlett Solo output L")
+print("- LC Service Send: repaired to Scarlett Solo input \(micInputChannel) + VLC")
+print("- LC Program Record: repaired to Scarlett Solo input \(micInputChannel) + VLC + LC Zoom Return")
+print("- LC Zoom Return: repaired to Scarlett Solo outputs/headphones")
 print("Detected Scarlett Solo: \(scarlettSolo.name) | \(scarlettSolo.uid)")
 print("Backup: \(backupURL.path)")
 print("KRK validation is still pending until the KRK monitor is connected.")

@@ -141,6 +141,10 @@ scripts/macos/Start-HomeOffice-Mac.command
 
 `Configure-HomeOffice-Mac.command` is the main setup command. It backs up the current Mac app settings first, then creates/updates the `LCS` Loopback devices, then updates OBS to use the Scarlett Solo as the centered mono microphone source.
 
+Current home-office routing uses Scarlett Solo input 2 for the SM7dB because the live Focusrite Control meter showed signal on `Analogue 2`.
+
+The same automation also repairs the visible `LC Service Send`, `LC Program Record`, and `LC Zoom Return` devices to use Scarlett Solo. On this Mac, use the visible `LC` names in Zoom if the newer `LCS` names are not shown.
+
 ## Loopback Device Plan
 
 ### `LCS Zoom Mic + Program`
