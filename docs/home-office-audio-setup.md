@@ -128,6 +128,19 @@ Before changing live settings:
 
 Do not assume device names. Use the exact names shown by macOS.
 
+## Automation Files
+
+Home-office automation is kept under `scripts/macos/`:
+
+```bash
+scripts/macos/Check-HomeOffice-Mac.command
+scripts/macos/Backup-HomeOffice-Settings.command
+scripts/macos/Configure-HomeOffice-Mac.command
+scripts/macos/Start-HomeOffice-Mac.command
+```
+
+`Configure-HomeOffice-Mac.command` is the main setup command. It backs up the current Mac app settings first, then creates/updates the `LCS` Loopback devices, then updates OBS to use the Scarlett Solo as the centered mono microphone source.
+
 ## Loopback Device Plan
 
 ### `LCS Zoom Mic + Program`

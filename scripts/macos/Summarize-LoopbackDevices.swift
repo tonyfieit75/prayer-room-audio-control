@@ -9,7 +9,7 @@ let devices = root?["virtual-devices"] as? [String: Any] ?? [:]
 for (_, value) in devices {
     guard let device = value as? [String: Any],
           let name = device["name"] as? String,
-          name.hasPrefix("LC ") else {
+          name.hasPrefix("LC") else {
         continue
     }
     let sources = device["sources"] as? [[String: Any]] ?? []
@@ -25,8 +25,9 @@ for (_, value) in devices {
 
         if let uid = device["uid"] as? String,
            dref.contains(#""uid":"\#(uid)""#),
-           name != "LC Zoom Return",
-           name != "LC WhatsApp Return" {
+           !name.contains("Zoom Return"),
+           !name.contains("WhatsApp Return"),
+           !name.contains("KRK Mono Monitor") {
             print("    WARNING: this device is feeding itself. Remove this route.")
         }
     }

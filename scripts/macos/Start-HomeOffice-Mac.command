@@ -51,7 +51,7 @@ echo "- Do not route the KRK through the Fosi amplifier."
 echo
 echo "Zoom modes:"
 echo "- Voice only: Zoom mic = Scarlett Solo, Zoom speaker = Scarlett Solo/headphones."
-echo "- Voice + music: Zoom mic = LCS Zoom Mic + Program, Zoom speaker = Scarlett Solo/headphones."
+echo "- Voice + music: Zoom mic = LCS Zoom Mic + Program, Zoom speaker = LCS Zoom Return."
 echo
 echo "Safety:"
 echo "- Keep the KRK off or muted while the microphone is live."
