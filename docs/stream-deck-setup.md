@@ -36,7 +36,7 @@ Use this folder for the normal live-service flow.
 | Talk Live | `C:\Users\tonyf\Documents\Codex-Projects\prayer-room-audio-control\StreamDeck-Talk-Live.bat` | Keeps mic live and lowers music |
 | OBS Start | `C:\Users\tonyf\Documents\Codex-Projects\prayer-room-audio-control\StreamDeck-OBS-Start-Recording.bat` | Starts OBS recording through OBS WebSocket |
 | OBS Stop | `C:\Users\tonyf\Documents\Codex-Projects\prayer-room-audio-control\StreamDeck-OBS-Stop-Recording.bat` | Stops OBS recording through OBS WebSocket |
-| Music On | `C:\Users\tonyf\Documents\Codex-Projects\prayer-room-audio-control\StreamDeck-Music-On.bat` | Starts the default music file at the normal service level |
+| Music On | `C:\Users\tonyf\Documents\Codex-Projects\prayer-room-audio-control\StreamDeck-Music-On.bat` | Starts the new background music from `C:\Users\tonyf\Music\backgound` through the Voicemeeter recorder, not VLC |
 | Music Low | `C:\Users\tonyf\Documents\Codex-Projects\prayer-room-audio-control\StreamDeck-Music-Low.bat` | Lowers music for background worship |
 | Music High | `C:\Users\tonyf\Documents\Codex-Projects\prayer-room-audio-control\StreamDeck-Music-High.bat` | Raises music for listening |
 | Music Off | `C:\Users\tonyf\Documents\Codex-Projects\prayer-room-audio-control\StreamDeck-Music-Off.bat` | Mutes music, removes it from WhatsApp send, stops the repeating daily spot loop, and keeps the SM58 live |
@@ -158,7 +158,7 @@ Use the Zoom folder for the live Zoom service flow.
 | --- | --- | --- |
 | Zoom Ready | `C:\Users\tonyf\Documents\Codex-Projects\prayer-room-audio-control\StreamDeck-Zoom-Ready.bat` | Clean daily start: closes stale Zoom/OBS/VLC, reapplies routing, launches Zoom, starts OBS Virtual Camera countdown, and starts quieter countdown music |
 | Zoom Countdown | `C:\Users\tonyf\Documents\Codex-Projects\prayer-room-audio-control\StreamDeck-Zoom-Countdown.bat` | Restarts the countdown scene and quieter background music |
-| Zoom Presenter | `C:\Users\tonyf\Documents\Codex-Projects\prayer-room-audio-control\StreamDeck-Zoom-Presenter.bat` | Switches OBS Virtual Camera to today's presenter and stops countdown music |
+| Zoom Presenter | `C:\Users\tonyf\Documents\Codex-Projects\prayer-room-audio-control\StreamDeck-Zoom-Presenter.bat` | Switches OBS Virtual Camera to today's presenter and lowers countdown/background music |
 | Open Zoom | `C:\Users\tonyf\Documents\Codex-Projects\prayer-room-audio-control\StreamDeck-Open-Zoom.bat` | Opens Zoom only |
 | Open OBS | `C:\Users\tonyf\Documents\Codex-Projects\prayer-room-audio-control\StreamDeck-Open-OBS.bat` | Opens OBS on the Zoom countdown/presenter setup |
 
@@ -314,9 +314,8 @@ This changes only what you hear in the room/headphones. It does not change the O
    - `1 MIC -> OBS+WA`: `B1`, `B2`, and `B3` on, `A1` off
    - `2 CALLER -> ROOM+OBS`: `A1` and `B1` on, `B2` off
    - `3 MUSIC -> ALL`: `A1`, `B1`, and `B2` on
-5. Play VLC music through `CABLE-B Input`.
-6. Press `Music On`, `Music Low`, `Music High`, and `Music Off` while watching strip 3 in Voicemeeter.
-7. Press `Track 1` through `Track 5`; each button should close the previous VLC playback and start its configured track through `CABLE-B Input`.
+5. Press `Music On`, `Music Low`, `Music High`, and `Music Off` while watching the Voicemeeter recorder section. `Music On` should not launch VLC.
+6. Press `Track 1` through `Track 5`; each track button should close the previous VLC playback and start its configured track through `CABLE-B Input`.
 8. Press `OBS Start`, confirm OBS shows recording time moving, then press `OBS Stop`.
 9. Test `OBS Pause` and `OBS Resume` during a short recording before using them in service.
 10. Test `Mic Mute` and `Mic Live` with OBS meters visible before using them during service.

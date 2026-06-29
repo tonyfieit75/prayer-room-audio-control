@@ -14,6 +14,7 @@ $scripts = @(
     "Start-PreServiceAnnouncements.ps1",
     "Start-ZoomServiceClean.ps1",
     "Start-ZoomCountdown.ps1",
+    "Start-ZoomBackgroundMusic.ps1",
     "Start-MusicToWhatsApp.ps1",
     "Start-DailySpot.ps1",
     "Stop-DailySpot.ps1",

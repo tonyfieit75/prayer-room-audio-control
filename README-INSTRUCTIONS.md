@@ -2,6 +2,8 @@
 
 Use this checklist before every Le Cri du Soir service.
 
+For rebuilding the Zoom Stream Deck folder on a Mac, see `MAC_ZOOM_STREAM_DECK_SETUP.md`.
+
 ## 1. Hardware Check
 
 1. Make sure the Focusrite is connected before opening the Prayer Room system.
@@ -134,7 +136,7 @@ Recommended before the live service begins:
 
 For service music:
 
-- `Music On`: music to room, OBS, and WhatsApp.
+- `Music On`: starts the new background music from `C:\Users\tonyf\Music\backgound` through the Voicemeeter recorder, not VLC.
 - `Music Low`: lower music under speaking.
 - `Music High`: raise music for listening.
 - `Music Off`: stop sending music and keep mic live.
@@ -146,7 +148,7 @@ For daily spots:
 2. Use `Today` or the day-specific button.
 3. Use `Spots Off` when finished.
 
-If switching tracks feels slow, wait for VLC to finish launching the next track before speaking over it.
+If switching tracks feels slow, wait for VLC to finish launching the next track before speaking over it. The `Music On` background button is separate from Track 1-5 and does not use VLC.
 
 ## 7. During Service
 

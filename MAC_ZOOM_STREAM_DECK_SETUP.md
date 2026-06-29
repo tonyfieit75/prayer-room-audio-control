@@ -1,0 +1,341 @@
+# Mac Zoom Stream Deck Setup
+
+Use this handoff on the Mac to rebuild the current Le Cri Du Soir Zoom service controls.
+
+The Windows setup is the source of truth. The Mac should reproduce the same behavior, even if the Mac uses different audio tools such as Loopback, BlackHole, Audio Hijack, OBS, REAPER, or native Stream Deck actions.
+
+## Goal
+
+Build a Stream Deck folder for Zoom service with the same layout and behavior as the current Windows `Zoom Test` folder.
+
+Normal service flow:
+
+1. Press `Clean Reset` if anything is already open or confusing.
+2. Press `Zoom Ready`.
+3. Wait 30-45 seconds.
+4. Confirm Zoom uses OBS Virtual Camera and the program audio device.
+5. When service begins, press `Presenter`.
+6. Use `Music Low`, `Music High`, `Music On`, or `Music Off` from Prayer Room controls for background music level.
+
+Service schedule:
+
+- Monday-Friday
+- 8:00 PM - 9:30 PM Central Time
+
+## Assets Included In This Repo
+
+Background music:
+
+```text
+assets/zoom/background/Sound_Background_Music.mp3
+```
+
+Daily Zoom presenters:
+
+```text
+assets/zoom/presenters/lundi.png
+assets/zoom/presenters/mardi.png
+assets/zoom/presenters/mercredi.png
+assets/zoom/presenters/jeudi.png
+assets/zoom/presenters/vendredi.png
+```
+
+Countdown page:
+
+```text
+assets/zoom-countdown.html
+```
+
+The Mac setup should use these repo files directly or copy them into a stable local folder.
+
+## Stream Deck Folder Layout
+
+Create a folder named:
+
+```text
+Zoom Test
+```
+
+Use this exact 5-column, 3-row layout:
+
+```text
+Back        | Zoom Ready | Open Zoom  | Open OBS  | VCam On
+Countdown   | Presenter  | Fix Routing| OBS Start | OBS Stop
+Full Test   | REAPER Rec | REAPER Stop| VCam Off  | Clean Reset
+```
+
+Recommended colors:
+
+```text
+Zoom Ready  #2d8cff
+Open Zoom   #8ecae6
+Open OBS    #ff595e
+VCam On     #80ed99
+Countdown   #00aaff
+Presenter   #ffd166
+Fix Routing #ffd166
+OBS Start   #ff595e
+OBS Stop    #ffb3c1
+Full Test   #32d26f
+REAPER Rec  #ff595e
+REAPER Stop #80ed99
+VCam Off    #ef476f
+Clean Reset #ff9f1c
+```
+
+## Button Behavior To Rebuild
+
+`Clean Reset`
+
+- Stop Zoom.
+- Stop OBS.
+- Stop VLC or any media player used for service audio.
+- Stop/release old background music playback.
+- Leave the audio mixer/routing app open and quiet.
+- After this, the next step is always `Zoom Ready`.
+
+`Zoom Ready`
+
+- Close stale Zoom, OBS, and media player processes.
+- Apply prayer-room audio routing.
+- Set Zoom audio devices.
+- Launch Zoom.
+- Launch OBS with the Prayer Room profile/scene collection.
+- Install or refresh the Zoom scenes.
+- Start OBS Virtual Camera.
+- Switch OBS to `Zoom Countdown`.
+- Start the 30-minute background music using `assets/zoom/background/Sound_Background_Music.mp3`.
+- Keep the music safe for Zoom by lowering the audio before it reaches Zoom.
+
+`Open Zoom`
+
+- Launch Zoom only.
+
+`Open OBS`
+
+- Launch OBS only using the Prayer Room profile/scene collection.
+
+`VCam On`
+
+- Start OBS Virtual Camera.
+
+`VCam Off`
+
+- Stop OBS Virtual Camera.
+
+`Countdown`
+
+- Refresh/show the `Zoom Countdown` scene.
+- Start or restart the 30-minute countdown.
+- Start or restart quiet background music.
+
+`Presenter`
+
+- Switch OBS Virtual Camera to the daily presenter image.
+- Pick the file by weekday:
+  - Monday: `lundi.png`
+  - Tuesday: `mardi.png`
+  - Wednesday: `mercredi.png`
+  - Thursday: `jeudi.png`
+  - Friday: `vendredi.png`
+- Keep background music playing, but lower it for service speaking.
+
+`Fix Routing`
+
+- Reapply the prayer-room audio routing.
+- Mic/program should go to Zoom.
+- Zoom caller return should go to room/recording, not back to Zoom.
+
+`OBS Start`
+
+- Start OBS recording.
+
+`OBS Stop`
+
+- Stop OBS recording.
+
+`Full Test`
+
+- Run a pre-service check that verifies apps, audio routing, OBS, REAPER, and recording paths.
+
+`REAPER Rec`
+
+- Start REAPER backup recording.
+
+`REAPER Stop`
+
+- Stop REAPER backup recording and render/export the backup audio if configured.
+
+## OBS Setup
+
+OBS should provide the video that Zoom users see.
+
+Required camera selected in Zoom:
+
+```text
+OBS Virtual Camera
+```
+
+OBS scenes:
+
+```text
+Zoom Countdown
+Zoom Presenter
+```
+
+`Zoom Countdown`:
+
+- Browser source
+- URL/file: `assets/zoom-countdown.html`
+- Query string: `?minutes=30`
+- Size: 1920 x 1080
+- FPS: 30
+
+`Zoom Presenter`:
+
+- Image source
+- File selected by weekday from `assets/zoom/presenters`
+- Full-frame 1920 x 1080 fit/fill
+
+Audio source for recording:
+
+- Use the Mac equivalent of the Windows OBS mix.
+- Windows name was `Voicemeeter B1 Recording Mix`.
+- On Mac, this should be the final program/recording mix from Loopback/BlackHole/REAPER.
+
+## Current Windows Zoom Settings
+
+These are the settings we settled on for the Windows system. Use Mac equivalents.
+
+Zoom camera:
+
+```text
+OBS Virtual Camera
+```
+
+Zoom microphone on Windows:
+
+```text
+Voicemeeter Out B2 (VB-Audio Voicemeeter VAIO)
+```
+
+Mac equivalent:
+
+```text
+Prayer Room Program Send
+```
+
+This device should contain:
+
+- SM58/host mic
+- Background music
+- Any planned program audio
+
+It must not contain:
+
+- Zoom participants returning back into Zoom
+
+Zoom speaker on Windows:
+
+```text
+CABLE-A Input (VB-Audio Cable A)
+```
+
+Mac equivalent:
+
+```text
+Zoom Return / Caller Return virtual input
+```
+
+This sends Zoom participant audio into the mixer/monitor/recording path.
+
+Important Zoom audio settings:
+
+```text
+Original Sound for Musicians: On/available
+High-fidelity music mode: On
+Echo cancellation: Off if Zoom allows it
+Stereo audio: On if available and stable
+Noise removal/default processing: Avoid for music tests
+Automatically adjust microphone volume: Off if available
+Spatial audio: Off
+Additional ringtone device: Off
+```
+
+Meeting settings:
+
+```text
+Mute participants upon entry: On
+Waiting Room: Off for easy service entry, unless security requires it
+Passcode: On
+Embed passcode in invite link for one-click join: On
+Only authenticated users can join: Off
+Participant video: Off where available
+Host video: Off by default
+Participants can join before host / join anytime: On if using pre-service music
+```
+
+## Audio Routing Goal
+
+Program send to Zoom:
+
+```text
+Host mic + background music -> Zoom microphone/program device
+```
+
+Zoom return:
+
+```text
+Zoom participant audio -> room/headphones + OBS/REAPER recording
+```
+
+Do not route:
+
+```text
+Zoom participant audio -> Zoom microphone/program device
+```
+
+That creates echo.
+
+Background music:
+
+- Use `assets/zoom/background/Sound_Background_Music.mp3`.
+- Lower it before sending to Zoom to prevent cracking.
+- Windows used 25% pre-rendered audio and then live gain control.
+- Service background low level is about `-24 dB`.
+- Normal/high level is `0 dB` on the player gain, after the pre-lowered file.
+
+## Mac Codex Prompt
+
+On the Mac computer, give Codex this:
+
+```text
+Clone/pull the prayer-room-audio-control repo on branch zoom-service-transition.
+Read MAC_ZOOM_STREAM_DECK_SETUP.md.
+Rebuild the Stream Deck Zoom Test folder exactly from the button layout in that file.
+Use assets/zoom/background/Sound_Background_Music.mp3 for Zoom countdown/background music.
+Use assets/zoom/presenters/lundi.png through vendredi.png for daily presenter scenes.
+Configure OBS with Zoom Countdown and Zoom Presenter scenes, start OBS Virtual Camera, and make Zoom use OBS Virtual Camera.
+Configure the Mac audio routing so Zoom microphone receives only the program send and Zoom speaker returns to the mixer/recording path without echo.
+Document any Mac-specific device names you create.
+```
+
+## Files To Verify After Pulling
+
+```text
+MAC_ZOOM_STREAM_DECK_SETUP.md
+assets/zoom/background/Sound_Background_Music.mp3
+assets/zoom/presenters/lundi.png
+assets/zoom/presenters/mardi.png
+assets/zoom/presenters/mercredi.png
+assets/zoom/presenters/jeudi.png
+assets/zoom/presenters/vendredi.png
+assets/zoom-countdown.html
+```
+
+## Notes
+
+- Windows `.bat` and `.ps1` files are not expected to run on Mac.
+- Recreate behavior, not literal Windows scripts.
+- Keep the Zoom participant return out of the Zoom microphone/program send.
+- Test with a real remote Zoom caller before service.
