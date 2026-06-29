@@ -25,12 +25,12 @@ open -a zoom.us >/dev/null 2>&1 || open -a Zoom >/dev/null 2>&1 || true
 open -a OBS >/dev/null 2>&1 || true
 sleep 5
 "${SCRIPT_DIR}/Start-OBS-Virtual-Camera.command"
-open "${SCRIPT_DIR}/Start-ZoomBackgroundMusic.command" >/dev/null 2>&1 || true
+ZOOM_MUSIC_VOLUME="${ZOOM_MUSIC_VOLUME:-20}" "${SCRIPT_DIR}/Open-ZoomBackgroundMusic-Hidden.command"
 
 echo
 echo "Zoom Ready complete."
 echo "OBS presenter day: ${DAY}"
-echo "Background music command opened at 20%."
+echo "Background music started at 20%."
 echo "In Zoom set:"
 echo "- Camera: OBS Virtual Camera"
 echo "- Microphone: LC Service Send"

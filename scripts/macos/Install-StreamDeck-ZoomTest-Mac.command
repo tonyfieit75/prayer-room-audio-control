@@ -12,12 +12,17 @@ sleep 2
 python3 <<'PY'
 import json
 import os
+import re
 import shutil
+import shlex
+import subprocess
 import uuid
 from datetime import datetime
 from pathlib import Path
 
 repo_root = Path(os.environ["REPO_ROOT"]).resolve()
+launcher_root = repo_root / "local-generated/streamdeck-apps"
+launcher_root.mkdir(parents=True, exist_ok=True)
 stream_deck_root = Path.home() / "Library/Application Support/com.elgato.StreamDeck/ProfilesV3"
 profile_manifests = sorted(stream_deck_root.glob("*.sdProfile/manifest.json"))
 
@@ -77,16 +82,35 @@ def title_state(title, color="#ffffff", image=None):
 def action_uuid():
     return str(uuid.uuid4())
 
-def open_action(title, script_name, color="#ffffff"):
+def launcher_for_script(script_name):
     script_path = repo_root / "scripts/macos" / script_name
     if not script_path.exists():
         raise SystemExit(f"Missing Stream Deck target script: {script_path}")
+
+    app_stem = re.sub(r"[^A-Za-z0-9._-]+", "-", script_path.stem).strip("-")
+    app_path = launcher_root / f"{app_stem}.app"
+    log_path = Path("/tmp") / f"lecri-{app_stem}.log"
+
+    if app_path.exists():
+        shutil.rmtree(app_path)
+
+    shell_command = f"nohup {shlex.quote(str(script_path))} > {shlex.quote(str(log_path))} 2>&1 &"
+    apple_script = f'''
+on run
+  do shell script {json.dumps(shell_command)}
+end run
+'''
+    subprocess.run(["osacompile", "-o", str(app_path), "-e", apple_script], check=True)
+    return app_path
+
+def open_action(title, script_name, color="#ffffff"):
+    launcher_path = launcher_for_script(script_name)
     return {
         "ActionID": action_uuid(),
         "LinkedTitle": True,
         "Name": "Open",
         "Resources": None,
-        "Settings": {"path": f'"{script_path}"'},
+        "Settings": {"path": f'"{launcher_path}"'},
         "State": 0,
         "States": [title_state(title, color)],
         "UUID": "com.elgato.streamdeck.system.open",
@@ -189,6 +213,7 @@ with (zoom_folder_dir / "manifest.json").open("w", encoding="utf-8") as f:
 print(f"Backed up Stream Deck profile to: {backup_root}")
 print(f"Installed Zoom Test folder at position {folder_position}.")
 print(f"Zoom Test folder UUID: {zoom_folder_uuid}")
+print(f"Generated launcher apps in: {launcher_root}")
 PY
 
 open -a "Elgato Stream Deck" >/dev/null 2>&1 || open -a "Stream Deck" >/dev/null 2>&1 || true

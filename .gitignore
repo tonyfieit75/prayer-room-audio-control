@@ -9,6 +9,7 @@ tmp/
 .tmp/
 reports/
 local-backups/
+local-generated/
 work/
 programs/daily-spot-mixes/
 programs/daily-spot-runtime/

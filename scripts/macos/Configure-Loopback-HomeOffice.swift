@@ -414,7 +414,7 @@ func centerScarlettInput(in subModels: inout [[String: Any]], channel: Int) {
     subModels.append(wire(sourceUID: micUID, targetUID: outputRightUID))
 }
 
-func enableVLCApplicationSources(in subModels: inout [[String: Any]]) {
+func disableVLCApplicationSources(in subModels: inout [[String: Any]]) {
     for index in subModels.indices {
         guard
             (subModels[index]["className"] as? String) == "LBSourceApplication",
@@ -423,10 +423,10 @@ func enableVLCApplicationSources(in subModels: inout [[String: Any]]) {
             continue
         }
 
-        subModels[index]["enabled"] = true
+        subModels[index]["enabled"] = false
         subModels[index]["volumeLevel"] = 100
-        subModels[index]["volumeMuted"] = false
-        subModels[index]["muteWhenCapturing"] = false
+        subModels[index]["volumeMuted"] = true
+        subModels[index]["muteWhenCapturing"] = true
     }
 }
 
@@ -480,7 +480,7 @@ func patchLoopbackDeviceModel(at url: URL, scarlett: CoreAudioDevice, micInputCh
         if name == "LC Service Send" || name == "LC Program Record" {
             ensureScarlettSource(in: &subModels, scarlett: scarlett)
             centerScarlettInput(in: &subModels, channel: micInputChannel)
-            enableVLCApplicationSources(in: &subModels)
+            disableVLCApplicationSources(in: &subModels)
         }
         if name == "LC Zoom Return" {
             wireOutputToMonitor(in: &subModels)
@@ -504,7 +504,6 @@ virtualDevices[legacyServiceUID] = baseDevice(
     uid: legacyServiceUID,
     sources: [
         source(rawDref: soloInputDref, map: monoCenteredMap(source: micInputChannel)),
-        appSource(bundleID: "org.videolan.vlc", name: "VLC", hiddenFromNormalOutput: false),
         source(rawDref: loopbackDref(uid: legacyServiceUID, input: false, outputDevice: true), map: stereoInputMap())
     ]
 )
@@ -514,8 +513,8 @@ virtualDevices[legacyRecordUID] = baseDevice(
     uid: legacyRecordUID,
     sources: [
         source(rawDref: soloInputDref, map: monoCenteredMap(source: micInputChannel)),
-        appSource(bundleID: "org.videolan.vlc", name: "VLC", hiddenFromNormalOutput: false),
-        source(rawDref: loopbackDref(uid: legacyRecordUID, input: false, outputDevice: true), map: stereoInputMap())
+        source(rawDref: loopbackDref(uid: legacyRecordUID, input: false, outputDevice: true), map: stereoInputMap()),
+        source(rawDref: loopbackDref(uid: legacyZoomReturnUID, input: false, outputDevice: true), map: stereoInputMap(), volume: 0.8)
     ]
 )
 
@@ -549,8 +548,8 @@ try output.write(to: prefsURL, options: .atomic)
 let devicesModelBackupURL = try patchLoopbackDeviceModel(at: devicesModelURL, scarlett: scarlettSolo, micInputChannel: micInputChannel)
 
 print("Configured visible Loopback home-office devices:")
-print("- LC Service Send: repaired to Scarlett Solo input \(micInputChannel) + VLC/direct music pass-through")
-print("- LC Program Record: repaired to Scarlett Solo input \(micInputChannel) + VLC/direct music pass-through")
+print("- LC Service Send: repaired to Scarlett Solo input \(micInputChannel) + direct music pass-through")
+print("- LC Program Record: repaired to Scarlett Solo input \(micInputChannel) + direct music pass-through + Zoom return")
 print("- LC Zoom Return: repaired to Scarlett Solo outputs/headphones")
 print("Detected Scarlett Solo: \(scarlettSolo.name) | \(scarlettSolo.uid)")
 print("Engine backup: \(backupURL.path)")

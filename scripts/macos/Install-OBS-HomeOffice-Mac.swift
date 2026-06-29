@@ -76,6 +76,17 @@ guard let scarlettSolo = devices.first(where: {
     fatalError("Could not find Scarlett Solo. Connect Scarlett Solo 4th Gen and try again.")
 }
 
+guard let programRecord = devices.first(where: {
+    $0.name == "LC Program Record"
+    && $0.inputChannels > 0
+}) else {
+    print("Available CoreAudio devices:")
+    for device in devices {
+        print("- \(device.name) | \(device.manufacturer) | \(device.uid) | inputs=\(device.inputChannels) | outputs=\(device.outputChannels)")
+    }
+    fatalError("Could not find LC Program Record. Run Configure-Loopback-HomeOffice.swift first.")
+}
+
 let home = FileManager.default.homeDirectoryForCurrentUser.path
 let obsRoot = "\(home)/Library/Application Support/obs-studio"
 let scenePath = "\(obsRoot)/basic/scenes/Prayer Room.json"
@@ -89,7 +100,7 @@ func backupIfExists(_ path: String) throws {
     print("Backup: \(backup)")
 }
 
-func audioSource(deviceName: String, deviceUID: String) -> [String: Any] {
+func audioSource(deviceName: String, deviceUID: String, filterName: String) -> [String: Any] {
     [
         "prev_ver": 536936450,
         "name": deviceName,
@@ -111,7 +122,7 @@ func audioSource(deviceName: String, deviceUID: String) -> [String: Any] {
         "filters": [
             [
                 "prev_ver": 536936450,
-                "name": "SM7dB Clean Gain +0 dB",
+                "name": filterName,
                 "uuid": "d4fcfcf2-879e-4ca0-96b4-b57e578494ff",
                 "id": "gain_filter",
                 "versioned_id": "gain_filter",
@@ -155,10 +166,10 @@ if FileManager.default.fileExists(atPath: scenePath) {
     guard var root = try JSONSerialization.jsonObject(with: data, options: [.mutableContainers]) as? [String: Any] else {
         fatalError("Could not parse OBS scene JSON: \(scenePath)")
     }
-    root["AuxAudioDevice1"] = audioSource(deviceName: "Scarlett Solo 4th Gen", deviceUID: scarlettSolo.uid)
+    root["AuxAudioDevice1"] = audioSource(deviceName: programRecord.name, deviceUID: programRecord.uid, filterName: "Program Mix Gain +0 dB")
     let output = try JSONSerialization.data(withJSONObject: root, options: [.prettyPrinted, .sortedKeys])
     try output.write(to: URL(fileURLWithPath: scenePath), options: .atomic)
-    print("Updated OBS Prayer Room scene audio input to Scarlett Solo 4th Gen.")
+    print("Updated OBS Prayer Room scene audio input to LC Program Record.")
 } else {
     fatalError("OBS Prayer Room scene not found: \(scenePath)")
 }
@@ -180,4 +191,5 @@ if FileManager.default.fileExists(atPath: profilePath) {
 }
 
 print("Detected Scarlett Solo: \(scarlettSolo.name) | \(scarlettSolo.uid)")
-print("OBS microphone source is centered mono with a neutral +0 dB gain filter.")
+print("Detected OBS program mix: \(programRecord.name) | \(programRecord.uid)")
+print("OBS records the Loopback program mix with a neutral +0 dB gain filter.")

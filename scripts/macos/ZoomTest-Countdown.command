@@ -10,6 +10,6 @@ sleep 2
 open -a OBS >/dev/null 2>&1 || true
 sleep 4
 "${SCRIPT_DIR}/Start-OBS-Virtual-Camera.command"
-open "${SCRIPT_DIR}/Start-ZoomBackgroundMusic.command" >/dev/null 2>&1 || true
+ZOOM_MUSIC_VOLUME="${ZOOM_MUSIC_VOLUME:-20}" "${SCRIPT_DIR}/Open-ZoomBackgroundMusic-Hidden.command"
 
 echo "Zoom Countdown scene is ready with quiet background music."

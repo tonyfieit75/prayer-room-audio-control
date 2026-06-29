@@ -8,7 +8,7 @@ echo
 echo "This will:"
 echo "- Back up current Loopback/OBS/Reaper/Zoom settings."
 echo "- Repair the visible Loopback LC home-office devices."
-echo "- Point OBS Prayer Room audio to Scarlett Solo 4th Gen."
+echo "- Point OBS Prayer Room audio to LC Program Record."
 echo "- Restart Loopback audio helpers so macOS sees the repaired LC devices."
 echo
 echo "The KRK monitor validation will remain pending until the KRK is connected."
@@ -34,6 +34,7 @@ echo
 echo "Set Zoom manually:"
 echo "- Voice only: Microphone = Scarlett Solo 4th Gen; Speaker = LC Zoom Return or Scarlett Solo/headphones."
 echo "- Voice + music: Microphone = LC Service Send; Speaker = LC Zoom Return."
+echo "- OBS recording/mixer: LC Program Record."
 echo "- Monitoring: Shure SRH440A headphones plugged into Scarlett Solo."
 echo
 echo "If Zoom was already open, quit and reopen Zoom before selecting the repaired LC devices."
