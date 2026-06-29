@@ -152,6 +152,8 @@ Loopback stores routing in two places:
 
 Both files must be repaired when replacing hardware. If only the audio engine preference is changed, Loopback can reopen the old visual model and restore a missing Scarlett 4i4 source. The home-office command now updates both files and backs both up before writing.
 
+For the Scarlett Solo 4th Gen, Loopback also expects the full USB model identifier `Scarlett Solo 4th Gen:1235:8218` inside its saved hardware reference. If the saved reference only says `Scarlett Solo 4th Gen`, Loopback can show a yellow `Device Missing` warning even while macOS Sound correctly shows the Solo connected.
+
 ## Loopback Device Plan
 
 ### `LC Service Send`

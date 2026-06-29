@@ -117,9 +117,16 @@ func gid(from uid: String) -> String {
     return String(uid[..<range.lowerBound]) + ":"
 }
 
+func loopbackModelIdentifier(for device: CoreAudioDevice) -> String {
+    if device.name == "Scarlett Solo 4th Gen" && device.manufacturer == "Focusrite" {
+        return "Scarlett Solo 4th Gen:1235:8218"
+    }
+    return device.name
+}
+
 func hardwareDref(device: CoreAudioDevice, input: Bool) -> String {
     let inputText = input ? "true" : "false"
-    return #"{"gid":"\#(gid(from: device.uid))","i":\#(inputText),"m":"\#(device.manufacturer)","md":"\#(device.name)","n":"\#(device.name)","t":"usb ","uid":"\#(device.uid)"}"#
+    return #"{"gid":"\#(gid(from: device.uid))","i":\#(inputText),"m":"\#(device.manufacturer)","md":"\#(loopbackModelIdentifier(for: device))","n":"\#(device.name)","t":"usb ","uid":"\#(device.uid)"}"#
 }
 
 func jsonString(_ object: Any) -> String {
@@ -136,7 +143,7 @@ func hardwareReferenceData(device: CoreAudioDevice, input: Bool, channelCount: I
         "hv": false,
         "l": input ? 0.001 : 0.0015,
         "m": device.manufacturer,
-        "md": device.name,
+        "md": loopbackModelIdentifier(for: device),
         "mt": false,
         "n": device.name,
         "r": 48000,

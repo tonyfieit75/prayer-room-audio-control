@@ -13,6 +13,8 @@ The Scarlett Solo 4th Gen is connected and visible to macOS. The visible Loopbac
 
 After rerunning the automation, both files show `Scarlett Solo 4th Gen` for the repaired `LC` devices.
 
+Follow-up repair on 2026-06-29: Loopback still showed `Device Missing` because the hardware reference needed the full USB model identifier, not only the friendly device name. The saved Loopback reference now contains `Scarlett Solo 4th Gen:1235:8218`, matching the Solo's Focusrite USB vendor/product identity.
+
 The KRK monitor is not connected yet, so the mono monitor route remains pending.
 
 Live screenshot note: Focusrite Control showed the microphone signal on `Analogue 2`, not `Analogue 1`. Loopback routing now centers Scarlett Solo input 2 for the visible `LC` devices.
@@ -69,6 +71,7 @@ Backup created:
 ```text
 /Users/tonyfieit/Documents/Codex/2026-06-11/is-there-screenshot-software-call-ice/work/prayer-room-audio-control/local-backups/home-office-20260629-103101
 /Users/tonyfieit/Documents/Codex/2026-06-11/is-there-screenshot-software-call-ice/work/prayer-room-audio-control/local-backups/home-office-20260629-103651
+/Users/tonyfieit/Documents/Codex/2026-06-11/is-there-screenshot-software-call-ice/work/prayer-room-audio-control/local-backups/home-office-20260629-112909
 ```
 
 ## Current Loopback Devices
@@ -104,6 +107,7 @@ Sources:
 Verified after the 2026-06-29 repair:
 
 - `LC Service Send` audio-device source UID is `AppleUSBAudioEngine:Focusrite:Scarlett Solo 4th Gen:S19Z6NZ58B21C5:1,2`.
+- `LC Service Send` hardware model identifier is `Scarlett Solo 4th Gen:1235:8218`.
 - `LC Service Send` sends Scarlett Solo input channel 2 to both Loopback output channels.
 - `LC Program Record` now includes a Scarlett Solo source and sends input channel 2 to both Loopback output channels.
 - `LC Zoom Return` monitor is `Scarlett Solo 4th Gen` with two output channels.
@@ -167,6 +171,7 @@ Do not use `LC Program Record` as the Zoom microphone.
 - [x] OBS audio source set to Scarlett Solo 4th Gen
 - [x] Loopback visible `LC` devices repaired from Scarlett 4i4 to Scarlett Solo
 - [x] Loopback UI model `Devices.plist` updated so the old Scarlett 4i4 source does not come back after reopening Loopback
+- [x] Loopback Scarlett Solo reference updated with full USB model identifier `Scarlett Solo 4th Gen:1235:8218`
 
 ## Still Pending
 
