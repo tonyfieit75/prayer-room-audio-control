@@ -32,8 +32,9 @@ echo
 echo "Home-office automation finished."
 echo
 echo "Set Zoom manually:"
-echo "- Voice only: Microphone = Scarlett Solo 4th Gen; Speaker = Scarlett Solo 4th Gen/headphones."
+echo "- Voice only: Microphone = Scarlett Solo 4th Gen; Speaker = LC Zoom Return or Scarlett Solo/headphones."
 echo "- Voice + music: Microphone = LC Service Send; Speaker = LC Zoom Return."
+echo "- Monitoring: Shure SRH440A headphones plugged into Scarlett Solo."
 echo
 echo "If Zoom was already open, quit and reopen Zoom before selecting the repaired LC devices."
 echo "Do a short OBS recording before trusting the setup live."

@@ -25,7 +25,7 @@ Use the current working Mac configuration as the baseline. Do not rebuild everyt
 
 - Microphone: Shure SM7dB
 - Audio interface: Focusrite Scarlett Solo 4th Gen
-- Headphones: Scarlett Solo headphone output
+- Headphones: Shure SRH440A connected to Scarlett Solo headphone output
 - Studio monitor: one KRK Kreate 5 Latte powered monitor
 - Computer: Mac
 - Software: Loopback, Zoom, OBS Studio, VLC, Reaper, Stream Deck
@@ -57,20 +57,34 @@ Scarlett Solo Line Output L
     v
 One KRK Kreate 5 Latte monitor
 
-Headphones
+Shure SRH440A headphones
     |
     v
 Scarlett Solo headphone output
 ```
 
+The Shure SRH440A headphones are integrated through the Scarlett Solo outputs. In Loopback, `LC Zoom Return` monitors to `Scarlett Solo 4th Gen`, so Zoom participant audio reaches the Scarlett headphone output.
+
 The KRK is powered and connects directly to the Scarlett Solo. Do not route the KRK through the Fosi amplifier.
+
+Recommended KRK connection for one speaker:
+
+```text
+Scarlett Solo Line Output 1 / Left
+    |
+    | Balanced 1/4-inch TRS cable
+    v
+KRK Kreate 5 Latte balanced input
+```
+
+Keep the KRK powered off or turned down while the microphone is live in Zoom. The Solo headphone output and rear line outputs share the same main playback path, so any Zoom return heard in the headphones can also feed the KRK if it is connected and turned up.
 
 ## Main Use Cases
 
 ### Meditation And Podcast Recording
 
 - SM7dB is the only microphone.
-- Use headphones while speaking.
+- Use Shure SRH440A headphones while speaking.
 - Turn the KRK off, mute it, or reduce it while recording.
 - Record the microphone as a centered mono source.
 - Keep background music stereo in the final recording when appropriate.
@@ -79,7 +93,7 @@ The KRK is powered and connects directly to the Scarlett Solo. Do not route the 
 
 ### Remote Zoom Services
 
-- Use headphones while the microphone is active.
+- Use Shure SRH440A headphones while the microphone is active.
 - Do not play Zoom return audio through the KRK while the microphone is open.
 - Do not route Zoom participants back into the Zoom microphone feed.
 - VLC/program audio may be mixed into Zoom through Loopback when required.
@@ -224,13 +238,13 @@ If Loopback alone cannot safely provide this output behavior, use the least disr
 ### Voice-Only Zoom
 
 - Zoom Microphone: Scarlett Solo microphone directly
-- Zoom Speaker: Scarlett Solo/headphones
+- Zoom Speaker: `LC Zoom Return`, monitored through Scarlett Solo/Shure SRH440A headphones
 - KRK: off or muted while the microphone is active
 
 ### Voice + Program Audio Zoom
 
 - Zoom Microphone: `LC Service Send`
-- Zoom Speaker: `LC Zoom Return`
+- Zoom Speaker: `LC Zoom Return`, monitored through Scarlett Solo/Shure SRH440A headphones
 - Do not route Zoom speaker output into `LC Service Send`
 - Use Zoom original sound/music settings only when appropriate for the service
 

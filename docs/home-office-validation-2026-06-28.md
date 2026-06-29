@@ -15,6 +15,10 @@ After rerunning the automation, both files show `Scarlett Solo 4th Gen` for the 
 
 Follow-up repair on 2026-06-29: Loopback still showed `Device Missing` because the hardware reference needed the full USB model identifier, not only the friendly device name. The saved Loopback reference now contains `Scarlett Solo 4th Gen:1235:8218`, matching the Solo's Focusrite USB vendor/product identity.
 
+Zoom Stream Deck handoff applied on 2026-06-29: the repo now includes `MAC_ZOOM_STREAM_DECK_SETUP.md`, Zoom countdown/background assets, weekday presenter assets, and Mac `.command` launchers for the `Zoom Test` Stream Deck folder. The local OBS `Prayer Room` scene collection was updated with `Zoom Countdown` and `Zoom Presenter`; the current OBS virtual camera source is `Zoom Countdown`.
+
+The Shure SRH440A headphones are connected to the Scarlett Solo headphone output. `LC Zoom Return` monitors to Scarlett Solo outputs, so Zoom participant audio reaches the headphones through the Solo.
+
 The KRK monitor is not connected yet, so the mono monitor route remains pending.
 
 Live screenshot note: Focusrite Control showed the microphone signal on `Analogue 2`, not `Analogue 1`. Loopback routing now centers Scarlett Solo input 2 for the visible `LC` devices.
@@ -36,7 +40,7 @@ Current macOS defaults at detection time:
 
 ```text
 Default input: EarPods Microphone
-Default output: External Headphones
+Default output: Scarlett Solo 4th Gen / headphones when selected for service
 ```
 
 This means Zoom, OBS, and Reaper must be set explicitly to Scarlett Solo or the repaired `LC` Loopback devices. Do not rely on the macOS default input.
@@ -122,7 +126,7 @@ Sources:
 
 Monitor:
 
-- Scarlett Solo outputs/headphones
+- Scarlett Solo outputs / Shure SRH440A headphones
 
 ### Future KRK Mono Monitor
 
@@ -144,6 +148,9 @@ The OBS script updates the existing `Prayer Room` scene/profile:
 - Gain filter: `SM7dB Clean Gain +0 dB`
 - Sample rate: 48 kHz
 - Recording folder: `/Users/tonyfieit/Movies/Le Cri Du Soir Home Office Recordings`
+- Zoom scenes installed: `Zoom Countdown`, `Zoom Presenter`
+- Zoom presenter assets: `assets/zoom/presenters/lundi.png` through `vendredi.png`
+- Zoom background music asset: `assets/zoom/background/Sound_Background_Music.mp3`
 
 ## Zoom Modes
 
@@ -151,7 +158,7 @@ Voice-only mode:
 
 ```text
 Microphone: Scarlett Solo 4th Gen
-Speaker: Scarlett Solo 4th Gen/headphones
+Speaker: LC Zoom Return, monitored through Scarlett Solo / Shure SRH440A headphones
 ```
 
 Voice + music mode:
@@ -172,6 +179,8 @@ Do not use `LC Program Record` as the Zoom microphone.
 - [x] Loopback visible `LC` devices repaired from Scarlett 4i4 to Scarlett Solo
 - [x] Loopback UI model `Devices.plist` updated so the old Scarlett 4i4 source does not come back after reopening Loopback
 - [x] Loopback Scarlett Solo reference updated with full USB model identifier `Scarlett Solo 4th Gen:1235:8218`
+- [x] OBS Zoom Countdown and Zoom Presenter scenes installed
+- [x] Mac Zoom Test Stream Deck command files created
 
 ## Still Pending
 
