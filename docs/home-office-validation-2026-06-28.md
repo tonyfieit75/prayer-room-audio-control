@@ -4,11 +4,18 @@
 
 Home-office branch: `home-office`
 
-The Scarlett Solo 4th Gen is connected and visible to macOS. Loopback home-office devices are created and visible to CoreAudio. OBS is configured to use Scarlett Solo as the centered mono microphone input.
+The Scarlett Solo 4th Gen is connected and visible to macOS. The visible Loopback `LC` devices are repaired and visible to CoreAudio. OBS is configured to use Scarlett Solo as the centered mono microphone input.
 
-The KRK monitor is not connected yet, so KRK mono monitoring is configured but cannot be validated today.
+2026-06-29 repair: Loopback's visible UI model was still storing an old `Scarlett 4i4 USB` source even though macOS saw the Scarlett Solo. The home-office automation now repairs both Loopback storage files:
 
-Live screenshot note: Focusrite Control showed the microphone signal on `Analogue 2`, not `Analogue 1`. Loopback routing now centers Scarlett Solo input 2 for the new `LCS` devices and the older visible `LC` devices.
+- `~/Library/Preferences/com.rogueamoeba.arkaudiod.plist`
+- `~/Library/Application Support/Loopback/Devices.plist`
+
+After rerunning the automation, both files show `Scarlett Solo 4th Gen` for the repaired `LC` devices.
+
+The KRK monitor is not connected yet, so the mono monitor route remains pending.
+
+Live screenshot note: Focusrite Control showed the microphone signal on `Analogue 2`, not `Analogue 1`. Loopback routing now centers Scarlett Solo input 2 for the visible `LC` devices.
 
 ## Detected macOS Audio Devices
 
@@ -30,17 +37,17 @@ Default input: EarPods Microphone
 Default output: External Headphones
 ```
 
-This means Zoom, OBS, and Reaper must be set explicitly to Scarlett Solo or the `LCS` Loopback devices. Do not rely on the macOS default input.
+This means Zoom, OBS, and Reaper must be set explicitly to Scarlett Solo or the repaired `LC` Loopback devices. Do not rely on the macOS default input.
 
 ## Existing Loopback Finding
 
-The old service devices still exist and are not the home-office baseline:
+The old service devices still exist and are not the home-office baseline, but they are repaired for this Mac because they are the names already visible in Zoom and OBS:
 
 - `LC Service Send`
 - `LC Program Record`
 - `LC Zoom Return`
 
-The old `LC Service Send` still referenced the Scarlett 4i4. The old `LC Service Send` and `LC Program Record` also showed self-feed routes. The home-office setup creates separate `LCS ...` devices for Scarlett Solo and now also repairs the visible `LC ...` devices to use Scarlett Solo, so the Loopback sidebar does not show missing Scarlett 4i4 hardware during home-office use.
+The old `LC Service Send` previously referenced the Scarlett 4i4 in Loopback's visible device model. The home-office setup now repairs the visible `LC ...` devices to use Scarlett Solo, so the Loopback sidebar does not show missing Scarlett 4i4 hardware during home-office use.
 
 ## Applied Home-Office Automation
 
@@ -55,26 +62,26 @@ It runs:
 1. `scripts/macos/Backup-HomeOffice-Settings.command`
 2. `scripts/macos/Configure-Loopback-HomeOffice.swift`
 3. `scripts/macos/Install-OBS-HomeOffice-Mac.swift`
-4. Loopback helper restart so macOS loads the new `LCS` devices
+4. Loopback helper restart so macOS loads the repaired `LC` devices
 
 Backup created:
 
 ```text
-/Users/tonyfieit/Documents/Codex/2026-06-11/is-there-screenshot-software-call-ice/work/prayer-room-audio-control/local-backups/home-office-20260628-173741
+/Users/tonyfieit/Documents/Codex/2026-06-11/is-there-screenshot-software-call-ice/work/prayer-room-audio-control/local-backups/home-office-20260629-103101
+/Users/tonyfieit/Documents/Codex/2026-06-11/is-there-screenshot-software-call-ice/work/prayer-room-audio-control/local-backups/home-office-20260629-103651
 ```
 
-## Intended Loopback Devices
+## Current Loopback Devices
 
-These devices are now visible to CoreAudio:
+These devices are visible to CoreAudio on this Mac after the 2026-06-29 repair:
 
 ```text
-LCS Zoom Mic + Program
-LCS Zoom Return
-LCS Record Mix
-LCS KRK Mono Monitor
+LC Program Record
+LC Zoom Return
+LC Service Send
 ```
 
-### `LCS Zoom Mic + Program`
+### `LC Service Send`
 
 Use this as the Zoom microphone when Zoom needs both voice and VLC music.
 
@@ -85,27 +92,23 @@ Sources:
 
 Does not include Zoom return audio.
 
-### `LCS Record Mix`
+### `LC Program Record`
 
-Use this as the OBS/Reaper full-service recording mix only when needed.
+Use this as the OBS/Reaper program recording input when a Loopback mix is needed.
 
 Sources:
 
 - Scarlett Solo input 2, centered
 - VLC
-- `LCS Zoom Return`
 
-## Repaired Visible LC Devices
+Verified after the 2026-06-29 repair:
 
-These older visible devices are also repaired for home-office use:
+- `LC Service Send` audio-device source UID is `AppleUSBAudioEngine:Focusrite:Scarlett Solo 4th Gen:S19Z6NZ58B21C5:1,2`.
+- `LC Service Send` sends Scarlett Solo input channel 2 to both Loopback output channels.
+- `LC Program Record` now includes a Scarlett Solo source and sends input channel 2 to both Loopback output channels.
+- `LC Zoom Return` monitor is `Scarlett Solo 4th Gen` with two output channels.
 
-```text
-LC Service Send: Scarlett Solo input 2 + VLC
-LC Program Record: Scarlett Solo input 2 + VLC + LC Zoom Return
-LC Zoom Return: monitored to Scarlett Solo outputs/headphones
-```
-
-### `LCS Zoom Return`
+### `LC Zoom Return`
 
 Use this as the Zoom speaker output.
 
@@ -117,7 +120,7 @@ Monitor:
 
 - Scarlett Solo outputs/headphones
 
-### `LCS KRK Mono Monitor`
+### Future KRK Mono Monitor
 
 Use this later for single-speaker playback/editing after the KRK is connected.
 
@@ -125,11 +128,7 @@ Sources:
 
 - Pass-through playback audio
 
-Monitor:
-
-- Scarlett Solo output L only, with stereo summed to mono
-
-Status: configured, pending KRK connection and listening validation.
+Status: pending KRK connection and listening validation.
 
 ## OBS Intended State
 
@@ -158,17 +157,16 @@ Microphone: LC Service Send
 Speaker: LC Zoom Return
 ```
 
-If the `LCS` devices are visible in Zoom, `LCS Zoom Mic + Program` and `LCS Zoom Return` are also valid. The visible `LC` names are preferred for this Mac because they are already registered in CoreAudio and now repaired to Scarlett Solo.
-
-Do not use `LC Program Record` or `LCS Record Mix` as the Zoom microphone because they can include Zoom return audio.
+Do not use `LC Program Record` as the Zoom microphone.
 
 ## Completed
 
 - [x] Scarlett Solo 4th Gen detected by macOS
 - [x] Live backup created
-- [x] Loopback home-office devices created
-- [x] Loopback `LCS` devices visible to CoreAudio
+- [x] Loopback `LC` devices visible to CoreAudio
 - [x] OBS audio source set to Scarlett Solo 4th Gen
+- [x] Loopback visible `LC` devices repaired from Scarlett 4i4 to Scarlett Solo
+- [x] Loopback UI model `Devices.plist` updated so the old Scarlett 4i4 source does not come back after reopening Loopback
 
 ## Still Pending
 
@@ -177,5 +175,5 @@ Do not use `LC Program Record` or `LCS Record Mix` as the Zoom microphone becaus
 - Make a short OBS recording.
 - Verify Zoom remote participant hears voice without echo.
 - Verify VLC reaches Zoom only in voice + music mode.
-- Quit and reopen Zoom if it was open before the `LCS` devices were created.
-- Connect KRK and validate `LCS KRK Mono Monitor`.
+- Quit and reopen Zoom if it was open before the repaired `LC` devices were loaded.
+- Connect KRK and validate a future mono monitor route.

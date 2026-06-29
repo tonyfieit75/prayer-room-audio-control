@@ -62,7 +62,7 @@ This backup was created before applying home-office Mac audio changes.
 Primary target setup:
 - Shure SM7dB
 - Focusrite Scarlett Solo 4th Gen
-- Loopback LCS virtual devices
+- Loopback LC virtual devices repaired for Scarlett Solo
 - OBS centered mono microphone source
 - Reaper backup recording
 

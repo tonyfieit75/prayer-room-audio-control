@@ -20,7 +20,7 @@ Do not point Stream Deck buttons to `.bat` files on this Mac. `.bat` files are W
 | Button | Purpose |
 | --- | --- |
 | Zoom Voice | Use Scarlett Solo directly as Zoom microphone |
-| Zoom Music | Use `LCS Zoom Mic + Program` as Zoom microphone |
+| Zoom Music | Use `LC Service Send` as Zoom microphone |
 | KRK Monitor | Enable mono playback/editing monitor only when mic is not live |
 | REAPER Rec | Start backup recording |
 | REAPER Stop | Stop backup recording |

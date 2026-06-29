@@ -52,7 +52,6 @@ echo
 echo "Zoom modes:"
 echo "- Voice only: Zoom mic = Scarlett Solo, Zoom speaker = Scarlett Solo/headphones."
 echo "- Voice + music: Zoom mic = LC Service Send, Zoom speaker = LC Zoom Return."
-echo "- If LCS devices are visible, LCS Zoom Mic + Program and LCS Zoom Return are also valid."
 echo
 echo "Safety:"
 echo "- Keep the KRK off or muted while the microphone is live."

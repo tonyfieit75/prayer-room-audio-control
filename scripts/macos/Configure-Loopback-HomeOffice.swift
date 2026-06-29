@@ -79,6 +79,8 @@ guard let scarlettSolo = devices.first(where: {
 
 let prefsPath = NSString(string: "~/Library/Preferences/com.rogueamoeba.arkaudiod.plist").expandingTildeInPath
 let prefsURL = URL(fileURLWithPath: prefsPath)
+let devicesModelPath = NSString(string: "~/Library/Application Support/Loopback/Devices.plist").expandingTildeInPath
+let devicesModelURL = URL(fileURLWithPath: devicesModelPath)
 let backupURL = URL(fileURLWithPath: "\(prefsPath).home-office-backup-\(Int(Date().timeIntervalSince1970))")
 try FileManager.default.copyItem(at: prefsURL, to: backupURL)
 
@@ -103,10 +105,6 @@ func uidForDevice(named name: String) -> String {
     return "com.rogueamoeba.Loopback::\(UUID().uuidString)"
 }
 
-let zoomMicUID = uidForDevice(named: "LCS Zoom Mic + Program")
-let recordMixUID = uidForDevice(named: "LCS Record Mix")
-let zoomReturnUID = uidForDevice(named: "LCS Zoom Return")
-let krkMonitorUID = uidForDevice(named: "LCS KRK Mono Monitor")
 let legacyServiceUID = uidForDevice(named: "LC Service Send")
 let legacyRecordUID = uidForDevice(named: "LC Program Record")
 let legacyZoomReturnUID = uidForDevice(named: "LC Zoom Return")
@@ -122,6 +120,47 @@ func gid(from uid: String) -> String {
 func hardwareDref(device: CoreAudioDevice, input: Bool) -> String {
     let inputText = input ? "true" : "false"
     return #"{"gid":"\#(gid(from: device.uid))","i":\#(inputText),"m":"\#(device.manufacturer)","md":"\#(device.name)","n":"\#(device.name)","t":"usb ","uid":"\#(device.uid)"}"#
+}
+
+func jsonString(_ object: Any) -> String {
+    let data = try! JSONSerialization.data(withJSONObject: object, options: [.sortedKeys])
+    return String(data: data, encoding: .utf8)!
+}
+
+func hardwareReferenceData(device: CoreAudioDevice, input: Bool, channelCount: Int) -> Data {
+    let payload: [String: Any] = [
+        "ar": [44100, 48000, 88200, 96000, 176400, 192000],
+        "as": [Any](),
+        "c": channelCount,
+        "hm": false,
+        "hv": false,
+        "l": input ? 0.001 : 0.0015,
+        "m": device.manufacturer,
+        "md": device.name,
+        "mt": false,
+        "n": device.name,
+        "r": 48000,
+        "ref": hardwareDref(device: device, input: input),
+        "s": "",
+        "sc": [1, 2],
+        "t": "usb ",
+        "v": 1,
+        "vn": 1
+    ]
+    return Data("ACPDevice:\(jsonString(payload))".utf8)
+}
+
+func hardwareAudioDeviceReference(device: CoreAudioDevice, input: Bool) -> [String: Any] {
+    let count = input ? max(device.inputChannels, 2) : max(device.outputChannels, 2)
+    return [
+        "channelCount": count,
+        "device": hardwareReferenceData(device: device, input: input, channelCount: count),
+        "deviceUID": device.uid,
+        "hasMute": false,
+        "hasVolume": false,
+        "input": input,
+        "name": device.name
+    ]
 }
 
 func loopbackDref(uid: String, input: Bool, outputDevice: Bool) -> String {
@@ -236,49 +275,205 @@ func baseDevice(name: String, uid: String, sources: [[String: Any]], players: [[
     return device
 }
 
-let soloInputDref = hardwareDref(device: scarlettSolo, input: true)
+func intValue(_ value: Any?) -> Int? {
+    if let value = value as? Int {
+        return value
+    }
+    if let value = value as? NSNumber {
+        return value.intValue
+    }
+    if let value = value as? String {
+        return Int(value)
+    }
+    return nil
+}
+
+func boolValue(_ value: Any?) -> Bool {
+    if let value = value as? Bool {
+        return value
+    }
+    if let value = intValue(value) {
+        return value != 0
+    }
+    return false
+}
+
+func channels(_ existing: [[String: Any]], className: String, count: Int) -> [[String: Any]] {
+    var byValue: [Int: [String: Any]] = [:]
+    for channel in existing {
+        if let value = intValue(channel["value"]) {
+            byValue[value] = channel
+        }
+    }
+
+    return (1...count).map { value in
+        var channel = byValue[value] ?? [:]
+        channel["className"] = className
+        channel["uid"] = channel["uid"] as? String ?? UUID().uuidString
+        channel["value"] = value
+        return channel
+    }
+}
+
+func channelUID(_ subModel: [String: Any], value: Int) -> String? {
+    guard let channels = subModel["channels"] as? [[String: Any]] else {
+        return nil
+    }
+    return channels.first(where: { intValue($0["value"]) == value })?["uid"] as? String
+}
+
+func channelUIDs(_ subModel: [String: Any]) -> Set<String> {
+    guard let channels = subModel["channels"] as? [[String: Any]] else {
+        return []
+    }
+    return Set(channels.compactMap { $0["uid"] as? String })
+}
+
+func wire(sourceUID: String, targetUID: String) -> [String: Any] {
+    [
+        "className": "LBWire",
+        "sourceUID": sourceUID,
+        "targetUID": targetUID,
+        "uid": UUID().uuidString
+    ]
+}
+
+func refreshAudioDeviceReferences(in subModels: inout [[String: Any]], scarlett: CoreAudioDevice) {
+    for index in subModels.indices {
+        guard subModels[index]["audioDeviceReference"] is [String: Any] else {
+            continue
+        }
+
+        let className = subModels[index]["className"] as? String ?? ""
+        let existingReference = subModels[index]["audioDeviceReference"] as? [String: Any]
+        let isInput = className == "LBSourceAudioDevice" || boolValue(existingReference?["input"])
+        let channelClass = isInput ? "LBSourceChannel" : "LBMonitorChannel"
+        let channelCount = isInput ? max(scarlett.inputChannels, 2) : max(scarlett.outputChannels, 2)
+        let existingChannels = subModels[index]["channels"] as? [[String: Any]] ?? []
+
+        subModels[index]["audioDeviceReference"] = hardwareAudioDeviceReference(device: scarlett, input: isInput)
+        subModels[index]["channels"] = channels(existingChannels, className: channelClass, count: channelCount)
+        subModels[index]["enabled"] = true
+        subModels[index]["volumeMuted"] = false
+        subModels[index]["volumeLevel"] = subModels[index]["volumeLevel"] ?? 100
+    }
+}
+
+func ensureScarlettSource(in subModels: inout [[String: Any]], scarlett: CoreAudioDevice) {
+    if let index = subModels.firstIndex(where: { ($0["className"] as? String) == "LBSourceAudioDevice" }) {
+        var source = subModels[index]
+        source["audioDeviceReference"] = hardwareAudioDeviceReference(device: scarlett, input: true)
+        source["channels"] = channels(source["channels"] as? [[String: Any]] ?? [], className: "LBSourceChannel", count: max(scarlett.inputChannels, 2))
+        source["collapsed"] = false
+        source["enabled"] = true
+        source["volumeLevel"] = 100
+        source["volumeMuted"] = false
+        subModels[index] = source
+        return
+    }
+
+    let source: [String: Any] = [
+        "audioDeviceReference": hardwareAudioDeviceReference(device: scarlett, input: true),
+        "channels": channels([], className: "LBSourceChannel", count: max(scarlett.inputChannels, 2)),
+        "className": "LBSourceAudioDevice",
+        "collapsed": false,
+        "enabled": true,
+        "name": "",
+        "uid": UUID().uuidString,
+        "volumeLevel": 100,
+        "volumeMuted": false
+    ]
+    let insertIndex = subModels.firstIndex(where: { ($0["className"] as? String) == "LBOutputGroup" }) ?? subModels.count
+    subModels.insert(source, at: insertIndex)
+}
+
+func centerScarlettInput(in subModels: inout [[String: Any]], channel: Int) {
+    guard
+        let sourceIndex = subModels.firstIndex(where: { ($0["className"] as? String) == "LBSourceAudioDevice" }),
+        let outputIndex = subModels.firstIndex(where: { ($0["className"] as? String) == "LBOutputGroup" }),
+        let micUID = channelUID(subModels[sourceIndex], value: channel),
+        let outputLeftUID = channelUID(subModels[outputIndex], value: 1),
+        let outputRightUID = channelUID(subModels[outputIndex], value: 2)
+    else {
+        return
+    }
+
+    let sourceUIDs = channelUIDs(subModels[sourceIndex])
+    subModels.removeAll {
+        ($0["className"] as? String) == "LBWire"
+        && sourceUIDs.contains($0["sourceUID"] as? String ?? "")
+    }
+    subModels.append(wire(sourceUID: micUID, targetUID: outputLeftUID))
+    subModels.append(wire(sourceUID: micUID, targetUID: outputRightUID))
+}
+
+func wireOutputToMonitor(in subModels: inout [[String: Any]]) {
+    guard
+        let outputIndex = subModels.firstIndex(where: { ($0["className"] as? String) == "LBOutputGroup" }),
+        let monitorIndex = subModels.firstIndex(where: { ($0["className"] as? String) == "LBMonitor" }),
+        let outputLeftUID = channelUID(subModels[outputIndex], value: 1),
+        let outputRightUID = channelUID(subModels[outputIndex], value: 2),
+        let monitorLeftUID = channelUID(subModels[monitorIndex], value: 1),
+        let monitorRightUID = channelUID(subModels[monitorIndex], value: 2)
+    else {
+        return
+    }
+
+    let monitorUIDs = channelUIDs(subModels[monitorIndex])
+    subModels.removeAll {
+        ($0["className"] as? String) == "LBWire"
+        && monitorUIDs.contains($0["targetUID"] as? String ?? "")
+    }
+    subModels.append(wire(sourceUID: outputLeftUID, targetUID: monitorLeftUID))
+    subModels.append(wire(sourceUID: outputRightUID, targetUID: monitorRightUID))
+}
+
+@discardableResult
+func patchLoopbackDeviceModel(at url: URL, scarlett: CoreAudioDevice, micInputChannel: Int) throws -> URL? {
+    guard FileManager.default.fileExists(atPath: url.path) else {
+        print("Loopback UI model not found, skipped: \(url.path)")
+        return nil
+    }
+
+    let backupURL = URL(fileURLWithPath: "\(url.path).home-office-backup-\(Int(Date().timeIntervalSince1970))")
+    try FileManager.default.copyItem(at: url, to: backupURL)
+
+    let data = try Data(contentsOf: url)
+    var format = PropertyListSerialization.PropertyListFormat.binary
+    guard var root = try PropertyListSerialization.propertyList(from: data, options: [.mutableContainersAndLeaves], format: &format) as? [String: Any] else {
+        fatalError("Could not read Loopback UI model")
+    }
+
+    var items = root["modelItems"] as? [[String: Any]] ?? []
+    for itemIndex in items.indices {
+        var item = items[itemIndex]
+        guard var subModels = item["patchSubModels"] as? [[String: Any]] else {
+            continue
+        }
+
+        refreshAudioDeviceReferences(in: &subModels, scarlett: scarlett)
+
+        let name = item["name"] as? String ?? ""
+        if name == "LC Service Send" || name == "LC Program Record" {
+            ensureScarlettSource(in: &subModels, scarlett: scarlett)
+            centerScarlettInput(in: &subModels, channel: micInputChannel)
+        }
+        if name == "LC Zoom Return" {
+            wireOutputToMonitor(in: &subModels)
+        }
+
+        item["patchSubModels"] = subModels
+        items[itemIndex] = item
+    }
+
+    root["modelItems"] = items
+    let output = try PropertyListSerialization.data(fromPropertyList: root, format: format, options: 0)
+    try output.write(to: url, options: .atomic)
+    return backupURL
+}
+
 let soloOutputDref = hardwareDref(device: scarlettSolo, input: false)
-
-virtualDevices[zoomMicUID] = baseDevice(
-    name: "LCS Zoom Mic + Program",
-    uid: zoomMicUID,
-    sources: [
-        source(rawDref: soloInputDref, map: monoCenteredMap(source: micInputChannel)),
-        appSource(bundleID: "org.videolan.vlc", name: "VLC", hiddenFromNormalOutput: false)
-    ]
-)
-
-virtualDevices[recordMixUID] = baseDevice(
-    name: "LCS Record Mix",
-    uid: recordMixUID,
-    sources: [
-        source(rawDref: soloInputDref, map: monoCenteredMap(source: micInputChannel)),
-        appSource(bundleID: "org.videolan.vlc", name: "VLC", hiddenFromNormalOutput: false),
-        source(rawDref: loopbackDref(uid: zoomReturnUID, input: false, outputDevice: true), map: stereoInputMap())
-    ]
-)
-
-virtualDevices[zoomReturnUID] = baseDevice(
-    name: "LCS Zoom Return",
-    uid: zoomReturnUID,
-    sources: [
-        source(rawDref: loopbackDref(uid: zoomReturnUID, input: false, outputDevice: true), map: stereoInputMap(), volume: 0.8)
-    ],
-    players: [
-        player(rawDref: soloOutputDref, map: stereoOutputMap())
-    ]
-)
-
-virtualDevices[krkMonitorUID] = baseDevice(
-    name: "LCS KRK Mono Monitor",
-    uid: krkMonitorUID,
-    sources: [
-        source(rawDref: loopbackDref(uid: krkMonitorUID, input: false, outputDevice: true), map: stereoInputMap())
-    ],
-    players: [
-        player(rawDref: soloOutputDref, map: monoOutputLeftMap())
-    ]
-)
+let soloInputDref = hardwareDref(device: scarlettSolo, input: true)
 
 virtualDevices[legacyServiceUID] = baseDevice(
     name: "LC Service Send",
@@ -294,8 +489,7 @@ virtualDevices[legacyRecordUID] = baseDevice(
     uid: legacyRecordUID,
     sources: [
         source(rawDref: soloInputDref, map: monoCenteredMap(source: micInputChannel)),
-        appSource(bundleID: "org.videolan.vlc", name: "VLC", hiddenFromNormalOutput: false),
-        source(rawDref: loopbackDref(uid: legacyZoomReturnUID, input: false, outputDevice: true), map: stereoInputMap())
+        appSource(bundleID: "org.videolan.vlc", name: "VLC", hiddenFromNormalOutput: false)
     ]
 )
 
@@ -326,15 +520,15 @@ if var registry = root["client-registry"] as? [[String: Any]] {
 
 let output = try PropertyListSerialization.data(fromPropertyList: root, format: format, options: 0)
 try output.write(to: prefsURL, options: .atomic)
+let devicesModelBackupURL = try patchLoopbackDeviceModel(at: devicesModelURL, scarlett: scarlettSolo, micInputChannel: micInputChannel)
 
-print("Configured Loopback home-office devices:")
-print("- LCS Zoom Mic + Program: Scarlett Solo input \(micInputChannel) centered + optional VLC")
-print("- LCS Record Mix: Scarlett Solo input \(micInputChannel) centered + optional VLC + LCS Zoom Return")
-print("- LCS Zoom Return: Zoom speaker return monitored to Scarlett Solo outputs/headphones")
-print("- LCS KRK Mono Monitor: stereo playback summed to Scarlett Solo output L")
+print("Configured visible Loopback home-office devices:")
 print("- LC Service Send: repaired to Scarlett Solo input \(micInputChannel) + VLC")
-print("- LC Program Record: repaired to Scarlett Solo input \(micInputChannel) + VLC + LC Zoom Return")
+print("- LC Program Record: repaired to Scarlett Solo input \(micInputChannel) + VLC")
 print("- LC Zoom Return: repaired to Scarlett Solo outputs/headphones")
 print("Detected Scarlett Solo: \(scarlettSolo.name) | \(scarlettSolo.uid)")
-print("Backup: \(backupURL.path)")
+print("Engine backup: \(backupURL.path)")
+if let devicesModelBackupURL {
+    print("Loopback UI model backup: \(devicesModelBackupURL.path)")
+}
 print("KRK validation is still pending until the KRK monitor is connected.")

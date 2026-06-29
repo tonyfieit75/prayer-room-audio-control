@@ -139,15 +139,22 @@ scripts/macos/Configure-HomeOffice-Mac.command
 scripts/macos/Start-HomeOffice-Mac.command
 ```
 
-`Configure-HomeOffice-Mac.command` is the main setup command. It backs up the current Mac app settings first, then creates/updates the `LCS` Loopback devices, then updates OBS to use the Scarlett Solo as the centered mono microphone source.
+`Configure-HomeOffice-Mac.command` is the main setup command. It backs up the current Mac app settings first, then repairs the visible `LC` Loopback devices, then updates OBS to use the Scarlett Solo as the centered mono microphone source.
 
 Current home-office routing uses Scarlett Solo input 2 for the SM7dB because the live Focusrite Control meter showed signal on `Analogue 2`.
 
-The same automation also repairs the visible `LC Service Send`, `LC Program Record`, and `LC Zoom Return` devices to use Scarlett Solo. On this Mac, use the visible `LC` names in Zoom if the newer `LCS` names are not shown.
+The automation repairs the visible `LC Service Send`, `LC Program Record`, and `LC Zoom Return` devices to use Scarlett Solo. On this Mac, use these visible `LC` names in Zoom.
+
+Loopback stores routing in two places:
+
+- `~/Library/Preferences/com.rogueamoeba.arkaudiod.plist` for the audio engine.
+- `~/Library/Application Support/Loopback/Devices.plist` for the visible Loopback device layout.
+
+Both files must be repaired when replacing hardware. If only the audio engine preference is changed, Loopback can reopen the old visual model and restore a missing Scarlett 4i4 source. The home-office command now updates both files and backs both up before writing.
 
 ## Loopback Device Plan
 
-### `LCS Zoom Mic + Program`
+### `LC Service Send`
 
 Sources:
 
@@ -165,13 +172,12 @@ Rules:
 - Prevent duplicate microphone paths.
 - Do not include Elgato or iRig Stream.
 
-### `LCS Record Mix`
+### `LC Program Record`
 
 Sources as needed:
 
 - Scarlett Solo microphone
 - VLC/program audio
-- Zoom return audio only when recording the full service
 - Other approved Mac audio sources
 
 Destination:
@@ -185,7 +191,23 @@ Rules:
 - Preserve stereo program audio where appropriate.
 - Do not include Elgato or iRig Stream.
 
-### `LCS KRK Mono Monitor`
+### `LC Zoom Return`
+
+Sources:
+
+- Pass-through return audio from Zoom
+
+Monitor:
+
+- Scarlett Solo outputs/headphones
+
+Rules:
+
+- Use this as Zoom speaker output.
+- Do not include this return audio in `LC Service Send`.
+- Keep the speaker level high enough for headphones/monitoring but low enough to avoid feedback.
+
+### Future KRK Mono Monitor
 
 Purpose:
 
@@ -205,9 +227,9 @@ If Loopback alone cannot safely provide this output behavior, use the least disr
 
 ### Voice + Program Audio Zoom
 
-- Zoom Microphone: `LCS Zoom Mic + Program`
-- Zoom Speaker: Scarlett Solo/headphones
-- Do not route Zoom speaker output into `LCS Zoom Mic + Program`
+- Zoom Microphone: `LC Service Send`
+- Zoom Speaker: `LC Zoom Return`
+- Do not route Zoom speaker output into `LC Service Send`
 - Use Zoom original sound/music settings only when appropriate for the service
 
 ## OBS
@@ -248,7 +270,7 @@ While editing or playing recordings:
 
 ## Validation Checklist
 
-- [ ] macOS recognizes Scarlett Solo 4th Gen
+- [x] macOS recognizes Scarlett Solo 4th Gen
 - [ ] SM7dB produces a clean signal
 - [ ] 48V powers the SM7dB built-in preamp
 - [ ] Quiet speech records at a healthy level
@@ -258,6 +280,8 @@ While editing or playing recordings:
 - [ ] There is no doubled microphone sound
 - [ ] One KRK receives a complete mono playback signal
 - [ ] Stereo recordings remain stereo
+- [x] `LC Service Send` uses Scarlett Solo instead of missing Scarlett 4i4
+- [x] `LC Zoom Return` monitors to Scarlett Solo outputs/headphones
 - [ ] Zoom participants do not hear themselves echoed back
 - [ ] VLC music can be sent to Zoom when requested
 - [ ] OBS records microphone and program audio once, not twice

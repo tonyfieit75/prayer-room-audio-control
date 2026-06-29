@@ -7,9 +7,9 @@ echo "Configuring Le Cri Du Soir Home Office Mac setup"
 echo
 echo "This will:"
 echo "- Back up current Loopback/OBS/Reaper/Zoom settings."
-echo "- Create/update Loopback LCS home-office devices."
+echo "- Repair the visible Loopback LC home-office devices."
 echo "- Point OBS Prayer Room audio to Scarlett Solo 4th Gen."
-echo "- Restart Loopback audio helpers so macOS sees the new LCS devices."
+echo "- Restart Loopback audio helpers so macOS sees the repaired LC devices."
 echo
 echo "The KRK monitor validation will remain pending until the KRK is connected."
 echo
@@ -34,7 +34,6 @@ echo
 echo "Set Zoom manually:"
 echo "- Voice only: Microphone = Scarlett Solo 4th Gen; Speaker = Scarlett Solo 4th Gen/headphones."
 echo "- Voice + music: Microphone = LC Service Send; Speaker = LC Zoom Return."
-echo "- If the LCS devices are visible in Zoom, LCS Zoom Mic + Program and LCS Zoom Return are also valid."
 echo
-echo "If Zoom was already open, quit and reopen Zoom before selecting the new LCS devices."
+echo "If Zoom was already open, quit and reopen Zoom before selecting the repaired LC devices."
 echo "Do a short OBS recording before trusting the setup live."
