@@ -7,6 +7,21 @@ let obsScenePath = "\(home)/Library/Application Support/obs-studio/basic/scenes/
 let countdownPath = "\(repoRoot)/assets/zoom-countdown.html"
 let presentersRoot = "\(repoRoot)/assets/zoom/presenters"
 
+func isProcessRunning(_ name: String) -> Bool {
+    let process = Process()
+    process.executableURL = URL(fileURLWithPath: "/usr/bin/pgrep")
+    process.arguments = ["-x", name]
+    process.standardOutput = Pipe()
+    process.standardError = Pipe()
+    try? process.run()
+    process.waitUntilExit()
+    return process.terminationStatus == 0
+}
+
+if isProcessRunning("OBS") {
+    fatalError("OBS is running. Quit OBS before installing Zoom scenes so OBS does not overwrite the scene JSON on exit.")
+}
+
 var selectedScene: String?
 var presenterDay = "lundi"
 var index = 1
