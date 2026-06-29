@@ -8,13 +8,21 @@ The Windows setup is the source of truth. The Mac should reproduce the same beha
 
 Build a Stream Deck folder for Zoom service with the same layout and behavior as the current Windows `Zoom Test` folder.
 
+Run this Mac installer to add the folder to the active Stream Deck profile:
+
+```bash
+scripts/macos/Install-StreamDeck-ZoomTest-Mac.command
+```
+
+The installer backs up the current Stream Deck profile before adding the folder.
+
 Normal service flow:
 
 1. Press `Clean Reset` if anything is already open or confusing.
 2. Press `Zoom Ready`.
 3. Wait 30-45 seconds.
 4. Confirm Zoom uses OBS Virtual Camera and the program audio device.
-5. When service begins, press `Presenter`.
+5. When service begins, stay on `Presenter`, or press `Countdown` first if you want the countdown waiting screen.
 6. Use `Music Low`, `Music High`, `Music On`, or `Music Off` from Prayer Room controls for background music level.
 
 Service schedule:
@@ -103,8 +111,9 @@ Clean Reset #ff9f1c
 - Launch OBS with the Prayer Room profile/scene collection.
 - Install or refresh the Zoom scenes.
 - Start OBS Virtual Camera.
-- Switch OBS to `Zoom Countdown`.
+- Switch OBS to `Zoom Presenter`.
 - Start the 30-minute background music using `assets/zoom/background/Sound_Background_Music.mp3`.
+- Send the MP3 directly into `LC Service Send` with FFmpeg/CoreAudio, so Zoom receives it as part of the microphone feed.
 - Keep the music safe for Zoom by lowering the audio before it reaches Zoom.
 
 `Open Zoom`
@@ -127,7 +136,7 @@ Clean Reset #ff9f1c
 
 - Refresh/show the `Zoom Countdown` scene.
 - Start or restart the 30-minute countdown.
-- Start or restart quiet background music.
+- Start or restart quiet background music directly into `LC Service Send`.
 
 `Presenter`
 
@@ -313,7 +322,9 @@ On the Mac computer, give Codex this:
 Clone/pull the prayer-room-audio-control repo on branch zoom-service-transition.
 Read MAC_ZOOM_STREAM_DECK_SETUP.md.
 Rebuild the Stream Deck Zoom Test folder exactly from the button layout in that file.
-Use assets/zoom/background/Sound_Background_Music.mp3 for Zoom countdown/background music.
+Use `assets/zoom/background/Sound_Background_Music.mp3` for Zoom countdown/background music. The Mac Zoom music button sends it directly to `LC Service Send`; VLC is optional for manual playback but is not required for the Zoom feed.
+
+When the music starts, macOS keeps one Terminal window open for the FFmpeg player. Leave that window open during the service. `Clean Reset` or `Stop BackgroundMusic` stops it.
 Use assets/zoom/presenters/lundi.png through vendredi.png for daily presenter scenes.
 Configure OBS with Zoom Countdown and Zoom Presenter scenes, start OBS Virtual Camera, and make Zoom use OBS Virtual Camera.
 Configure the Mac audio routing so Zoom microphone receives only the program send and Zoom speaker returns to the mixer/recording path without echo.

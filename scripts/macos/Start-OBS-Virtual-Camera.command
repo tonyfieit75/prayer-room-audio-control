@@ -1,8 +1,13 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-open -a OBS >/dev/null 2>&1 || true
-sleep 3
+if pgrep -x OBS >/dev/null 2>&1; then
+  open -a OBS >/dev/null 2>&1 || true
+  sleep 3
+else
+  open -a OBS --args --startvirtualcam >/dev/null 2>&1 || open -a OBS >/dev/null 2>&1 || true
+  sleep 6
+fi
 
 osascript <<'APPLESCRIPT'
 tell application "OBS" to activate

@@ -227,7 +227,7 @@ func source(rawDref: String, map: [String: Any], muteMode: String = "never", pre
     ]
 }
 
-func appSource(bundleID: String, name: String, hiddenFromNormalOutput: Bool = false) -> [String: Any] {
+func appSource(bundleID: String, name: String, hiddenFromNormalOutput: Bool = false, enabled: Bool = true) -> [String: Any] {
     source(
         rawDref: #"{"i":false,"od":true}"#,
         map: [
@@ -237,9 +237,9 @@ func appSource(bundleID: String, name: String, hiddenFromNormalOutput: Bool = fa
                 ["dst": 2, "mc": 1, "src": "right"]
             ]
         ],
-        muteMode: "capturing",
+        muteMode: "never",
         prefs: [#"{"bid":"\#(bundleID)","h":\#(hiddenFromNormalOutput ? "true" : "false"),"n":"\#(name)"}"#],
-        enabled: false
+        enabled: enabled
     )
 }
 
@@ -414,6 +414,22 @@ func centerScarlettInput(in subModels: inout [[String: Any]], channel: Int) {
     subModels.append(wire(sourceUID: micUID, targetUID: outputRightUID))
 }
 
+func enableVLCApplicationSources(in subModels: inout [[String: Any]]) {
+    for index in subModels.indices {
+        guard
+            (subModels[index]["className"] as? String) == "LBSourceApplication",
+            (subModels[index]["bundleID"] as? String) == "org.videolan.vlc"
+        else {
+            continue
+        }
+
+        subModels[index]["enabled"] = true
+        subModels[index]["volumeLevel"] = 100
+        subModels[index]["volumeMuted"] = false
+        subModels[index]["muteWhenCapturing"] = false
+    }
+}
+
 func wireOutputToMonitor(in subModels: inout [[String: Any]]) {
     guard
         let outputIndex = subModels.firstIndex(where: { ($0["className"] as? String) == "LBOutputGroup" }),
@@ -464,6 +480,7 @@ func patchLoopbackDeviceModel(at url: URL, scarlett: CoreAudioDevice, micInputCh
         if name == "LC Service Send" || name == "LC Program Record" {
             ensureScarlettSource(in: &subModels, scarlett: scarlett)
             centerScarlettInput(in: &subModels, channel: micInputChannel)
+            enableVLCApplicationSources(in: &subModels)
         }
         if name == "LC Zoom Return" {
             wireOutputToMonitor(in: &subModels)
@@ -487,7 +504,8 @@ virtualDevices[legacyServiceUID] = baseDevice(
     uid: legacyServiceUID,
     sources: [
         source(rawDref: soloInputDref, map: monoCenteredMap(source: micInputChannel)),
-        appSource(bundleID: "org.videolan.vlc", name: "VLC", hiddenFromNormalOutput: false)
+        appSource(bundleID: "org.videolan.vlc", name: "VLC", hiddenFromNormalOutput: false),
+        source(rawDref: loopbackDref(uid: legacyServiceUID, input: false, outputDevice: true), map: stereoInputMap())
     ]
 )
 
@@ -496,7 +514,8 @@ virtualDevices[legacyRecordUID] = baseDevice(
     uid: legacyRecordUID,
     sources: [
         source(rawDref: soloInputDref, map: monoCenteredMap(source: micInputChannel)),
-        appSource(bundleID: "org.videolan.vlc", name: "VLC", hiddenFromNormalOutput: false)
+        appSource(bundleID: "org.videolan.vlc", name: "VLC", hiddenFromNormalOutput: false),
+        source(rawDref: loopbackDref(uid: legacyRecordUID, input: false, outputDevice: true), map: stereoInputMap())
     ]
 )
 
@@ -530,8 +549,8 @@ try output.write(to: prefsURL, options: .atomic)
 let devicesModelBackupURL = try patchLoopbackDeviceModel(at: devicesModelURL, scarlett: scarlettSolo, micInputChannel: micInputChannel)
 
 print("Configured visible Loopback home-office devices:")
-print("- LC Service Send: repaired to Scarlett Solo input \(micInputChannel) + VLC")
-print("- LC Program Record: repaired to Scarlett Solo input \(micInputChannel) + VLC")
+print("- LC Service Send: repaired to Scarlett Solo input \(micInputChannel) + VLC/direct music pass-through")
+print("- LC Program Record: repaired to Scarlett Solo input \(micInputChannel) + VLC/direct music pass-through")
 print("- LC Zoom Return: repaired to Scarlett Solo outputs/headphones")
 print("Detected Scarlett Solo: \(scarlettSolo.name) | \(scarlettSolo.uid)")
 print("Engine backup: \(backupURL.path)")
