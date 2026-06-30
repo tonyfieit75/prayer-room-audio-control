@@ -15,22 +15,12 @@ esac
 
 echo "Preparing OBS presenter for: ${DAY}"
 
-osascript -e 'tell application "OBS" to quit' >/dev/null 2>&1 || true
-for _ in 1 2 3 4 5 6 7 8 9 10; do
-  if ! pgrep -x OBS >/dev/null 2>&1; then
-    break
-  fi
-  sleep 0.5
-done
-
-if pgrep -x OBS >/dev/null 2>&1; then
-  echo "OBS did not quit cleanly; closing it so the presenter image can be applied."
-  pkill -x OBS >/dev/null 2>&1 || true
-  sleep 2
+if ! pgrep -x OBS >/dev/null 2>&1; then
+  "${SCRIPT_DIR}/Set-OBS-Presenter-Day.command" "$DAY"
+  sleep 3
 fi
 
-"${SCRIPT_DIR}/Set-OBS-Presenter-Day.command" "$DAY"
-sleep 3
+"${SCRIPT_DIR}/Set-OBS-Scene-Mac.command" "Zoom Presenter"
 "${SCRIPT_DIR}/Start-OBS-Virtual-Camera.command"
 
 echo

@@ -16,4 +16,9 @@ case "$DAY_NUMBER" in
     ;;
 esac
 
-exec "${SCRIPT_DIR}/Start-OBS-Presenter-Day-Camera.command" "$DAY"
+if pgrep -x OBS >/dev/null 2>&1; then
+  "${SCRIPT_DIR}/Set-OBS-Scene-Mac.command" "Zoom Presenter"
+  "${SCRIPT_DIR}/Start-OBS-Virtual-Camera.command"
+else
+  "${SCRIPT_DIR}/Start-OBS-Presenter-Day-Camera.command" "$DAY"
+fi

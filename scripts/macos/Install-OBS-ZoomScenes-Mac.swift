@@ -217,7 +217,7 @@ root["scene_order"] = sceneOrder
 if let selectedScene {
     root["current_scene"] = selectedScene
     root["current_program_scene"] = selectedScene
-    root["virtual-camera"] = ["source": selectedScene, "type2": 2]
+    root["virtual-camera"] = ["type2": 3]
 }
 
 let output = try JSONSerialization.data(withJSONObject: root, options: [.prettyPrinted, .sortedKeys])

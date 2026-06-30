@@ -4,15 +4,12 @@ set -euo pipefail
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 MUSIC_SCRIPT="${SCRIPT_DIR}/Start-ZoomBackgroundMusic.command"
 VOLUME="${ZOOM_MUSIC_VOLUME:-20}"
+LOG_FILE="/tmp/lc-zoom-background-music-launcher.log"
 
-osascript <<APPLESCRIPT
-set musicCommand to "ZOOM_MUSIC_VOLUME=${VOLUME} " & quoted form of "${MUSIC_SCRIPT}"
+"${SCRIPT_DIR}/Stop-BackgroundMusic.command" >/dev/null 2>&1 || true
 
-tell application "Terminal"
-  do script musicCommand
-  delay 0.5
-  try
-    set miniaturized of front window to true
-  end try
-end tell
-APPLESCRIPT
+nohup env ZOOM_MUSIC_VOLUME="${VOLUME}" "${MUSIC_SCRIPT}" >"${LOG_FILE}" 2>&1 &
+disown "$!" 2>/dev/null || true
+
+echo "Started hidden Zoom background music at ${VOLUME}%."
+echo "Music log: ${LOG_FILE}"

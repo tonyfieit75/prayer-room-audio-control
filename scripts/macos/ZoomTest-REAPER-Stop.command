@@ -12,4 +12,4 @@ tell application "System Events"
 end tell
 APPLESCRIPT
 
-echo "Requested REAPER transport stop. Save/render backup audio from REAPER if needed."
+echo "Requested REAPER transport stop. Backup media is saved in Movies/Le Cri Du Soir REAPER Backups."

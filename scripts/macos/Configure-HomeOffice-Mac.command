@@ -16,17 +16,28 @@ echo
 
 "${script_dir}/Backup-HomeOffice-Settings.command"
 
-pkill -x Loopback >/dev/null 2>&1 || true
+LOOPBACK_WAS_OPEN=0
+if pgrep -x Loopback >/dev/null 2>&1; then
+  LOOPBACK_WAS_OPEN=1
+fi
+
 pkill -x loopbackd >/dev/null 2>&1 || true
 pkill -x arkaudiod >/dev/null 2>&1 || true
 killall cfprefsd >/dev/null 2>&1 || true
 
 swift "${script_dir}/Configure-Loopback-HomeOffice.swift"
 swift "${script_dir}/Install-OBS-HomeOffice-Mac.swift"
+swift "${script_dir}/Install-OBS-ZoomScenes-Mac.swift" --scene "Zoom Presenter"
+"${script_dir}/Configure-OBS-WebSocket-Mac.command"
+"${script_dir}/Configure-REAPER-HomeOffice-Mac.command"
 
 pkill -x loopbackd >/dev/null 2>&1 || true
 pkill -x arkaudiod >/dev/null 2>&1 || true
-open -a Loopback >/dev/null 2>&1 || true
+if [ "$LOOPBACK_WAS_OPEN" -eq 1 ] || pgrep -x Loopback >/dev/null 2>&1; then
+  echo "Loopback is already open; leaving it open."
+else
+  open -a Loopback >/dev/null 2>&1 || true
+fi
 
 echo
 echo "Home-office automation finished."

@@ -14,7 +14,7 @@ Run this Mac installer to add the folder to the active Stream Deck profile:
 scripts/macos/Install-StreamDeck-ZoomTest-Mac.command
 ```
 
-The installer backs up the current Stream Deck profile before adding the folder. It also generates quiet launcher apps under `local-generated/streamdeck-apps` so Stream Deck buttons do not open a Terminal window for every command.
+The installer backs up the current Stream Deck profile before adding the folders. It also generates quiet launcher apps under `local-generated/streamdeck-apps` so Stream Deck buttons do not open a Terminal window for every command.
 
 Normal service flow:
 
@@ -23,7 +23,8 @@ Normal service flow:
 3. Wait 30-45 seconds.
 4. Confirm Zoom uses OBS Virtual Camera and the program audio device.
 5. When service begins, stay on `Presenter`, or press `Countdown` first if you want the countdown waiting screen.
-6. Use `Music Low`, `Music High`, `Music On`, or `Music Off` from Prayer Room controls for background music level.
+6. Use `Music Low`, `Music High`, `Music On`, or `Music Off` from `Play Room 1` for background music level.
+7. Use `REAPER Rec` for the independent backup recording when needed.
 
 Service schedule:
 
@@ -58,10 +59,11 @@ The Mac setup should use these repo files directly or copy them into a stable lo
 
 ## Stream Deck Folder Layout
 
-Create a folder named:
+Create two folders named:
 
 ```text
 Zoom Test
+Play Room 1
 ```
 
 Use this exact 5-column, 3-row layout:
@@ -91,6 +93,17 @@ VCam Off    #ef476f
 Clean Reset #ff9f1c
 ```
 
+Use this exact `Play Room 1` 5-column layout:
+
+```text
+Back        | Music On   | Music Low  | Music High | Music Off
+```
+
+`Music On` starts/restarts background music at normal service level.
+`Music Low` restarts it lower for speaking.
+`Music High` restarts it higher for pre-service or testing.
+`Music Off` stops background music.
+
 ## Button Behavior To Rebuild
 
 `Clean Reset`
@@ -99,22 +112,26 @@ Clean Reset #ff9f1c
 - Stop OBS.
 - Stop VLC or any media player used for service audio.
 - Stop/release old background music playback.
-- Leave the audio mixer/routing app open and quiet.
+- Leave Loopback open and quiet.
 - After this, the next step is always `Zoom Ready`.
 
 `Zoom Ready`
 
 - Close stale Zoom, OBS, and media player processes.
-- Apply prayer-room audio routing.
+- Use the existing repaired Loopback routing without closing or restarting Loopback.
 - Set Zoom audio devices.
 - Launch Zoom.
 - Launch OBS with the Prayer Room profile/scene collection.
 - Install or refresh the Zoom scenes.
+- Enable local OBS WebSocket scene switching.
+- Confirm OBS records `LC Program Record`.
+- Confirm REAPER backup recording uses `LC Program Record`.
 - Start OBS Virtual Camera.
 - Switch OBS to `Zoom Presenter`.
 - Start the 30-minute background music using `assets/zoom/background/Sound_Background_Music.mp3`.
 - Send the MP3 directly into `LC Service Send`, `LC Program Record`, and Scarlett Solo monitoring with FFmpeg/CoreAudio. Zoom receives it as part of the microphone feed, OBS records it as part of the program mix, and the host can hear it in the Scarlett headphones.
 - Keep the music safe for Zoom by lowering the audio before it reaches Zoom.
+- Open Loopback only if it is not already open. Do not close or reopen Loopback when it is already running.
 
 `Open Zoom`
 
@@ -134,13 +151,13 @@ Clean Reset #ff9f1c
 
 `Countdown`
 
-- Refresh/show the `Zoom Countdown` scene.
+- Switch OBS live to the `Zoom Countdown` scene.
 - Start or restart the 30-minute countdown.
 - Start or restart quiet background music directly into `LC Service Send`, `LC Program Record`, and Scarlett Solo monitoring.
 
 `Presenter`
 
-- Switch OBS Virtual Camera to the daily presenter image.
+- Switch OBS live to the daily presenter image.
 - Pick the file by weekday:
   - Monday: `lundi.png`
   - Tuesday: `mardi.png`
@@ -151,7 +168,7 @@ Clean Reset #ff9f1c
 
 `Fix Routing`
 
-- Reapply the prayer-room audio routing.
+- Reapply the full prayer-room audio routing if Loopback devices drift or audio is missing.
 - Mic/program should go to Zoom.
 - Zoom caller return should go to room/recording, not back to Zoom.
 
@@ -169,11 +186,13 @@ Clean Reset #ff9f1c
 
 `REAPER Rec`
 
+- Configure REAPER to use `LC Program Record` as its CoreAudio input and `Scarlett Solo 4th Gen` as its output.
+- Open the backup project in `~/Movies/Le Cri Du Soir REAPER Backups/Le Cri Du Soir Backup.RPP`.
 - Start REAPER backup recording.
 
 `REAPER Stop`
 
-- Stop REAPER backup recording and render/export the backup audio if configured.
+- Stop REAPER backup recording. Backup media is saved in `~/Movies/Le Cri Du Soir REAPER Backups`.
 
 ## OBS Setup
 
@@ -208,9 +227,17 @@ Zoom Presenter
 
 Audio source for recording:
 
-- Use the Mac equivalent of the Windows OBS mix.
-- Windows name was `Voicemeeter B1 Recording Mix`.
-- On Mac, this should be the final program/recording mix from Loopback/BlackHole/REAPER.
+- Use `LC Program Record`.
+- This is the final program/recording mix.
+- It contains host mic, background music, and Zoom participant return.
+- It must not feed back into the Zoom microphone.
+
+OBS Virtual Camera:
+
+- The virtual camera must follow the active OBS program scene.
+- Do not pin OBS Virtual Camera to `Zoom Presenter`.
+- When OBS changes to `Zoom Countdown`, Zoom should see `Zoom Countdown`.
+- When OBS changes to `Zoom Presenter`, Zoom should see `Zoom Presenter`.
 
 ## Current Windows Zoom Settings
 
@@ -295,7 +322,7 @@ Host mic + background music -> Zoom microphone/program device
 Zoom return:
 
 ```text
-Zoom participant audio -> room/headphones + OBS/REAPER recording
+Zoom participant audio -> LC Zoom Return -> room/headphones + LC Program Record -> OBS/REAPER recording
 ```
 
 Do not route:
@@ -324,10 +351,10 @@ Read MAC_ZOOM_STREAM_DECK_SETUP.md.
 Rebuild the Stream Deck Zoom Test folder exactly from the button layout in that file.
 Use `assets/zoom/background/Sound_Background_Music.mp3` for Zoom countdown/background music. The Mac Zoom music button sends it directly to `LC Service Send`, `LC Program Record`, and Scarlett Solo monitoring; VLC is optional for manual playback but is not required for the Zoom feed.
 
-When the music starts, macOS keeps one minimized Terminal music session open for the FFmpeg player. Leave that music session running during the service. `Clean Reset` or `Stop BackgroundMusic` stops it.
+When the music starts, it runs headless in the background through FFmpeg and logs to `/tmp/lc-zoom-background-music-launcher.log`. `Music On`, `Music Low`, and `Music High` replace the previous music process instead of stacking players. `Music Off`, `Clean Reset`, or `Stop-BackgroundMusic.command` stops it.
 Use assets/zoom/presenters/lundi.png through vendredi.png for daily presenter scenes.
-Configure OBS with Zoom Countdown and Zoom Presenter scenes, start OBS Virtual Camera, and make Zoom use OBS Virtual Camera.
-Configure the Mac audio routing so Zoom microphone receives only the program send and Zoom speaker returns to the mixer/recording path without echo.
+Configure OBS with Zoom Countdown and Zoom Presenter scenes, start OBS Virtual Camera, and make Zoom use OBS Virtual Camera. OBS Virtual Camera must follow the active program scene so Zoom sees Countdown when OBS is on Countdown and Presenter when OBS is on Presenter.
+Configure the Mac audio routing so Zoom microphone receives only the program send and Zoom speaker returns to the mixer/recording path without echo. Configure OBS and REAPER to record `LC Program Record`.
 Document any Mac-specific device names you create.
 ```
 

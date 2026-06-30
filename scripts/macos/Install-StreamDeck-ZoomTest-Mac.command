@@ -128,7 +128,10 @@ def back_action():
         "UUID": "com.elgato.streamdeck.profile.backtoparent",
     }
 
-def openchild_action(child_uuid):
+def normalized_title(title):
+    return title.replace("\n", "").replace(" ", "").lower()
+
+def openchild_action(child_uuid, title):
     return {
         "ActionID": action_uuid(),
         "LinkedTitle": True,
@@ -141,16 +144,17 @@ def openchild_action(child_uuid):
         "Resources": None,
         "Settings": {"ProfileUUID": child_uuid.lower()},
         "State": 0,
-        "States": [title_state("Zoom\n\n\n\nTest", "#ffffff")],
+        "States": [title_state(title, "#ffffff")],
         "UUID": "com.elgato.streamdeck.profile.openchild",
     }
 
-def find_zoom_test_folder_uuid(actions):
+def find_folder_uuid(actions, button_title, page_name):
+    wanted = normalized_title(button_title)
     for action in actions.values():
         if action.get("UUID") != "com.elgato.streamdeck.profile.openchild":
             continue
         title = (action.get("States") or [{}])[0].get("Title", "")
-        if title.replace("\n", "").replace(" ", "").lower() == "zoomtest":
+        if normalized_title(title) == wanted:
             profile_uuid = action.get("Settings", {}).get("ProfileUUID")
             if profile_uuid:
                 return profile_uuid.upper()
@@ -160,25 +164,33 @@ def find_zoom_test_folder_uuid(actions):
                 page = json.load(f)
         except Exception:
             continue
-        if page.get("Name") == "Zoom Test":
+        if page.get("Name") == page_name:
             return manifest.parent.name.upper()
     return str(uuid.uuid4()).upper()
 
 current_actions = keypad_actions(current_page)
-zoom_folder_uuid = find_zoom_test_folder_uuid(current_actions)
+zoom_folder_uuid = find_folder_uuid(current_actions, "Zoom\n\n\n\nTest", "Zoom Test")
+play_room_folder_uuid = find_folder_uuid(current_actions, "Play\n\n\n\nRoom 1", "Play Room 1")
 zoom_folder_dir = profiles_dir / zoom_folder_uuid
+play_room_folder_dir = profiles_dir / play_room_folder_uuid
 zoom_folder_dir.mkdir(parents=True, exist_ok=True)
+play_room_folder_dir.mkdir(parents=True, exist_ok=True)
 
 for key, action in list(current_actions.items()):
     title = (action.get("States") or [{}])[0].get("Title", "")
-    if title.replace("\n", "").replace(" ", "").lower() == "zoomtest":
+    if normalized_title(title) in ("zoomtest", "playroom1"):
         del current_actions[key]
 
 preferred_positions = [f"{x},{y}" for y in range(3) for x in range(5)]
 folder_position = next((pos for pos in preferred_positions if pos not in current_actions), None)
 if folder_position is None:
     raise SystemExit("The current Stream Deck page has no empty key for Zoom Test.")
-current_actions[folder_position] = openchild_action(zoom_folder_uuid)
+current_actions[folder_position] = openchild_action(zoom_folder_uuid, "Zoom\n\n\n\nTest")
+
+play_room_position = next((pos for pos in preferred_positions if pos not in current_actions), None)
+if play_room_position is None:
+    raise SystemExit("The current Stream Deck page has no empty key for Play Room 1.")
+current_actions[play_room_position] = openchild_action(play_room_folder_uuid, "Play\n\n\n\nRoom 1")
 
 zoom_actions = {
     "0,0": back_action(),
@@ -204,15 +216,34 @@ zoom_page = {
     "Name": "Zoom Test",
 }
 
+play_room_actions = {
+    "0,0": back_action(),
+    "1,0": open_action("Music\nOn", "ZoomTest-Music-On.command", "#32d26f"),
+    "2,0": open_action("Music\nLow", "ZoomTest-Music-Low.command", "#80ed99"),
+    "3,0": open_action("Music\nHigh", "ZoomTest-Music-High.command", "#ffd166"),
+    "4,0": open_action("Music\nOff", "ZoomTest-Music-Off.command", "#ef476f"),
+}
+
+play_room_page = {
+    "Controllers": [{"Actions": play_room_actions, "Type": "Keypad"}],
+    "Icon": "",
+    "Name": "Play Room 1",
+}
+
 with current_manifest.open("w", encoding="utf-8") as f:
     json.dump(current_page, f, separators=(",", ":"))
 
 with (zoom_folder_dir / "manifest.json").open("w", encoding="utf-8") as f:
     json.dump(zoom_page, f, separators=(",", ":"))
 
+with (play_room_folder_dir / "manifest.json").open("w", encoding="utf-8") as f:
+    json.dump(play_room_page, f, separators=(",", ":"))
+
 print(f"Backed up Stream Deck profile to: {backup_root}")
 print(f"Installed Zoom Test folder at position {folder_position}.")
 print(f"Zoom Test folder UUID: {zoom_folder_uuid}")
+print(f"Installed Play Room 1 folder at position {play_room_position}.")
+print(f"Play Room 1 folder UUID: {play_room_folder_uuid}")
 print(f"Generated launcher apps in: {launcher_root}")
 PY
 

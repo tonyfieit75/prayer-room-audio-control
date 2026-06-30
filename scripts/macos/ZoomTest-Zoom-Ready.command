@@ -18,12 +18,23 @@ case "$DAY_NUMBER" in
 esac
 
 "${SCRIPT_DIR}/ZoomTest-Clean-Reset.command"
-"${SCRIPT_DIR}/Configure-HomeOffice-Mac.command"
+
+if pgrep -x Loopback >/dev/null 2>&1; then
+  echo "Loopback is already open; leaving it open."
+else
+  open -a Loopback >/dev/null 2>&1 || true
+  sleep 2
+fi
+
+"${SCRIPT_DIR}/Configure-OBS-WebSocket-Mac.command"
+(cd "$REPO_ROOT" && swift scripts/macos/Install-OBS-HomeOffice-Mac.swift)
 (cd "$REPO_ROOT" && swift scripts/macos/Install-OBS-ZoomScenes-Mac.swift --scene "Zoom Presenter" --presenter-day "$DAY")
+"${SCRIPT_DIR}/Configure-REAPER-HomeOffice-Mac.command"
 
 open -a zoom.us >/dev/null 2>&1 || open -a Zoom >/dev/null 2>&1 || true
 open -a OBS >/dev/null 2>&1 || true
 sleep 5
+"${SCRIPT_DIR}/Set-OBS-Scene-Mac.command" "Zoom Presenter"
 "${SCRIPT_DIR}/Start-OBS-Virtual-Camera.command"
 ZOOM_MUSIC_VOLUME="${ZOOM_MUSIC_VOLUME:-20}" "${SCRIPT_DIR}/Open-ZoomBackgroundMusic-Hidden.command"
 
