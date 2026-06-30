@@ -47,7 +47,6 @@ with ini_path.open("w") as f:
     config.write(f, space_around_delimiters=False)
 
 track_guid = "{" + str(uuid.uuid4()).upper() + "}"
-project_guid = "{" + str(uuid.uuid4()).upper() + "}"
 now = int(time.time())
 
 project = f'''<REAPER_PROJECT 0.1 "7.0" {now}
@@ -74,8 +73,6 @@ project = f'''<REAPER_PROJECT 0.1 "7.0" {now}
   RECORD_PATH "{backup_dir}" ""
   RENDER_FILE "{backup_dir}"
   RENDER_PATTERN "Le Cri Du Soir Backup-$year$month$day-$hour$minute"
-  PROJECT_SRATE 48000 1 0
-  GUID {project_guid}
   <TRACK {track_guid}
     NAME "LC Program Record Backup"
     PEAKCOL 16576

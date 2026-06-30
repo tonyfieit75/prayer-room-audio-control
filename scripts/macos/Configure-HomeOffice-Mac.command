@@ -26,6 +26,16 @@ pkill -x arkaudiod >/dev/null 2>&1 || true
 killall cfprefsd >/dev/null 2>&1 || true
 
 swift "${script_dir}/Configure-Loopback-HomeOffice.swift"
+MONITOR_MODE_FILE="${HOME}/Library/Application Support/Le Cri Du Soir/monitor-mode"
+MONITOR_MODE="headphones"
+if [ -f "$MONITOR_MODE_FILE" ]; then
+  MONITOR_MODE="$(tr -d '[:space:]' < "$MONITOR_MODE_FILE" 2>/dev/null || echo headphones)"
+fi
+case "$MONITOR_MODE" in
+  headphones|krk) ;;
+  *) MONITOR_MODE="headphones" ;;
+esac
+"${script_dir}/Switch-Loopback-Monitor-Mac.command" "$MONITOR_MODE"
 swift "${script_dir}/Install-OBS-HomeOffice-Mac.swift"
 swift "${script_dir}/Install-OBS-ZoomScenes-Mac.swift" --scene "Zoom Presenter"
 "${script_dir}/Configure-OBS-WebSocket-Mac.command"

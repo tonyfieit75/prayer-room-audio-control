@@ -97,12 +97,15 @@ Use this exact `Play Room 1` 5-column layout:
 
 ```text
 Back        | Music On   | Music Low  | Music High | Music Off
+            | Phones     | KRK Mono   |
 ```
 
 `Music On` starts/restarts background music at normal service level.
 `Music Low` restarts it lower for speaking.
 `Music High` restarts it higher for pre-service or testing.
 `Music Off` stops background music.
+`Phones` sets Loopback monitoring to normal Scarlett stereo outputs for the Shure SRH440A headphones.
+`KRK Mono` sums the local monitor feed to Scarlett Solo Line Output 1 / Left for one KRK monitor.
 
 ## Button Behavior To Rebuild
 
@@ -189,6 +192,7 @@ Back        | Music On   | Music Low  | Music High | Music Off
 - Configure REAPER to use `LC Program Record` as its CoreAudio input and `Scarlett Solo 4th Gen` as its output.
 - Open the backup project in `~/Movies/Le Cri Du Soir REAPER Backups/Le Cri Du Soir Backup.RPP`.
 - Start REAPER backup recording.
+- The generated project must not include unsupported `PROJECT_SRATE` or project-level `GUID` tokens.
 
 `REAPER Stop`
 
@@ -340,6 +344,13 @@ Background music:
 - Windows used 25% pre-rendered audio and then live gain control.
 - Service background low level is about `-24 dB`.
 - Normal/high level is `0 dB` on the player gain, after the pre-lowered file.
+
+Local monitoring:
+
+- Use `Phones` while the microphone is live.
+- Use `KRK Mono` only for testing/playback or when the microphone is muted, because an open speaker near a live mic can cause feedback.
+- KRK mono mode assumes the single KRK is connected to Scarlett Solo Line Output 1 / Left.
+- If Scarlett Solo mirrors line outputs into the headphone jack, software cannot fully mute only one of those physical outputs. Use the KRK speaker volume/power as the final safety control.
 
 ## Mac Codex Prompt
 

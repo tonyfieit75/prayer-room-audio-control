@@ -222,6 +222,8 @@ play_room_actions = {
     "2,0": open_action("Music\nLow", "ZoomTest-Music-Low.command", "#80ed99"),
     "3,0": open_action("Music\nHigh", "ZoomTest-Music-High.command", "#ffd166"),
     "4,0": open_action("Music\nOff", "ZoomTest-Music-Off.command", "#ef476f"),
+    "1,1": open_action("Phones", "ZoomTest-Monitor-Headphones.command", "#8ecae6"),
+    "2,1": open_action("KRK\nMono", "ZoomTest-Monitor-KRK.command", "#ffd166"),
 }
 
 play_room_page = {

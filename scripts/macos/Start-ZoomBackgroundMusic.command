@@ -6,6 +6,15 @@ REPO_ROOT="$(cd "${SCRIPT_DIR}/../.." && pwd)"
 MUSIC_FILE="${REPO_ROOT}/assets/zoom/background/Sound_Background_Music.mp3"
 VOLUME="${ZOOM_MUSIC_VOLUME:-20}"
 PID_FILE="/tmp/lc-zoom-background-music.pid"
+MONITOR_MODE_FILE="${HOME}/Library/Application Support/Le Cri Du Soir/monitor-mode"
+MONITOR_MODE="headphones"
+if [ -f "$MONITOR_MODE_FILE" ]; then
+  MONITOR_MODE="$(tr -d '[:space:]' < "$MONITOR_MODE_FILE" 2>/dev/null || echo headphones)"
+fi
+case "$MONITOR_MODE" in
+  headphones|krk) ;;
+  *) MONITOR_MODE="headphones" ;;
+esac
 
 if [ ! -f "$MUSIC_FILE" ]; then
   echo "Zoom background music asset not found:"
@@ -53,12 +62,17 @@ if [ -z "$PROGRAM_INDEX" ]; then
 fi
 
 VOLUME_FACTOR="$(awk "BEGIN { printf \"%.3f\", ${VOLUME} / 100 }")"
+PROGRAM_FILTER="volume=${VOLUME_FACTOR}"
+MONITOR_FILTER="${PROGRAM_FILTER}"
+if [ "$MONITOR_MODE" = "krk" ]; then
+  MONITOR_FILTER="volume=${VOLUME_FACTOR},pan=stereo|c0=0.5*c0+0.5*c1|c1=0*c1"
+fi
 PIDS=()
 
 start_player() {
   local label="$1"
   local device_index="$2"
-  local volume_factor="$3"
+  local filter_chain="$3"
   local log_file="/tmp/lc-zoom-background-music-${label}.log"
 
   "$FFMPEG" \
@@ -67,7 +81,7 @@ start_player() {
     -stream_loop -1 \
     -re \
     -i "$MUSIC_FILE" \
-    -filter:a "volume=${volume_factor}" \
+    -filter:a "$filter_chain" \
     -f audiotoolbox \
     -audio_device_index "$device_index" \
     - \
@@ -86,11 +100,11 @@ cleanup() {
 
 trap cleanup EXIT INT TERM
 
-start_player "service-send" "$SERVICE_INDEX" "$VOLUME_FACTOR"
-start_player "program-record" "$PROGRAM_INDEX" "$VOLUME_FACTOR"
+start_player "service-send" "$SERVICE_INDEX" "$PROGRAM_FILTER"
+start_player "program-record" "$PROGRAM_INDEX" "$PROGRAM_FILTER"
 
 if [ -n "$MONITOR_INDEX" ]; then
-  start_player "scarlett-monitor" "$MONITOR_INDEX" "$VOLUME_FACTOR"
+  start_player "scarlett-monitor" "$MONITOR_INDEX" "$MONITOR_FILTER"
 fi
 
 printf '%s\n' "$$" "${PIDS[@]}" > "$PID_FILE"
@@ -98,6 +112,7 @@ printf '%s\n' "$$" "${PIDS[@]}" > "$PID_FILE"
 echo "Started Zoom background music:"
 echo "$MUSIC_FILE"
 echo "Requested music level: ${VOLUME}%"
+echo "Monitor mode: ${MONITOR_MODE}"
 echo "LC Service Send output index: ${SERVICE_INDEX}"
 echo "LC Program Record output index: ${PROGRAM_INDEX}"
 if [ -n "$MONITOR_INDEX" ]; then
