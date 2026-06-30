@@ -109,6 +109,8 @@ let legacyServiceUID = uidForDevice(named: "LC Service Send")
 let legacyRecordUID = uidForDevice(named: "LC Program Record")
 let legacyZoomReturnUID = uidForDevice(named: "LC Zoom Return")
 let micInputChannel = 2
+let micSoftwareGainDB = 12.0
+let micSoftwareGain = pow(10.0, micSoftwareGainDB / 20.0)
 
 func gid(from uid: String) -> String {
     guard let range = uid.range(of: ":", options: .backwards) else {
@@ -503,7 +505,7 @@ virtualDevices[legacyServiceUID] = baseDevice(
     name: "LC Service Send",
     uid: legacyServiceUID,
     sources: [
-        source(rawDref: soloInputDref, map: monoCenteredMap(source: micInputChannel)),
+        source(rawDref: soloInputDref, map: monoCenteredMap(source: micInputChannel), volume: micSoftwareGain),
         source(rawDref: loopbackDref(uid: legacyServiceUID, input: false, outputDevice: true), map: stereoInputMap())
     ]
 )
@@ -512,7 +514,7 @@ virtualDevices[legacyRecordUID] = baseDevice(
     name: "LC Program Record",
     uid: legacyRecordUID,
     sources: [
-        source(rawDref: soloInputDref, map: monoCenteredMap(source: micInputChannel)),
+        source(rawDref: soloInputDref, map: monoCenteredMap(source: micInputChannel), volume: micSoftwareGain),
         source(rawDref: loopbackDref(uid: legacyRecordUID, input: false, outputDevice: true), map: stereoInputMap()),
         source(rawDref: loopbackDref(uid: legacyZoomReturnUID, input: false, outputDevice: true), map: stereoInputMap(), volume: 0.8)
     ]
@@ -548,8 +550,8 @@ try output.write(to: prefsURL, options: .atomic)
 let devicesModelBackupURL = try patchLoopbackDeviceModel(at: devicesModelURL, scarlett: scarlettSolo, micInputChannel: micInputChannel)
 
 print("Configured visible Loopback home-office devices:")
-print("- LC Service Send: repaired to Scarlett Solo input \(micInputChannel) + direct music pass-through")
-print("- LC Program Record: repaired to Scarlett Solo input \(micInputChannel) + direct music pass-through + Zoom return")
+print("- LC Service Send: repaired to Scarlett Solo input \(micInputChannel) + \(Int(micSoftwareGainDB)) dB mic boost + direct music pass-through")
+print("- LC Program Record: repaired to Scarlett Solo input \(micInputChannel) + \(Int(micSoftwareGainDB)) dB mic boost + direct music pass-through + Zoom return")
 print("- LC Zoom Return: repaired to Scarlett Solo outputs/headphones")
 print("Detected Scarlett Solo: \(scarlettSolo.name) | \(scarlettSolo.uid)")
 print("Engine backup: \(backupURL.path)")

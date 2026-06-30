@@ -3,7 +3,7 @@ set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 REPO_ROOT="$(cd "${SCRIPT_DIR}/../.." && pwd)"
-MUSIC_FILE="${REPO_ROOT}/assets/zoom/background/Sound_Background_Music.mp3"
+MUSIC_FILE="${ZOOM_MUSIC_FILE:-${REPO_ROOT}/assets/zoom/background/Sound_Background_Music.mp3}"
 VOLUME="${ZOOM_MUSIC_VOLUME:-20}"
 PID_FILE="/tmp/lc-zoom-background-music.pid"
 MONITOR_MODE_FILE="${HOME}/Library/Application Support/Le Cri Du Soir/monitor-mode"

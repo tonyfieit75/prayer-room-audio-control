@@ -97,7 +97,7 @@ Use this exact `Play Room 1` 5-column layout:
 
 ```text
 Back        | Music On   | Music Low  | Music High | Music Off
-            | Phones     | KRK Mono   |
+            | Phones     | KRK Mono   | Worship    |
 ```
 
 `Music On` starts/restarts background music at normal service level.
@@ -106,6 +106,7 @@ Back        | Music On   | Music Low  | Music High | Music Off
 `Music Off` stops background music.
 `Phones` sets Loopback monitoring to normal Scarlett stereo outputs for the Shure SRH440A headphones.
 `KRK Mono` sums the local monitor feed to Scarlett Solo Line Output 1 / Left for one KRK monitor.
+`Worship` starts/restarts `/Users/tonyfieit/Documents/Music/worship sounds.mp3` through the same service music path.
 
 ## Button Behavior To Rebuild
 
@@ -271,6 +272,8 @@ This device should contain:
 - Background music
 - Any planned program audio
 
+The Scarlett mic source is software-boosted by about `+12 dB` inside the Loopback service/program devices because the Mac test recordings were too low.
+
 It must not contain:
 
 - Zoom participants returning back into Zoom
@@ -340,6 +343,7 @@ That creates echo.
 Background music:
 
 - Use `assets/zoom/background/Sound_Background_Music.mp3`.
+- Use `/Users/tonyfieit/Documents/Music/worship sounds.mp3` for the `Worship` button.
 - Lower it before sending to Zoom to prevent cracking.
 - Windows used 25% pre-rendered audio and then live gain control.
 - Service background low level is about `-24 dB`.
