@@ -90,7 +90,7 @@ project = f'''<REAPER_PROJECT 0.1 "7.0" {now}
     LANEREC -1 -1 -1 0
     FREEMODE 0
     SEL 1
-    REC 5 1 0 0 0 0 0 0
+    REC 1024 1 0 0 0 0 0 0
     VU 64
     TRACKHEIGHT 0 0 0 0 0 0 0
     INQ 0 0 0 0.5 100 0 0 100

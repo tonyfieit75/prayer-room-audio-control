@@ -192,7 +192,7 @@ Back        | Music On   | Music Low  | Music High | Music Off
 
 - Configure REAPER to use `LC Program Record` as its CoreAudio input and `Scarlett Solo 4th Gen` as its output.
 - Open the backup project in `~/Movies/Le Cri Du Soir REAPER Backups/Le Cri Du Soir Backup.RPP`.
-- Start REAPER backup recording.
+- Start REAPER backup recording from the stereo `LC Program Record` input pair.
 - The generated project must not include unsupported `PROJECT_SRATE` or project-level `GUID` tokens.
 
 `REAPER Stop`
