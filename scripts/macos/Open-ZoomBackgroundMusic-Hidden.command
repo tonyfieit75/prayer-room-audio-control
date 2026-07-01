@@ -7,8 +7,7 @@ VOLUME="${ZOOM_MUSIC_VOLUME:-20}"
 MUSIC_FILE="${ZOOM_MUSIC_FILE:-}"
 LOG_FILE="/tmp/lc-zoom-background-music-launcher.log"
 
-LC_SKIP_KRK_KEEPAWAKE_AFTER_STOP=1 "${SCRIPT_DIR}/Stop-BackgroundMusic.command" >/dev/null 2>&1 || true
-"${SCRIPT_DIR}/Stop-KRK-KeepAwake.command" >/dev/null 2>&1 || true
+"${SCRIPT_DIR}/Stop-BackgroundMusic.command" >/dev/null 2>&1 || true
 
 if [ -n "$MUSIC_FILE" ]; then
   nohup env ZOOM_MUSIC_VOLUME="${VOLUME}" ZOOM_MUSIC_FILE="${MUSIC_FILE}" "${MUSIC_SCRIPT}" >"${LOG_FILE}" 2>&1 &

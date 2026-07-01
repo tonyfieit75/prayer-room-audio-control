@@ -11,6 +11,5 @@ if [ -f "$PID_FILE" ]; then
   done
   rm -f "$PID_FILE"
 fi
-pkill -f "/usr/bin/afplay /tmp/lc-krk-keepawake.wav" >/dev/null 2>&1 || true
 
 echo "KRK keep-awake stopped."

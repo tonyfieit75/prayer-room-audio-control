@@ -31,8 +31,6 @@ if [ -z "$FFMPEG" ]; then
   exit 1
 fi
 
-"${SCRIPT_DIR}/Stop-KRK-KeepAwake.command" >/dev/null 2>&1 || true
-
 if [ -f "$PID_FILE" ]; then
   for OLD_PID in $(cat "$PID_FILE" 2>/dev/null || true); do
     if [ -n "${OLD_PID:-}" ] && kill -0 "$OLD_PID" >/dev/null 2>&1; then
