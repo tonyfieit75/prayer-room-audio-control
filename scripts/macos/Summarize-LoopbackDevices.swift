@@ -24,11 +24,14 @@ for (_, value) in devices {
         }
 
         if let uid = device["uid"] as? String,
-           dref.contains(#""uid":"\#(uid)""#),
-           !name.contains("Zoom Return"),
-           !name.contains("WhatsApp Return"),
-           !name.contains("KRK Mono Monitor") {
-            print("    WARNING: this device is feeding itself. Remove this route.")
+           dref.contains(#""uid":"\#(uid)""#) {
+            if name == "LC Service Send" || name == "LC Program Record" {
+                print("    pass-through source for direct music/app audio")
+            } else if !name.contains("Zoom Return"),
+                      !name.contains("WhatsApp Return"),
+                      !name.contains("KRK Mono Monitor") {
+                print("    WARNING: this device may be feeding itself. Review this route.")
+            }
         }
     }
 }
