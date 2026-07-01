@@ -115,6 +115,7 @@ Back        | Music On   | Music Low  | Music High | Music Off
 `KRK Mono` sums the local monitor feed to Scarlett Solo Line Output 1 / Left for one KRK monitor.
 `Worship` starts/restarts `/Users/tonyfieit/Documents/Music/worship sounds.mp3` through the same service music path.
 `13cri` switches OBS and Zoom's virtual camera to `/Users/tonyfieit/Documents/Presenter/13 jours.png`.
+OBS scene buttons reapply local OBS WebSocket settings and restart OBS once if the WebSocket scene switch is not reachable.
 
 ## Button Behavior To Rebuild
 

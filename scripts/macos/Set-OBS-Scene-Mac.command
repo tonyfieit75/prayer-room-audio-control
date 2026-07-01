@@ -1,14 +1,20 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
+SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 SCENE_NAME="${1:-}"
 if [ -z "${SCENE_NAME}" ]; then
   echo "Usage: Set-OBS-Scene-Mac.command \"Zoom Countdown|Zoom Presenter|13cri|Prayer Room\""
   exit 1
 fi
 
+if [ -x "${SCRIPT_DIR}/Configure-OBS-WebSocket-Mac.command" ]; then
+  "${SCRIPT_DIR}/Configure-OBS-WebSocket-Mac.command" >/dev/null 2>&1 || true
+fi
+
 open -a OBS >/dev/null 2>&1 || true
 
+set +e
 python3 - "${SCENE_NAME}" <<'PY'
 import base64
 import hashlib
@@ -161,3 +167,20 @@ finally:
     except Exception:
         pass
 PY
+status=$?
+set -e
+
+if [ "$status" -ne 0 ] && [ "${LC_OBS_SCENE_RETRY:-0}" != "1" ]; then
+  echo "OBS scene switch failed. Restarting OBS once so WebSocket and scenes reload..."
+  osascript -e 'tell application "OBS" to quit' >/dev/null 2>&1 || true
+  sleep 3
+  if pgrep -x OBS >/dev/null 2>&1; then
+    pkill -x OBS >/dev/null 2>&1 || true
+  fi
+  open -a OBS >/dev/null 2>&1 || true
+  sleep 8
+  LC_OBS_SCENE_RETRY=1 "$0" "$SCENE_NAME"
+  exit $?
+fi
+
+exit "$status"
