@@ -148,8 +148,9 @@ The OBS script updates the existing `Prayer Room` scene/profile:
 - Gain filter: `SM7dB Clean Gain +0 dB`
 - Sample rate: 48 kHz
 - Recording folder: `/Users/tonyfieit/Movies/Le Cri Du Soir Home Office Recordings`
-- Zoom scenes installed: `Zoom Countdown`, `Zoom Presenter`
-- Zoom presenter assets: `assets/zoom/presenters/lundi.png` through `vendredi.png`
+- Zoom scenes installed: `Zoom Countdown`, `Zoom Presenter`, `13cri`
+- Zoom presenter assets: `/Users/tonyfieit/Documents/Presenter/lundi.png` through `vendredi.png`
+- Special program presenter asset: `/Users/tonyfieit/Documents/Presenter/13 jours.png`
 - Zoom background music asset: `assets/zoom/background/Sound_Background_Music.mp3`
 
 ## Zoom Modes

@@ -5,7 +5,7 @@ let repoRoot = FileManager.default.currentDirectoryPath
 let home = FileManager.default.homeDirectoryForCurrentUser.path
 let obsScenePath = "\(home)/Library/Application Support/obs-studio/basic/scenes/Prayer Room.json"
 let countdownPath = "\(repoRoot)/assets/zoom-countdown.html"
-let presentersRoot = "\(repoRoot)/assets/zoom/presenters"
+let presentersRoot = "\(home)/Documents/Presenter"
 
 func isProcessRunning(_ name: String) -> Bool {
     let process = Process()
@@ -45,11 +45,15 @@ if !validDays.contains(presenterDay) {
 }
 
 let presenterPath = "\(presentersRoot)/\(presenterDay).png"
+let thirteenCriPath = "\(presentersRoot)/13 jours.png"
 guard FileManager.default.fileExists(atPath: countdownPath) else {
     fatalError("Countdown asset not found: \(countdownPath)")
 }
 guard FileManager.default.fileExists(atPath: presenterPath) else {
     fatalError("Presenter asset not found: \(presenterPath)")
+}
+guard FileManager.default.fileExists(atPath: thirteenCriPath) else {
+    fatalError("13cri presenter asset not found: \(thirteenCriPath)")
 }
 guard FileManager.default.fileExists(atPath: obsScenePath) else {
     fatalError("OBS Prayer Room scene not found: \(obsScenePath)")
@@ -146,6 +150,8 @@ let countdownBrowserUUID = uuid("29ea7e58-8b3d-4694-a5c1-a3c80ddf0a10")
 let countdownSceneUUID = uuid("2e66dce2-4a5e-4d5d-a51d-f94e5c45d40a")
 let presenterImageUUID = uuid("2ea7c677-f4c1-4f0c-94e6-1c4463b6799f")
 let presenterSceneUUID = uuid("21566dc0-4ec6-4307-8780-d77ce678b8f1")
+let thirteenCriImageUUID = uuid("91f4c08e-41ed-4a7d-9d8e-31cc63adf13c")
+let thirteenCriSceneUUID = uuid("4fdf6573-5696-43e7-bf10-dc40b7777d7d")
 
 let countdownBrowser = baseSource(
     name: "Zoom Countdown Browser",
@@ -170,6 +176,13 @@ let presenterImage = baseSource(
     settings: ["file": presenterPath]
 )
 
+let thirteenCriImage = baseSource(
+    name: "13cri Image",
+    sourceUUID: thirteenCriImageUUID,
+    id: "image_source",
+    settings: ["file": thirteenCriPath]
+)
+
 let countdownScene = sceneSource(
     name: "Zoom Countdown",
     sourceUUID: countdownSceneUUID,
@@ -182,6 +195,13 @@ let presenterScene = sceneSource(
     sourceUUID: presenterSceneUUID,
     itemName: "Zoom Presenter Image",
     itemSourceUUID: presenterImageUUID
+)
+
+let thirteenCriScene = sceneSource(
+    name: "13cri",
+    sourceUUID: thirteenCriSceneUUID,
+    itemName: "13cri Image",
+    itemSourceUUID: thirteenCriImageUUID
 )
 
 try backupIfExists(obsScenePath)
@@ -202,12 +222,14 @@ func upsertSource(_ source: [String: Any]) {
 
 upsertSource(countdownBrowser)
 upsertSource(presenterImage)
+upsertSource(thirteenCriImage)
 upsertSource(countdownScene)
 upsertSource(presenterScene)
+upsertSource(thirteenCriScene)
 root["sources"] = sources
 
 var sceneOrder = root["scene_order"] as? [[String: Any]] ?? []
-for sceneName in ["Prayer Room", "Zoom Countdown", "Zoom Presenter"] {
+for sceneName in ["Prayer Room", "Zoom Countdown", "Zoom Presenter", "13cri"] {
     if !sceneOrder.contains(where: { $0["name"] as? String == sceneName }) {
         sceneOrder.append(["name": sceneName])
     }
@@ -226,6 +248,7 @@ try output.write(to: URL(fileURLWithPath: obsScenePath), options: .atomic)
 print("Installed/updated OBS Zoom scenes.")
 print("Countdown: \(countdownURL)")
 print("Presenter: \(presenterPath)")
+print("13cri: \(thirteenCriPath)")
 if let selectedScene {
     print("Selected scene: \(selectedScene)")
 }

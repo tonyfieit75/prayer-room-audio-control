@@ -23,15 +23,16 @@ Normal service flow:
 3. Wait 30-45 seconds.
 4. Confirm Zoom uses OBS Virtual Camera and the program audio device.
 5. When service begins, stay on `Presenter`, or press `Countdown` first if you want the countdown waiting screen.
-6. Use `Music Low`, `Music High`, `Music On`, or `Music Off` from `Play Room 1` for background music level.
-7. Use `REAPER Rec` for the independent backup recording when needed.
+6. Use `13cri` from `Play Room 1` when the July 1-July 13 special program presenter should be shown.
+7. Use `Music Low`, `Music High`, `Music On`, or `Music Off` from `Play Room 1` for background music level.
+8. Use `REAPER Rec` for the independent backup recording when needed.
 
 Service schedule:
 
 - Monday-Friday
 - 8:00 PM - 9:30 PM Central Time
 
-## Assets Included In This Repo
+## Assets
 
 Background music:
 
@@ -39,14 +40,20 @@ Background music:
 assets/zoom/background/Sound_Background_Music.mp3
 ```
 
-Daily Zoom presenters:
+Daily Zoom presenters live in the Mac operator folder, not in this repo:
 
 ```text
-assets/zoom/presenters/lundi.png
-assets/zoom/presenters/mardi.png
-assets/zoom/presenters/mercredi.png
-assets/zoom/presenters/jeudi.png
-assets/zoom/presenters/vendredi.png
+/Users/tonyfieit/Documents/Presenter/lundi.png
+/Users/tonyfieit/Documents/Presenter/mardi.png
+/Users/tonyfieit/Documents/Presenter/mercredi.png
+/Users/tonyfieit/Documents/Presenter/jeudi.png
+/Users/tonyfieit/Documents/Presenter/vendredi.png
+```
+
+July 1-July 13 special program presenter:
+
+```text
+/Users/tonyfieit/Documents/Presenter/13 jours.png
 ```
 
 Countdown page:
@@ -55,7 +62,7 @@ Countdown page:
 assets/zoom-countdown.html
 ```
 
-The Mac setup should use these repo files directly or copy them into a stable local folder.
+The Mac setup uses the countdown and music repo files directly, and uses the live presenter files from `/Users/tonyfieit/Documents/Presenter`.
 
 ## Stream Deck Folder Layout
 
@@ -97,7 +104,7 @@ Use this exact `Play Room 1` 5-column layout:
 
 ```text
 Back        | Music On   | Music Low  | Music High | Music Off
-            | Phones     | KRK Mono   | Worship    |
+            | Phones     | KRK Mono   | Worship    | 13cri
 ```
 
 `Music On` starts/restarts background music at normal service level.
@@ -107,6 +114,7 @@ Back        | Music On   | Music Low  | Music High | Music Off
 `Phones` sets Loopback monitoring to normal Scarlett stereo outputs for the Shure SRH440A headphones.
 `KRK Mono` sums the local monitor feed to Scarlett Solo Line Output 1 / Left for one KRK monitor.
 `Worship` starts/restarts `/Users/tonyfieit/Documents/Music/worship sounds.mp3` through the same service music path.
+`13cri` switches OBS and Zoom's virtual camera to `/Users/tonyfieit/Documents/Presenter/13 jours.png`.
 
 ## Button Behavior To Rebuild
 
@@ -127,6 +135,7 @@ Back        | Music On   | Music Low  | Music High | Music Off
 - Launch Zoom.
 - Launch OBS with the Prayer Room profile/scene collection.
 - Install or refresh the Zoom scenes.
+- Select the weekday presenter from `/Users/tonyfieit/Documents/Presenter`.
 - Enable local OBS WebSocket scene switching.
 - Confirm OBS records `LC Program Record`.
 - Confirm REAPER backup recording uses `LC Program Record`.
@@ -163,12 +172,19 @@ Back        | Music On   | Music Low  | Music High | Music Off
 
 - Switch OBS live to the daily presenter image.
 - Pick the file by weekday:
-  - Monday: `lundi.png`
-  - Tuesday: `mardi.png`
-  - Wednesday: `mercredi.png`
-  - Thursday: `jeudi.png`
-  - Friday: `vendredi.png`
+  - Monday: `/Users/tonyfieit/Documents/Presenter/lundi.png`
+  - Tuesday: `/Users/tonyfieit/Documents/Presenter/mardi.png`
+  - Wednesday: `/Users/tonyfieit/Documents/Presenter/mercredi.png`
+  - Thursday: `/Users/tonyfieit/Documents/Presenter/jeudi.png`
+  - Friday: `/Users/tonyfieit/Documents/Presenter/vendredi.png`
 - Keep background music playing, but lower it for service speaking.
+
+`13cri`
+
+- Switch OBS live to the `13cri` scene.
+- Use `/Users/tonyfieit/Documents/Presenter/13 jours.png`.
+- Use this for the July 1-July 13 special program.
+- Start OBS Virtual Camera so Zoom sees the active `13cri` scene.
 
 `Fix Routing`
 
@@ -214,6 +230,7 @@ OBS scenes:
 ```text
 Zoom Countdown
 Zoom Presenter
+13cri
 ```
 
 `Zoom Countdown`:
@@ -227,7 +244,13 @@ Zoom Presenter
 `Zoom Presenter`:
 
 - Image source
-- File selected by weekday from `assets/zoom/presenters`
+- File selected by weekday from `/Users/tonyfieit/Documents/Presenter`
+- Full-frame 1920 x 1080 fit/fill
+
+`13cri`:
+
+- Image source
+- File: `/Users/tonyfieit/Documents/Presenter/13 jours.png`
 - Full-frame 1920 x 1080 fit/fill
 
 Audio source for recording:
@@ -243,6 +266,7 @@ OBS Virtual Camera:
 - Do not pin OBS Virtual Camera to `Zoom Presenter`.
 - When OBS changes to `Zoom Countdown`, Zoom should see `Zoom Countdown`.
 - When OBS changes to `Zoom Presenter`, Zoom should see `Zoom Presenter`.
+- When OBS changes to `13cri`, Zoom should see `13cri`.
 
 ## Current Windows Zoom Settings
 
@@ -367,8 +391,9 @@ Rebuild the Stream Deck Zoom Test folder exactly from the button layout in that 
 Use `assets/zoom/background/Sound_Background_Music.mp3` for Zoom countdown/background music. The Mac Zoom music button sends it directly to `LC Service Send`, `LC Program Record`, and Scarlett Solo monitoring; VLC is optional for manual playback but is not required for the Zoom feed.
 
 When the music starts, it runs headless in the background through FFmpeg and logs to `/tmp/lc-zoom-background-music-launcher.log`. `Music On`, `Music Low`, and `Music High` replace the previous music process instead of stacking players. `Music Off`, `Clean Reset`, or `Stop-BackgroundMusic.command` stops it.
-Use assets/zoom/presenters/lundi.png through vendredi.png for daily presenter scenes.
-Configure OBS with Zoom Countdown and Zoom Presenter scenes, start OBS Virtual Camera, and make Zoom use OBS Virtual Camera. OBS Virtual Camera must follow the active program scene so Zoom sees Countdown when OBS is on Countdown and Presenter when OBS is on Presenter.
+Use `/Users/tonyfieit/Documents/Presenter/lundi.png` through `vendredi.png` for daily presenter scenes.
+Also create an OBS scene named `13cri` using `/Users/tonyfieit/Documents/Presenter/13 jours.png` for the July 1-July 13 program.
+Configure OBS with Zoom Countdown, Zoom Presenter, and 13cri scenes, start OBS Virtual Camera, and make Zoom use OBS Virtual Camera. OBS Virtual Camera must follow the active program scene so Zoom sees Countdown when OBS is on Countdown, Presenter when OBS is on Presenter, and 13cri when OBS is on 13cri.
 Configure the Mac audio routing so Zoom microphone receives only the program send and Zoom speaker returns to the mixer/recording path without echo. Configure OBS and REAPER to record `LC Program Record`.
 Document any Mac-specific device names you create.
 ```
@@ -378,11 +403,12 @@ Document any Mac-specific device names you create.
 ```text
 MAC_ZOOM_STREAM_DECK_SETUP.md
 assets/zoom/background/Sound_Background_Music.mp3
-assets/zoom/presenters/lundi.png
-assets/zoom/presenters/mardi.png
-assets/zoom/presenters/mercredi.png
-assets/zoom/presenters/jeudi.png
-assets/zoom/presenters/vendredi.png
+/Users/tonyfieit/Documents/Presenter/lundi.png
+/Users/tonyfieit/Documents/Presenter/mardi.png
+/Users/tonyfieit/Documents/Presenter/mercredi.png
+/Users/tonyfieit/Documents/Presenter/jeudi.png
+/Users/tonyfieit/Documents/Presenter/vendredi.png
+/Users/tonyfieit/Documents/Presenter/13 jours.png
 assets/zoom-countdown.html
 ```
 

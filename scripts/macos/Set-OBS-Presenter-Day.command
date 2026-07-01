@@ -4,7 +4,8 @@ set -euo pipefail
 DAY="${1:-lundi}"
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 REPO_ROOT="$(cd "${SCRIPT_DIR}/../.." && pwd)"
-IMAGE_PATH="${REPO_ROOT}/assets/zoom/presenters/${DAY}.png"
+PRESENTER_ROOT="${HOME}/Documents/Presenter"
+IMAGE_PATH="${PRESENTER_ROOT}/${DAY}.png"
 
 case "$DAY" in
   lundi|mardi|mercredi|jeudi|vendredi) ;;

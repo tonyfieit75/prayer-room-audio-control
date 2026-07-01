@@ -2,6 +2,19 @@
 set -euo pipefail
 
 script_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+DAY_NUMBER="$(date +%u)"
+
+case "$DAY_NUMBER" in
+  1) DAY="lundi" ;;
+  2) DAY="mardi" ;;
+  3) DAY="mercredi" ;;
+  4) DAY="jeudi" ;;
+  5) DAY="vendredi" ;;
+  *)
+    DAY="lundi"
+    echo "Today is not Monday-Friday. Defaulting Zoom presenter to lundi."
+    ;;
+esac
 
 echo "Configuring Le Cri Du Soir Home Office Mac setup"
 echo
@@ -37,7 +50,7 @@ case "$MONITOR_MODE" in
 esac
 "${script_dir}/Switch-Loopback-Monitor-Mac.command" "$MONITOR_MODE"
 swift "${script_dir}/Install-OBS-HomeOffice-Mac.swift"
-swift "${script_dir}/Install-OBS-ZoomScenes-Mac.swift" --scene "Zoom Presenter"
+swift "${script_dir}/Install-OBS-ZoomScenes-Mac.swift" --scene "Zoom Presenter" --presenter-day "$DAY"
 "${script_dir}/Configure-OBS-WebSocket-Mac.command"
 "${script_dir}/Configure-REAPER-HomeOffice-Mac.command"
 

@@ -225,6 +225,7 @@ play_room_actions = {
     "1,1": open_action("Phones", "ZoomTest-Monitor-Headphones.command", "#8ecae6"),
     "2,1": open_action("KRK\nMono", "ZoomTest-Monitor-KRK.command", "#ffd166"),
     "3,1": open_action("Worship", "ZoomTest-Worship.command", "#c77dff"),
+    "4,1": open_action("13cri", "ZoomTest-13Cri.command", "#2d8cff"),
 }
 
 play_room_page = {

@@ -3,7 +3,7 @@ set -euo pipefail
 
 SCENE_NAME="${1:-}"
 if [ -z "${SCENE_NAME}" ]; then
-  echo "Usage: Set-OBS-Scene-Mac.command \"Zoom Countdown|Zoom Presenter|Prayer Room\""
+  echo "Usage: Set-OBS-Scene-Mac.command \"Zoom Countdown|Zoom Presenter|13cri|Prayer Room\""
   exit 1
 fi
 
