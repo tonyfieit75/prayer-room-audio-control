@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
+SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 MODE="${1:-}"
 case "$MODE" in
   headphones|krk) ;;
@@ -143,8 +144,11 @@ pkill -x arkaudiod >/dev/null 2>&1 || true
 killall cfprefsd >/dev/null 2>&1 || true
 
 if [ "$MODE" = "headphones" ]; then
+  "${SCRIPT_DIR}/Stop-KRK-KeepAwake.command" >/dev/null 2>&1 || true
   echo "Monitoring: Shure SRH440A headphones / Scarlett stereo outputs 1-2."
 else
+  "${SCRIPT_DIR}/Start-KRK-KeepAwake.command" >/dev/null 2>&1 || true
   echo "Monitoring: KRK mono on Scarlett Solo Line Output 1 / Left."
+  echo "KRK keep-awake is active to reduce the monitor wake-up delay."
   echo "Keep KRK volume low and avoid using it with a live open microphone."
 fi

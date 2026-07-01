@@ -112,7 +112,7 @@ Back        | Music On   | Music Low  | Music High | Music Off
 `Music High` restarts it higher for pre-service or testing.
 `Music Off` stops background music.
 `Phones` sets Loopback monitoring to normal Scarlett stereo outputs for the Shure SRH440A headphones.
-`KRK Mono` sums the local monitor feed to Scarlett Solo Line Output 1 / Left for one KRK monitor.
+`KRK Mono` sums the local monitor feed to Scarlett Solo Line Output 1 / Left for one KRK monitor and starts a very low KRK keep-awake signal through Scarlett Solo to reduce speaker wake-up delay.
 `Worship` starts/restarts `/Users/tonyfieit/Documents/Music/worship sounds.mp3` through the same service music path.
 `13cri` switches OBS and Zoom's virtual camera to `/Users/tonyfieit/Documents/Presenter/13 jours.png`.
 OBS scene buttons reapply local OBS WebSocket settings and restart OBS once if the WebSocket scene switch is not reachable.
@@ -379,6 +379,7 @@ Local monitoring:
 - Use `Phones` while the microphone is live.
 - Use `KRK Mono` only for testing/playback or when the microphone is muted, because an open speaker near a live mic can cause feedback.
 - KRK mono mode assumes the single KRK is connected to Scarlett Solo Line Output 1 / Left.
+- KRK mono mode starts a very low 35 Hz keep-awake tone on the Scarlett Solo output. It is meant to prevent the KRK auto-standby wake-up delay. Press `Phones` to stop it.
 - If Scarlett Solo mirrors line outputs into the headphone jack, software cannot fully mute only one of those physical outputs. Use the KRK speaker volume/power as the final safety control.
 
 ## Mac Codex Prompt
