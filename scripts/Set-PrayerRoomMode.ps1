@@ -120,8 +120,8 @@ try {
             Write-Host "Panic Safe: room speaker muted, mic muted, music muted, WhatsApp send protected." -ForegroundColor Red
         }
         "RoomMicOn" {
-            Invoke-VmScript ("Bus(0).Mute=0;Strip(0).Mute=0;Strip(0).A1=1;Strip(0).A2=0;Strip(0).B1=1;Strip(0).B2=1;Strip(0).B3=1;Strip(0).Gain={0};Strip(0).Comp={1};Strip(0).Gate=1;" -f $PrayerRoomConfig.RoomMicStripGain, $PrayerRoomConfig.RoomMicStripComp)
-            Write-Host "Room Mic on: SM58 is lightly routed to ceiling speakers and kept live for OBS/Zoom/backup." -ForegroundColor Green
+            Invoke-VmScript ("Bus(0).Mute=0;Strip(0).Mute=0;Strip(0).A1=1;Strip(0).A2=0;Strip(0).B1=1;Strip(0).B2=1;Strip(0).B3=1;Strip(0).Gain={0};Strip(0).Comp={1};Strip(0).Gate=0;" -f $PrayerRoomConfig.RoomMicStripGain, $PrayerRoomConfig.RoomMicStripComp)
+            Write-Host "Room Mic on: SM58 is very lightly routed to ceiling speakers with no gate/compressor." -ForegroundColor Green
             Write-Host "If feedback or crunchy sound starts, press Room Off or Panic Safe and lower the room speaker volume." -ForegroundColor Yellow
         }
         "RoomMicOff" {

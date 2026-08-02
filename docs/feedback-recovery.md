@@ -36,4 +36,4 @@ Use this operating mode for prayer meetings:
 - OBS: full B1 recording mix.
 - SM58 to ceiling speakers: off.
 - SM58 local monitoring: A2 headphones only.
-- If people in the room must hear the SM58, use the Stream Deck `Room Mic` button. It routes SM58 to the ceiling at a lower gain than the normal service mic level.
+- If people in the room must hear the SM58, use the Stream Deck `Room Mic` button. It routes SM58 to the ceiling at a very low gain with no gate/compressor. If it still sounds delayed, echoing, or shaky, stop using software PA and move the room mic feed to a hardware/direct-monitor path.
