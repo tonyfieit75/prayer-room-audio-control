@@ -66,6 +66,8 @@ $PrayerRoomConfig = @{
     VoicemeeterHeadphoneDevice = "Headphone (Realtek(R) Audio)"
     MicStripGain = 9
     MicStripComp = 2.0
+    RoomMicStripGain = 0
+    RoomMicStripComp = 1.0
 
     # WhatsApp caller audio return path. WhatsApp speaker/output should be set to
     # "CABLE-A Input (VB-Audio Cable A)", then Voicemeeter listens to this device.

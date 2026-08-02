@@ -174,6 +174,8 @@ Special modes/macros are implemented through PowerShell scripts rather than Voic
 - `CallerMute`: caller removed from A1/B1/B2
 - `CallerLive`: caller to A1/B1, never B2
 - `PanicSafe`: room speaker muted, mic muted, music muted, B2 protected
+- `RoomMicOn`: SM58 to A1 ceiling speakers at lower PA-safe gain, while keeping OBS/Zoom/backup sends live
+- `RoomMicOff`: SM58 removed from A1 ceiling speakers and normal service mic gain restored
 - `SelfMonitorOn`: SM58 to A2 headphones only for fasting/prayer monitoring, while keeping OBS/Zoom/backup sends live
 - `SelfMonitorOff`: SM58 removed from local headphone monitor, while keeping OBS/Zoom/backup sends live
 

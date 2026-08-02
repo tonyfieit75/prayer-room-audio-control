@@ -202,9 +202,13 @@ Use this separate folder when you want to hear the SM58 locally for personal fas
 | Hear Self | `C:\Users\tonyf\Documents\Codex-Projects\prayer-room-audio-control\StreamDeck-Self-Monitor-On.bat` | Routes SM58 to A2 headphones only and keeps OBS/Zoom/backup sends live |
 | Stop Hear | `C:\Users\tonyf\Documents\Codex-Projects\prayer-room-audio-control\StreamDeck-Self-Monitor-Off.bat` | Removes SM58 from the local headphone monitor and keeps OBS/Zoom/backup sends live |
 | Ceiling | `C:\Users\tonyf\Documents\Codex-Projects\prayer-room-audio-control\StreamDeck-Output-Ceiling.bat` | Sends A1 back to the Focusrite/ceiling speaker path |
+| Room Mic | `C:\Users\tonyf\Documents\Codex-Projects\prayer-room-audio-control\StreamDeck-Room-Mic-On.bat` | Sends SM58 to ceiling speakers at a lower PA-safe gain and keeps OBS/Zoom/backup sends live |
+| Room Off | `C:\Users\tonyf\Documents\Codex-Projects\prayer-room-audio-control\StreamDeck-Room-Mic-Off.bat` | Removes SM58 from ceiling speakers and restores normal service mic gain |
 | Panic Safe | `C:\Users\tonyf\Documents\Codex-Projects\prayer-room-audio-control\StreamDeck-Panic-Safe.bat` | Emergency safe state |
 
 Do not route the SM58 to ceiling speakers for normal use. That creates a feedback loop because the mic hears the ceiling speakers, then Voicemeeter sends that sound back out again.
+
+Use `Room Mic` only when people physically in the room need to hear the SM58 from the ceiling. Keep phones/tablets in the room muted or disconnected from Zoom audio, stand under/behind the ceiling speaker pattern as much as possible, and press `Room Off` if feedback or crunchy sound starts.
 
 ## Spots
 

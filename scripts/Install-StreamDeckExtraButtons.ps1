@@ -226,7 +226,9 @@ $fastingProfile = [ordered]@{
                 "2,0" = New-OpenAction "Hear Self" "#32d26f" "StreamDeck-Self-Monitor-On.bat"
                 "3,0" = New-OpenAction "Stop Hear" "#ef476f" "StreamDeck-Self-Monitor-Off.bat"
                 "4,0" = New-OpenAction "Ceiling" "#ffd166" "StreamDeck-Output-Ceiling.bat"
-                "0,1" = New-OpenAction "Panic Safe" "#ff0000" "StreamDeck-Panic-Safe.bat"
+                "0,1" = New-OpenAction "Room Mic" "#32d26f" "StreamDeck-Room-Mic-On.bat"
+                "1,1" = New-OpenAction "Room Off" "#ef476f" "StreamDeck-Room-Mic-Off.bat"
+                "2,1" = New-OpenAction "Panic Safe" "#ff0000" "StreamDeck-Panic-Safe.bat"
             }
         }
     )
