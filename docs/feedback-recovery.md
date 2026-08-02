@@ -13,7 +13,7 @@ If feedback starts, do this in order:
 
 ### Mic Too Loud In Ceiling Speakers
 
-The SM58 is directional, but ceiling speakers can still bleed into the microphone. For this room, the mic should usually go to WhatsApp and OBS, not loudly to A1.
+The SM58 is directional, but ceiling speakers can still bleed into the microphone. For this room, the mic should go to Zoom/WhatsApp, OBS, and REAPER, not loudly to A1 ceiling speakers. Use `Hear Self` for A2 headphone monitoring only.
 
 ### WhatsApp Caller Sent Back To WhatsApp
 
@@ -34,5 +34,6 @@ Use this operating mode for prayer meetings:
 - Ceiling speakers: remote callers and music.
 - WhatsApp: SM58 and optional music.
 - OBS: full B1 recording mix.
-- SM58 to ceiling speakers: off or very low.
+- SM58 to ceiling speakers: off.
+- SM58 local monitoring: A2 headphones only.
 

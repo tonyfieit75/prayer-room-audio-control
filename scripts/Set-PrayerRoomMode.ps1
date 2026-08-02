@@ -25,6 +25,9 @@ public static class VmModeRemote {
     [DllImport(@"$dllPath", CallingConvention = CallingConvention.StdCall, CharSet = CharSet.Ansi)]
     public static extern int VBVMR_SetParameters(string script);
 
+    [DllImport(@"$dllPath", CallingConvention = CallingConvention.StdCall, CharSet = CharSet.Ansi)]
+    public static extern int VBVMR_SetParameterStringA(string paramName, string value);
+
     [DllImport(@"$dllPath", CallingConvention = CallingConvention.StdCall)]
     public static extern int VBVMR_IsParametersDirty();
 }
@@ -46,13 +49,34 @@ function Invoke-VmScript {
     }
 }
 
+function Set-VmString {
+    param(
+        [string] $Name,
+        [string] $Value
+    )
+
+    if ([string]::IsNullOrWhiteSpace($Value)) {
+        return
+    }
+
+    $result = [VmModeRemote]::VBVMR_SetParameterStringA($Name, $Value)
+    if ($result -lt 0) {
+        throw "Voicemeeter rejected string parameter '$Name' = '$Value'. Code: $result"
+    }
+
+    for ($attempt = 1; $attempt -le 8; $attempt++) {
+        [void][VmModeRemote]::VBVMR_IsParametersDirty()
+        Start-Sleep -Milliseconds 150
+    }
+}
+
 $login = [VmModeRemote]::VBVMR_Login()
 if ($login -ne 0) {
     throw "Could not connect to Voicemeeter Remote API. Code: $login"
 }
 
 try {
-    $serviceMicLiveScript = "Strip(0).Mute=0;Strip(0).A1=0;Strip(0).B1=1;Strip(0).B2=1;Strip(0).B3=1;"
+    $serviceMicLiveScript = "Strip(0).Mute=0;Strip(0).A1=0;Strip(0).A2=0;Strip(0).B1=1;Strip(0).B2=1;Strip(0).B3=1;"
 
     switch ($Mode) {
         "TalkLive" {
@@ -96,12 +120,13 @@ try {
             Write-Host "Panic Safe: room speaker muted, mic muted, music muted, WhatsApp send protected." -ForegroundColor Red
         }
         "SelfMonitorOn" {
-            Invoke-VmScript "Bus(0).Mute=0;Strip(0).Mute=0;Strip(0).A1=1;Strip(0).B1=0;Strip(0).B2=0;Strip(0).B3=0;Strip(2).Mute=1;Strip(2).B2=0;"
-            Write-Host "Self-monitor on: SM58 is routed to A1 only. Use Headphones first if you do not want ceiling speakers." -ForegroundColor Green
+            Set-VmString "Bus(1).Device.wdm" $PrayerRoomConfig.VoicemeeterHeadphoneDevice
+            Invoke-VmScript "Bus(0).Mute=0;Bus(1).Mute=0;Strip(0).Mute=0;Strip(0).A1=0;Strip(0).A2=1;Strip(0).B1=1;Strip(0).B2=1;Strip(0).B3=1;"
+            Write-Host "Self-monitor on: SM58 is routed to A2 headphones only. The mic is not sent to ceiling speakers." -ForegroundColor Green
         }
         "SelfMonitorOff" {
-            Invoke-VmScript "Strip(0).A1=0;Strip(0).Mute=0;"
-            Write-Host "Self-monitor off: SM58 removed from A1." -ForegroundColor Yellow
+            Invoke-VmScript "Strip(0).A1=0;Strip(0).A2=0;Strip(0).Mute=0;Strip(0).B1=1;Strip(0).B2=1;Strip(0).B3=1;"
+            Write-Host "Self-monitor off: SM58 removed from local monitor and kept live for service sends." -ForegroundColor Yellow
         }
     }
 } finally {

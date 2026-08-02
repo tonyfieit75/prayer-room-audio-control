@@ -174,13 +174,14 @@ Special modes/macros are implemented through PowerShell scripts rather than Voic
 - `CallerMute`: caller removed from A1/B1/B2
 - `CallerLive`: caller to A1/B1, never B2
 - `PanicSafe`: room speaker muted, mic muted, music muted, B2 protected
-- `SelfMonitorOn`: SM58 to A1 only for private fasting/prayer monitoring
-- `SelfMonitorOff`: SM58 removed from A1
+- `SelfMonitorOn`: SM58 to A2 headphones only for fasting/prayer monitoring, while keeping OBS/Zoom/backup sends live
+- `SelfMonitorOff`: SM58 removed from local headphone monitor, while keeping OBS/Zoom/backup sends live
 
 Echo/feedback rule:
 
 - Caller return audio must never go back to B2.
 - SM58 should normally not go to A1/ceiling speakers during live service.
+- If the host needs to hear the SM58, use A2 headphones. Sending SM58 to A1 ceiling speakers can create feedback.
 
 ## 5. Reaper
 

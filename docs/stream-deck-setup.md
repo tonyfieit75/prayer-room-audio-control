@@ -194,17 +194,17 @@ C:\Users\tonyf\Videos\Prayer Room Recordings\REAPER Backups\MP3
 
 ## Fasting
 
-Use this separate folder only when you are not running the live service and want to hear your SM58 in the room/headphones for personal fasting and prayer.
+Use this separate folder when you want to hear the SM58 locally for personal fasting/prayer or a service sound-check. The `Hear Self` button now sends the SM58 to headphones only, not to the ceiling speakers.
 
 | Button label | File to open | Purpose |
 | --- | --- | --- |
-| Headphones | `C:\Users\tonyf\Documents\Codex-Projects\prayer-room-audio-control\StreamDeck-Output-Headphones.bat` | Sends A1 to the wired headphones before self-monitoring |
-| Hear Self | `C:\Users\tonyf\Documents\Codex-Projects\prayer-room-audio-control\StreamDeck-Self-Monitor-On.bat` | Routes SM58 to A1 only, with OBS/WhatsApp/backup sends off |
-| Stop Hear | `C:\Users\tonyf\Documents\Codex-Projects\prayer-room-audio-control\StreamDeck-Self-Monitor-Off.bat` | Removes SM58 from A1 |
+| Headphones | `C:\Users\tonyf\Documents\Codex-Projects\prayer-room-audio-control\StreamDeck-Output-Headphones.bat` | Sends the main room output to the wired headphones if you want to monitor everything privately |
+| Hear Self | `C:\Users\tonyf\Documents\Codex-Projects\prayer-room-audio-control\StreamDeck-Self-Monitor-On.bat` | Routes SM58 to A2 headphones only and keeps OBS/Zoom/backup sends live |
+| Stop Hear | `C:\Users\tonyf\Documents\Codex-Projects\prayer-room-audio-control\StreamDeck-Self-Monitor-Off.bat` | Removes SM58 from the local headphone monitor and keeps OBS/Zoom/backup sends live |
 | Ceiling | `C:\Users\tonyf\Documents\Codex-Projects\prayer-room-audio-control\StreamDeck-Output-Ceiling.bat` | Sends A1 back to the Focusrite/ceiling speaker path |
 | Panic Safe | `C:\Users\tonyf\Documents\Codex-Projects\prayer-room-audio-control\StreamDeck-Panic-Safe.bat` | Emergency safe state |
 
-Press `Headphones` before `Hear Self` if you want private monitoring. If A1 is still set to ceiling speakers, `Hear Self` will come from the ceiling speakers and can feed back if the mic is loud.
+Do not route the SM58 to ceiling speakers for normal use. That creates a feedback loop because the mic hears the ceiling speakers, then Voicemeeter sends that sound back out again.
 
 ## Spots
 

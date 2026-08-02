@@ -133,6 +133,7 @@ try {
     Set-VmString "Strip(5).Label" "6 PC AUDIO -> ROOM+OBS"
     Set-VmString "Strip(6).Label" "7 AUX -> ROOM+OBS"
     Set-VmString "Bus(0).Label" "A1 ROOM SPEAKERS"
+    Set-VmString "Bus(1).Label" "A2 HEADPHONES"
     Set-VmString "Bus(5).Label" "B1 OBS REC"
     Set-VmString "Bus(6).Label" "B2 ZOOM/WA SEND"
     Set-VmString "Bus(7).Label" "B3 MIC BACKUP"
@@ -141,6 +142,7 @@ try {
     Set-VmString "Strip(1).Device.wdm" $PrayerRoomConfig.VoicemeeterWhatsAppReturnDevice
     Set-VmString "Strip(2).Device.wdm" $PrayerRoomConfig.VoicemeeterMusicDevice
     Set-VmString "Bus(0).Device.wdm" $PrayerRoomConfig.VoicemeeterA1Device
+    Set-VmString "Bus(1).Device.wdm" $PrayerRoomConfig.VoicemeeterHeadphoneDevice
 
     # Start from a safe room state: mic is not sent loudly to ceiling speakers.
     Set-VmFloat "Strip(0).A1" 0
@@ -221,6 +223,8 @@ try {
     # Conservative bus levels.
     Set-VmFloat "Bus(0).Gain" 0
     Set-VmFloat "Bus(0).Mute" 0
+    Set-VmFloat "Bus(1).Gain" 0
+    Set-VmFloat "Bus(1).Mute" 0
     Set-VmFloat "Bus(5).Gain" 0
     Set-VmFloat "Bus(5).Mute" 0
     Set-VmFloat "Bus(6).Gain" 0
