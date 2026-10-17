@@ -155,7 +155,7 @@ scripts/macos/Start-HomeOffice-Mac.command
 
 `Configure-HomeOffice-Mac.command` is the main setup command. It backs up the current Mac app settings first, then repairs the visible `LC` Loopback devices, then updates OBS to use the Scarlett Solo as the centered mono microphone source.
 
-Current home-office routing uses Scarlett Solo input 2 for the SM7dB because the live Focusrite Control meter showed signal on `Analogue 2`.
+Current home-office routing captures Scarlett Solo input 2 for the SM7dB path and copies that mono signal to both left and right. Seeing signal only on `R` / channel 2 in Loopback is expected when the mic is plugged into Scarlett input 2. Do not also mix input 1 into the service mic path; an empty boosted input can add noise.
 
 The automation repairs the visible `LC Service Send`, `LC Program Record`, and `LC Zoom Return` devices to use Scarlett Solo. On this Mac, use these visible `LC` names in Zoom.
 
@@ -175,7 +175,7 @@ For the Scarlett Solo 4th Gen, Loopback also expects the full USB model identifi
 Sources:
 
 - Scarlett Solo microphone input
-- Optional VLC/program music
+- Direct background/program music
 
 Destination:
 
@@ -184,7 +184,7 @@ Destination:
 Rules:
 
 - Do not include Zoom output/return audio.
-- Center the SM7dB mono microphone signal.
+- Center Scarlett input 2 so the SM7dB mono microphone records on both left and right.
 - Prevent duplicate microphone paths.
 - Do not include Elgato or iRig Stream.
 
@@ -193,7 +193,8 @@ Rules:
 Sources as needed:
 
 - Scarlett Solo microphone
-- VLC/program audio
+- `LC Service Send` music/program bus
+- Zoom return audio
 - Other approved Mac audio sources
 
 Destination:
@@ -203,6 +204,7 @@ Destination:
 Rules:
 
 - Keep the microphone centered.
+- Do not route `LC Program Record` back into itself.
 - Avoid capturing the same source twice.
 - Preserve stereo program audio where appropriate.
 - Do not include Elgato or iRig Stream.
@@ -230,6 +232,18 @@ Purpose:
 - Sum left and right playback channels to mono for the single KRK.
 - Send the mono monitor signal to Scarlett Solo Output L only.
 - Do not alter the stereo signal used for recordings or streams.
+
+### KRK Stereo Pair
+
+When the second KRK Kreate 5 Latte is connected:
+
+- Connect Scarlett Solo Line Output 1 / Left to the left KRK with a balanced TRS cable.
+- Connect Scarlett Solo Line Output 2 / Right to the right KRK with a matching balanced TRS cable.
+- Set both speaker input-level controls to the same position.
+- Press Stream Deck `KRK Stereo` to preserve left/right stereo on the local monitor path.
+- `KRK Mono` remains available for the original one-speaker configuration.
+- The microphone remains a centered mono source; this change affects only speaker monitoring.
+- Keep the KRKs off or turned down while an open microphone is feeding Zoom to prevent feedback.
 
 If Loopback alone cannot safely provide this output behavior, use the least disruptive macOS-compatible method and document it.
 

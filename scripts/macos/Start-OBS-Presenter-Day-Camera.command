@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-DAY="${1:-lundi}"
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
+DAY="${1:-$("${SCRIPT_DIR}/Resolve-Presenter-Day.command" --day)}"
 
 case "$DAY" in
   lundi|mardi|mercredi|jeudi|vendredi) ;;
@@ -15,12 +15,10 @@ esac
 
 echo "Preparing OBS presenter for: ${DAY}"
 
-if ! pgrep -x OBS >/dev/null 2>&1; then
-  "${SCRIPT_DIR}/Set-OBS-Presenter-Day.command" "$DAY"
-  sleep 3
-fi
+"${SCRIPT_DIR}/Set-OBS-Presenter-Day.command" "$DAY"
+sleep 2
 
-"${SCRIPT_DIR}/Set-OBS-Scene-Mac.command" "Zoom Presenter"
+LC_OBS_SKIP_PRESENTER_REFRESH=1 "${SCRIPT_DIR}/Set-OBS-Scene-Mac.command" "Zoom Presenter"
 "${SCRIPT_DIR}/Start-OBS-Virtual-Camera.command"
 
 echo

@@ -46,6 +46,7 @@ if !validDays.contains(presenterDay) {
 
 let presenterPath = "\(presentersRoot)/\(presenterDay).png"
 let thirteenCriPath = "\(presentersRoot)/13 jours.png"
+let podcastLivePath = "\(presentersRoot)/presenter-vaincre.png"
 guard FileManager.default.fileExists(atPath: countdownPath) else {
     fatalError("Countdown asset not found: \(countdownPath)")
 }
@@ -54,6 +55,9 @@ guard FileManager.default.fileExists(atPath: presenterPath) else {
 }
 guard FileManager.default.fileExists(atPath: thirteenCriPath) else {
     fatalError("13cri presenter asset not found: \(thirteenCriPath)")
+}
+guard FileManager.default.fileExists(atPath: podcastLivePath) else {
+    fatalError("Podcast Live presenter asset not found: \(podcastLivePath)")
 }
 guard FileManager.default.fileExists(atPath: obsScenePath) else {
     fatalError("OBS Prayer Room scene not found: \(obsScenePath)")
@@ -145,13 +149,34 @@ func sceneSource(name: String, sourceUUID: String, itemName: String, itemSourceU
     return source
 }
 
-let countdownURL = URL(fileURLWithPath: countdownPath).absoluteString + "?minutes=30"
+func sceneSource(name: String, sourceUUID: String, items: [(String, String)]) -> [String: Any] {
+    let sceneItems = items.enumerated().map { index, item in
+        sceneItem(name: item.0, sourceUUID: item.1, id: index + 1)
+    }
+    var source = baseSource(name: name, sourceUUID: sourceUUID, id: "scene", settings: [
+        "id_counter": items.count,
+        "custom_size": false,
+        "items": sceneItems
+    ])
+    var hotkeys: [String: Any] = ["OBSBasic.SelectScene": []]
+    for index in 1...items.count {
+        hotkeys["libobs.show_scene_item.\(index)"] = []
+        hotkeys["libobs.hide_scene_item.\(index)"] = []
+    }
+    source["hotkeys"] = hotkeys
+    source["canvas_uuid"] = "6c69626f-6273-4c00-9d88-c5136d61696e"
+    return source
+}
+
+let countdownURL = URL(fileURLWithPath: countdownPath).absoluteString
 let countdownBrowserUUID = uuid("29ea7e58-8b3d-4694-a5c1-a3c80ddf0a10")
 let countdownSceneUUID = uuid("2e66dce2-4a5e-4d5d-a51d-f94e5c45d40a")
 let presenterImageUUID = uuid("2ea7c677-f4c1-4f0c-94e6-1c4463b6799f")
 let presenterSceneUUID = uuid("21566dc0-4ec6-4307-8780-d77ce678b8f1")
 let thirteenCriImageUUID = uuid("91f4c08e-41ed-4a7d-9d8e-31cc63adf13c")
 let thirteenCriSceneUUID = uuid("4fdf6573-5696-43e7-bf10-dc40b7777d7d")
+let podcastLiveImageUUID = uuid("b9088a13-259c-49c9-a7c0-2b0bf5b296c8")
+let podcastLiveSceneUUID = uuid("70e2595f-5abc-49e9-a9f3-a41dfd6bbec6")
 
 let countdownBrowser = baseSource(
     name: "Zoom Countdown Browser",
@@ -183,6 +208,18 @@ let thirteenCriImage = baseSource(
     settings: ["file": thirteenCriPath]
 )
 
+let podcastLiveImage = baseSource(
+    name: "Podcast Live Presenter",
+    sourceUUID: podcastLiveImageUUID,
+    id: "image_source",
+    settings: ["file": podcastLivePath]
+)
+
+let data = try Data(contentsOf: URL(fileURLWithPath: obsScenePath))
+guard var root = try JSONSerialization.jsonObject(with: data, options: [.mutableContainers]) as? [String: Any] else {
+    fatalError("Could not parse OBS scene JSON: \(obsScenePath)")
+}
+
 let countdownScene = sceneSource(
     name: "Zoom Countdown",
     sourceUUID: countdownSceneUUID,
@@ -204,13 +241,20 @@ let thirteenCriScene = sceneSource(
     itemSourceUUID: thirteenCriImageUUID
 )
 
-try backupIfExists(obsScenePath)
-let data = try Data(contentsOf: URL(fileURLWithPath: obsScenePath))
-guard var root = try JSONSerialization.jsonObject(with: data, options: [.mutableContainers]) as? [String: Any] else {
-    fatalError("Could not parse OBS scene JSON: \(obsScenePath)")
-}
+let podcastLiveScene = sceneSource(
+    name: "Podcast Live",
+    sourceUUID: podcastLiveSceneUUID,
+    items: [
+        ("Podcast Live Presenter", podcastLiveImageUUID)
+    ]
+)
 
+try backupIfExists(obsScenePath)
 var sources = root["sources"] as? [[String: Any]] ?? []
+sources.removeAll { source in
+    guard let name = source["name"] as? String else { return false }
+    return name == "Podcast Live Audio"
+}
 func upsertSource(_ source: [String: Any]) {
     guard let name = source["name"] as? String else { return }
     if let existing = sources.firstIndex(where: { $0["name"] as? String == name }) {
@@ -223,13 +267,15 @@ func upsertSource(_ source: [String: Any]) {
 upsertSource(countdownBrowser)
 upsertSource(presenterImage)
 upsertSource(thirteenCriImage)
+upsertSource(podcastLiveImage)
 upsertSource(countdownScene)
 upsertSource(presenterScene)
 upsertSource(thirteenCriScene)
+upsertSource(podcastLiveScene)
 root["sources"] = sources
 
 var sceneOrder = root["scene_order"] as? [[String: Any]] ?? []
-for sceneName in ["Prayer Room", "Zoom Countdown", "Zoom Presenter", "13cri"] {
+for sceneName in ["Prayer Room", "Zoom Countdown", "Zoom Presenter", "13cri", "Podcast Live"] {
     if !sceneOrder.contains(where: { $0["name"] as? String == sceneName }) {
         sceneOrder.append(["name": sceneName])
     }
@@ -249,6 +295,8 @@ print("Installed/updated OBS Zoom scenes.")
 print("Countdown: \(countdownURL)")
 print("Presenter: \(presenterPath)")
 print("13cri: \(thirteenCriPath)")
+print("Podcast Live: \(podcastLivePath)")
+print("Podcast Live audio: global LC Program Record")
 if let selectedScene {
     print("Selected scene: \(selectedScene)")
 }

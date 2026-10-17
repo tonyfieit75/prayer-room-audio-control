@@ -3,9 +3,9 @@ set -euo pipefail
 
 MODE="${1:-}"
 case "$MODE" in
-  headphones|krk) ;;
+  headphones|krk|krk-stereo) ;;
   *)
-    echo "Usage: Switch-Loopback-Monitor-Mac.command headphones|krk"
+    echo "Usage: Switch-Loopback-Monitor-Mac.command headphones|krk|krk-stereo"
     exit 1
     ;;
 esac
@@ -42,7 +42,7 @@ krk_mono_left_map = {
     ],
 }
 
-selected_map = stereo_map if mode == "headphones" else krk_mono_left_map
+selected_map = stereo_map if mode in ("headphones", "krk-stereo") else krk_mono_left_map
 stamp = int(time.time())
 
 def backup(path):
@@ -70,6 +70,8 @@ def rewire_ui_model():
         if item.get("name") != "LC Zoom Return":
             continue
 
+        item["enabled"] = True
+        item["volumeMuted"] = False
         submodels = item.get("patchSubModels", [])
         output = next((m for m in submodels if m.get("className") == "LBOutputGroup"), None)
         monitor = next((m for m in submodels if m.get("className") == "LBMonitor"), None)
@@ -100,7 +102,7 @@ def rewire_ui_model():
                 "uid": str(uuid.uuid4()).upper(),
             })
 
-        if mode == "headphones":
+        if mode in ("headphones", "krk-stereo"):
             wire(output_left, monitor_left)
             wire(output_right, monitor_right)
         else:
@@ -144,6 +146,10 @@ killall cfprefsd >/dev/null 2>&1 || true
 
 if [ "$MODE" = "headphones" ]; then
   echo "Monitoring: Shure SRH440A headphones / Scarlett stereo outputs 1-2."
+elif [ "$MODE" = "krk-stereo" ]; then
+  echo "Monitoring: KRK stereo pair on Scarlett Solo Line Outputs 1-2."
+  echo "Left KRK: Output 1 / Left. Right KRK: Output 2 / Right."
+  echo "Keep both KRK levels matched and avoid open-mic speaker feedback."
 else
   echo "Monitoring: KRK mono on Scarlett Solo Line Output 1 / Left."
   echo "Keep KRK volume low and avoid using it with a live open microphone."

@@ -12,7 +12,7 @@ if [ -f "$MONITOR_MODE_FILE" ]; then
   MONITOR_MODE="$(tr -d '[:space:]' < "$MONITOR_MODE_FILE" 2>/dev/null || echo headphones)"
 fi
 case "$MONITOR_MODE" in
-  headphones|krk) ;;
+  headphones|krk|krk-stereo) ;;
   *) MONITOR_MODE="headphones" ;;
 esac
 
@@ -40,14 +40,13 @@ if [ -f "$PID_FILE" ]; then
   sleep 1
 fi
 
-DEVICE_LIST="$("$FFMPEG" -hide_banner -f lavfi -i anullsrc=r=48000:cl=stereo -t 0.1 -f audiotoolbox -list_devices true - 2>&1 >/dev/null || true)"
+DEVICE_LIST="$("$FFMPEG" -hide_banner -f lavfi -i anullsrc=r=48000:cl=stereo -t 0.1 -f audiotoolbox -list_devices true - 2>&1 || true)"
 
 find_device_index() {
   printf '%s\n' "$DEVICE_LIST" | sed -n "s/.*\\[\\([0-9][0-9]*\\)\\][[:space:]]*$1,.*/\\1/p" | tail -1
 }
 
 SERVICE_INDEX="$(find_device_index "LC Service Send")"
-PROGRAM_INDEX="$(find_device_index "LC Program Record")"
 MONITOR_INDEX="$(find_device_index "Scarlett Solo 4th Gen")"
 
 if [ -z "$SERVICE_INDEX" ]; then
@@ -55,12 +54,6 @@ if [ -z "$SERVICE_INDEX" ]; then
   echo "$DEVICE_LIST"
   exit 1
 fi
-if [ -z "$PROGRAM_INDEX" ]; then
-  echo "Could not find LC Program Record as a CoreAudio output device."
-  echo "$DEVICE_LIST"
-  exit 1
-fi
-
 VOLUME_FACTOR="$(awk "BEGIN { printf \"%.3f\", ${VOLUME} / 100 }")"
 PROGRAM_FILTER="volume=${VOLUME_FACTOR}"
 MONITOR_FILTER="${PROGRAM_FILTER}"
@@ -101,7 +94,6 @@ cleanup() {
 trap cleanup EXIT INT TERM
 
 start_player "service-send" "$SERVICE_INDEX" "$PROGRAM_FILTER"
-start_player "program-record" "$PROGRAM_INDEX" "$PROGRAM_FILTER"
 
 if [ -n "$MONITOR_INDEX" ]; then
   start_player "scarlett-monitor" "$MONITOR_INDEX" "$MONITOR_FILTER"
@@ -114,7 +106,7 @@ echo "$MUSIC_FILE"
 echo "Requested music level: ${VOLUME}%"
 echo "Monitor mode: ${MONITOR_MODE}"
 echo "LC Service Send output index: ${SERVICE_INDEX}"
-echo "LC Program Record output index: ${PROGRAM_INDEX}"
+echo "LC Program Record receives music through LC Service Send routing."
 if [ -n "$MONITOR_INDEX" ]; then
   echo "Scarlett Solo monitor output index: ${MONITOR_INDEX}"
 else

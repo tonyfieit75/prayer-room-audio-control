@@ -86,8 +86,17 @@
       text-align: center;
     }
 
+    .logo {
+      width: 13vh;
+      height: 13vh;
+      margin-bottom: 1.4vh;
+      border-radius: 2.4vh;
+      object-fit: contain;
+      filter: drop-shadow(0 0 18px rgba(255, 31, 53, 0.45));
+    }
+
     .brand {
-      margin-bottom: 3.6vh;
+      margin-bottom: 2.8vh;
       font-size: 3.1vh;
       font-weight: 700;
       letter-spacing: 0;
@@ -130,6 +139,24 @@
       font-weight: 600;
       color: rgba(255, 255, 255, 0.88);
     }
+
+    .timer.ready {
+      color: #ffd166;
+      text-shadow: 0 0 25px rgba(255, 209, 102, 0.75), 0 5px 18px rgba(0, 0, 0, 0.72);
+    }
+
+    .sub.ready {
+      max-width: 70vw;
+      padding: 1.8vh 3vw;
+      border: 3px solid #ffd166;
+      border-radius: 1.5vh;
+      background: linear-gradient(135deg, rgba(183, 28, 28, 0.96), rgba(239, 83, 80, 0.94));
+      color: #ffffff;
+      font-size: 3.2vh;
+      font-weight: 900;
+      line-height: 1.35;
+      box-shadow: 0 0 34px rgba(255, 209, 102, 0.42), 0 10px 28px rgba(0, 0, 0, 0.48);
+    }
   </style>
 </head>
 <body>
@@ -139,25 +166,77 @@
   <div class="line b"></div>
   <div class="line c"></div>
   <main>
+    <img class="logo" src="le-cri-du-soir-logo.png" alt="Le Cri Du Soir">
     <div class="brand">Le Cri Du Soir</div>
     <h1>Starting</h1>
     <div class="soon">Soon</div>
     <div id="timer" class="timer">00:00</div>
-    <div class="sub">Le service commencera bientot</div>
+    <div id="status" class="sub">Le service commencera bientot</div>
   </main>
   <script>
-    const params = new URLSearchParams(window.location.search);
-    const minutes = Number(params.get("minutes") || "10");
-    const start = Date.now();
-    const end = start + Math.max(1, minutes) * 60 * 1000;
+    const SERVICE_TIME_ZONE = "America/Chicago";
+    const SERVICE_HOUR = 20;
     const timer = document.getElementById("timer");
+    const status = document.getElementById("status");
+
+    function zonedParts(date) {
+      const parts = new Intl.DateTimeFormat("en-US", {
+        timeZone: SERVICE_TIME_ZONE,
+        year: "numeric",
+        month: "2-digit",
+        day: "2-digit",
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit",
+        hourCycle: "h23"
+      }).formatToParts(date);
+      return Object.fromEntries(parts.filter(part => part.type !== "literal").map(part => [part.type, Number(part.value)]));
+    }
+
+    function addLocalDays(parts, days) {
+      const date = new Date(Date.UTC(parts.year, parts.month - 1, parts.day + days));
+      return { year: date.getUTCFullYear(), month: date.getUTCMonth() + 1, day: date.getUTCDate() };
+    }
+
+    function localTimeToEpoch(parts) {
+      const desiredAsUtc = Date.UTC(parts.year, parts.month - 1, parts.day, parts.hour, parts.minute, parts.second);
+      let estimate = desiredAsUtc;
+      // Two passes correctly resolve the Central Time UTC offset, including DST changes.
+      for (let pass = 0; pass < 2; pass += 1) {
+        const actual = zonedParts(new Date(estimate));
+        const actualAsUtc = Date.UTC(actual.year, actual.month - 1, actual.day, actual.hour, actual.minute, actual.second);
+        estimate += desiredAsUtc - actualAsUtc;
+      }
+      return estimate;
+    }
+
+    const launchedAt = new Date();
+    const localNow = zonedParts(launchedAt);
+    const atServiceMinute = localNow.hour === SERVICE_HOUR && localNow.minute === 0;
+    const afterServiceTime = localNow.hour > SERVICE_HOUR;
+    const targetDay = addLocalDays(localNow, afterServiceTime ? 1 : 0);
+    const end = localTimeToEpoch({ ...targetDay, hour: SERVICE_HOUR, minute: 0, second: 0 });
+    let serviceReady = atServiceMinute;
 
     function tick() {
+      if (serviceReady || Date.now() >= end) {
+        serviceReady = true;
+        timer.textContent = "00:00";
+        timer.classList.add("ready");
+        status.classList.add("ready");
+        status.innerHTML = "Dirigeante, veuillez commencer le service maintenant.<br>Leader, please start the service now.";
+        return;
+      }
+
       const remaining = Math.max(0, end - Date.now());
       const totalSeconds = Math.ceil(remaining / 1000);
-      const mm = String(Math.floor(totalSeconds / 60)).padStart(2, "0");
+      const totalMinutes = Math.floor(totalSeconds / 60);
+      const hours = Math.floor(totalMinutes / 60);
+      const mm = String(totalMinutes % 60).padStart(2, "0");
       const ss = String(totalSeconds % 60).padStart(2, "0");
-      timer.textContent = `${mm}:${ss}`;
+      timer.textContent = hours > 0
+        ? `${String(hours).padStart(2, "0")}:${mm}:${ss}`
+        : `${mm}:${ss}`;
     }
 
     tick();

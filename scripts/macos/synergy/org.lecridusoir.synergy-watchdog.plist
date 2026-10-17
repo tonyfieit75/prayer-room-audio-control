@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>org.lecridusoir.synergy-watchdog</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/Users/tonyfieit/Library/Application Support/Le Cri Du Soir/Synergy Runtime/Watch-Synergy.command</string>
+  </array>
+  <key>RunAtLoad</key>
+  <true/>
+  <key>StartInterval</key>
+  <integer>60</integer>
+  <key>StandardOutPath</key>
+  <string>/tmp/lc-synergy-watchdog.log</string>
+  <key>StandardErrorPath</key>
+  <string>/tmp/lc-synergy-watchdog-error.log</string>
+</dict>
+</plist>

@@ -171,14 +171,23 @@ def find_folder_uuid(actions, button_title, page_name):
 current_actions = keypad_actions(current_page)
 zoom_folder_uuid = find_folder_uuid(current_actions, "Zoom\n\n\n\nTest", "Zoom Test")
 play_room_folder_uuid = find_folder_uuid(current_actions, "Play\n\n\n\nRoom 1", "Play Room 1")
+music_folder_uuid = find_folder_uuid(current_actions, "Music", "Music")
+live_radio_folder_uuid = find_folder_uuid(current_actions, "Live\n\n\n\nRadio", "Live Radio")
+synergy_folder_uuid = find_folder_uuid(current_actions, "Synergy", "Synergy")
 zoom_folder_dir = profiles_dir / zoom_folder_uuid
 play_room_folder_dir = profiles_dir / play_room_folder_uuid
+music_folder_dir = profiles_dir / music_folder_uuid
+live_radio_folder_dir = profiles_dir / live_radio_folder_uuid
+synergy_folder_dir = profiles_dir / synergy_folder_uuid
 zoom_folder_dir.mkdir(parents=True, exist_ok=True)
 play_room_folder_dir.mkdir(parents=True, exist_ok=True)
+music_folder_dir.mkdir(parents=True, exist_ok=True)
+live_radio_folder_dir.mkdir(parents=True, exist_ok=True)
+synergy_folder_dir.mkdir(parents=True, exist_ok=True)
 
 for key, action in list(current_actions.items()):
     title = (action.get("States") or [{}])[0].get("Title", "")
-    if normalized_title(title) in ("zoomtest", "playroom1"):
+    if normalized_title(title) in ("zoomtest", "playroom1", "music", "liveradio"):
         del current_actions[key]
 
 preferred_positions = [f"{x},{y}" for y in range(3) for x in range(5)]
@@ -191,6 +200,16 @@ play_room_position = next((pos for pos in preferred_positions if pos not in curr
 if play_room_position is None:
     raise SystemExit("The current Stream Deck page has no empty key for Play Room 1.")
 current_actions[play_room_position] = openchild_action(play_room_folder_uuid, "Play\n\n\n\nRoom 1")
+
+music_position = next((pos for pos in preferred_positions if pos not in current_actions), None)
+if music_position is None:
+    raise SystemExit("The current Stream Deck page has no empty key for Music.")
+current_actions[music_position] = openchild_action(music_folder_uuid, "Music")
+
+live_radio_position = next((pos for pos in preferred_positions if pos not in current_actions), None)
+if live_radio_position is None:
+    raise SystemExit("The current Stream Deck page has no empty key for Live Radio.")
+current_actions[live_radio_position] = openchild_action(live_radio_folder_uuid, "Live\n\n\n\nRadio")
 
 zoom_actions = {
     "0,0": back_action(),
@@ -218,20 +237,73 @@ zoom_page = {
 
 play_room_actions = {
     "0,0": back_action(),
+    "0,1": openchild_action(synergy_folder_uuid, "Synergy"),
+    "0,2": open_action("KRK\nStereo", "ZoomTest-Monitor-KRK-Stereo.command", "#c77dff"),
     "1,0": open_action("Music\nOn", "ZoomTest-Music-On.command", "#32d26f"),
     "2,0": open_action("Music\nLow", "ZoomTest-Music-Low.command", "#80ed99"),
     "3,0": open_action("Music\nHigh", "ZoomTest-Music-High.command", "#ffd166"),
     "4,0": open_action("Music\nOff", "ZoomTest-Music-Off.command", "#ef476f"),
     "1,1": open_action("Phones", "ZoomTest-Monitor-Headphones.command", "#8ecae6"),
     "2,1": open_action("KRK\nMono", "ZoomTest-Monitor-KRK.command", "#ffd166"),
-    "3,1": open_action("Worship", "ZoomTest-Worship.command", "#c77dff"),
+    "3,1": open_action("Close\nZoom", "Close-Zoom-After-Service.command", "#ef476f"),
     "4,1": open_action("13cri", "ZoomTest-13Cri.command", "#2d8cff"),
+    "1,2": open_action("Cut\nClean", "Prepare-Meditation-Recording.command", "#80ed99"),
+    "2,2": open_action("Full\nClean", "Clean-Full-Service-Recording.command", "#8ecae6"),
+    "3,2": open_action("Mic\nMute", "ZoomTest-Mic-Mute.command", "#ef476f"),
+    "4,2": open_action("Mic\nLive", "ZoomTest-Mic-Live.command", "#80ed99"),
 }
 
 play_room_page = {
     "Controllers": [{"Actions": play_room_actions, "Type": "Keypad"}],
     "Icon": "",
     "Name": "Play Room 1",
+}
+
+synergy_actions = {
+    "0,0": back_action(),
+    "1,0": open_action("Open\nSynergy", "synergy/Open-Synergy.command", "#8ecae6"),
+    "2,0": open_action("Restart\nService", "synergy/Restart-Synergy.command", "#32d26f"),
+    "3,0": open_action("Stop\nService", "synergy/Stop-Synergy.command", "#ef476f"),
+}
+
+synergy_page = {
+    "Controllers": [{"Actions": synergy_actions, "Type": "Keypad"}],
+    "Icon": "",
+    "Name": "Synergy",
+}
+
+music_actions = {
+    "0,0": back_action(),
+    "1,0": open_action("April\nCantik", "ZoomTest-April-Cantik.command", "#32d26f"),
+    "2,0": open_action("Worship", "ZoomTest-Worship.command", "#c77dff"),
+    "3,0": open_action("Music\nLow", "ZoomTest-Music-Low.command", "#80ed99"),
+    "4,0": open_action("Music\nHigh", "ZoomTest-Music-High.command", "#ffd166"),
+    "1,1": open_action("Music\nOn", "ZoomTest-Music-On.command", "#32d26f"),
+    "2,1": open_action("Music\nOff", "ZoomTest-Music-Off.command", "#ef476f"),
+    "3,1": open_action("Chrome\nRec", "ZoomTest-Chrome-Record.command", "#8ecae6"),
+    "4,1": open_action("Brahy", "ZoomTest-Brahy.command", "#f4a261"),
+}
+
+music_page = {
+    "Controllers": [{"Actions": music_actions, "Type": "Keypad"}],
+    "Icon": "",
+    "Name": "Music",
+}
+
+live_radio_actions = {
+    "0,0": back_action(),
+    "1,0": open_action("Pastor\nMartelly", "LiveRadio-Pastor-Martelly.command", "#32d26f"),
+    "2,0": open_action("Stop\nAudio", "LiveRadio-Pastor-Martelly-Stop.command", "#ef476f"),
+    "3,0": open_action("Audio\nLow", "LiveRadio-Pastor-Martelly-Low.command", "#80ed99"),
+    "4,0": open_action("Audio\nMed", "LiveRadio-Pastor-Martelly-Medium.command", "#ffd166"),
+    "1,1": open_action("Audio\nHigh", "LiveRadio-Pastor-Martelly-High.command", "#f4a261"),
+    "2,1": open_action("Podcast\nLive", "ZoomTest-PodcastLive.command", "#2d8cff"),
+}
+
+live_radio_page = {
+    "Controllers": [{"Actions": live_radio_actions, "Type": "Keypad"}],
+    "Icon": "",
+    "Name": "Live Radio",
 }
 
 with current_manifest.open("w", encoding="utf-8") as f:
@@ -243,11 +315,24 @@ with (zoom_folder_dir / "manifest.json").open("w", encoding="utf-8") as f:
 with (play_room_folder_dir / "manifest.json").open("w", encoding="utf-8") as f:
     json.dump(play_room_page, f, separators=(",", ":"))
 
+with (synergy_folder_dir / "manifest.json").open("w", encoding="utf-8") as f:
+    json.dump(synergy_page, f, separators=(",", ":"))
+
+with (music_folder_dir / "manifest.json").open("w", encoding="utf-8") as f:
+    json.dump(music_page, f, separators=(",", ":"))
+
+with (live_radio_folder_dir / "manifest.json").open("w", encoding="utf-8") as f:
+    json.dump(live_radio_page, f, separators=(",", ":"))
+
 print(f"Backed up Stream Deck profile to: {backup_root}")
 print(f"Installed Zoom Test folder at position {folder_position}.")
 print(f"Zoom Test folder UUID: {zoom_folder_uuid}")
 print(f"Installed Play Room 1 folder at position {play_room_position}.")
 print(f"Play Room 1 folder UUID: {play_room_folder_uuid}")
+print(f"Installed Music folder at position {music_position}.")
+print(f"Music folder UUID: {music_folder_uuid}")
+print(f"Installed Live Radio folder at position {live_radio_position}.")
+print(f"Live Radio folder UUID: {live_radio_folder_uuid}")
 print(f"Generated launcher apps in: {launcher_root}")
 PY
 

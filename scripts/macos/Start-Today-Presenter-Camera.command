@@ -2,18 +2,7 @@
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
-DAY_NUMBER="$(date +%u)"
+DAY="$("${SCRIPT_DIR}/Resolve-Presenter-Day.command" --day)"
 
-case "$DAY_NUMBER" in
-  1) DAY="lundi" ;;
-  2) DAY="mardi" ;;
-  3) DAY="mercredi" ;;
-  4) DAY="jeudi" ;;
-  5) DAY="vendredi" ;;
-  *)
-    DAY="lundi"
-    echo "Today is not a Monday-Friday service day. Defaulting presenter to lundi."
-    ;;
-esac
-
+"${SCRIPT_DIR}/Resolve-Presenter-Day.command"
 exec "${SCRIPT_DIR}/Start-OBS-Presenter-Day-Camera.command" "$DAY"

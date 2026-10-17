@@ -4,8 +4,14 @@ set -euo pipefail
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 SCENE_NAME="${1:-}"
 if [ -z "${SCENE_NAME}" ]; then
-  echo "Usage: Set-OBS-Scene-Mac.command \"Zoom Countdown|Zoom Presenter|13cri|Prayer Room\""
+  echo "Usage: Set-OBS-Scene-Mac.command \"Zoom Countdown|Zoom Presenter|13cri|Podcast Live|Prayer Room\""
   exit 1
+fi
+
+if [ "$SCENE_NAME" = "Zoom Presenter" ] && [ "${LC_OBS_SKIP_PRESENTER_REFRESH:-0}" != "1" ]; then
+  DAY="$("${SCRIPT_DIR}/Resolve-Presenter-Day.command" --day)"
+  "${SCRIPT_DIR}/Resolve-Presenter-Day.command"
+  "${SCRIPT_DIR}/Set-OBS-Presenter-Day.command" "$DAY"
 fi
 
 if [ -x "${SCRIPT_DIR}/Configure-OBS-WebSocket-Mac.command" ]; then

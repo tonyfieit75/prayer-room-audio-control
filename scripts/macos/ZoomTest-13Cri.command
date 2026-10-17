@@ -4,19 +4,7 @@ set -euo pipefail
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 REPO_ROOT="$(cd "${SCRIPT_DIR}/../.." && pwd)"
 PRESENTER_PATH="${HOME}/Documents/Presenter/13 jours.png"
-DAY_NUMBER="$(date +%u)"
-
-case "$DAY_NUMBER" in
-  1) DAY="lundi" ;;
-  2) DAY="mardi" ;;
-  3) DAY="mercredi" ;;
-  4) DAY="jeudi" ;;
-  5) DAY="vendredi" ;;
-  *)
-    DAY="lundi"
-    echo "Today is not Monday-Friday. Defaulting daily presenter to lundi while opening 13cri."
-    ;;
-esac
+DAY="$("${SCRIPT_DIR}/Resolve-Presenter-Day.command" --day)"
 
 if [ ! -f "$PRESENTER_PATH" ]; then
   echo "13cri presenter image not found:"

@@ -1,6 +1,9 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
+SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
+DAY="$("${SCRIPT_DIR}/Resolve-Presenter-Day.command" --day)"
+
 if pgrep -x OBS >/dev/null 2>&1; then
   open -a OBS >/dev/null 2>&1 || true
   sleep 3
@@ -8,6 +11,9 @@ else
   open -a OBS --args --startvirtualcam >/dev/null 2>&1 || open -a OBS >/dev/null 2>&1 || true
   sleep 6
 fi
+
+"${SCRIPT_DIR}/Resolve-Presenter-Day.command"
+"${SCRIPT_DIR}/Set-OBS-Presenter-Day.command" "$DAY"
 
 osascript <<'APPLESCRIPT'
 tell application "OBS" to activate

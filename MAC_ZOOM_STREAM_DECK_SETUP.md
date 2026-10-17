@@ -165,9 +165,13 @@ OBS scene buttons reapply local OBS WebSocket settings and restart OBS once if t
 
 `Countdown`
 
+- Stop any earlier Spots, Zoom music, worship music, or VLC background playback before starting the new session.
+- Open the recurring Le Cri Du Soir meeting directly in the native Zoom app, bypassing the browser handoff (the signed-in meeting owner becomes host).
+- If Zoom still displays its video preview, activate only the Zoom Meeting window and invoke its default Join action automatically.
+- Start `Spot Today` using the current weekday's announcement over worship music.
 - Switch OBS live to the `Zoom Countdown` scene.
-- Start or restart the 30-minute countdown.
-- Start or restart quiet background music directly into `LC Service Send`, `LC Program Record`, and Scarlett Solo monitoring.
+- Start or refresh the countdown to the next 8:00 PM Central Time service.
+- At 8:00 PM Central, stop Spot Today and its worship background before displaying the bilingual instruction to start the service.
 
 `Presenter`
 
