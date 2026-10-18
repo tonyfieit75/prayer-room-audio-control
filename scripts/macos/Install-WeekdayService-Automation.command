@@ -24,7 +24,7 @@ cat > "$LAUNCH_AGENT" <<PLIST
   <key>ProgramArguments</key>
   <array>
     <string>/bin/bash</string>
-    <string>${RUNTIME_DIR}/ZoomTest-Countdown.command</string>
+    <string>${RUNTIME_DIR}/Run-WeekdayService-Automation.command</string>
   </array>
   <key>StartCalendarInterval</key>
   <array>
