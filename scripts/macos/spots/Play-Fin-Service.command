@@ -82,7 +82,7 @@ printf '%s\n' "$$" > "$CONTROLLER_PID_FILE"
   >"${STATE_DIR}/fin-background-service.log" 2>&1 &
 BACKGROUND_PIDS+=("$!")
 
-if [ "$MONITOR_MODE" != "off" ] && [ -n "$MONITOR_INDEX" ]; then
+if [ "$MONITOR_MODE" != "off" ] && [ "$MONITOR_MODE" != "krk-stereo" ] && [ -n "$MONITOR_INDEX" ]; then
   BACKGROUND_MONITOR_FILTER="volume=${BACKGROUND_FACTOR}"
   if [ "$MONITOR_MODE" = "krk" ]; then
     BACKGROUND_MONITOR_FILTER="volume=${BACKGROUND_FACTOR},pan=stereo|c0=0.5*c0+0.5*c1|c1=0*c1"
@@ -103,7 +103,7 @@ sleep "$STARTUP_DELAY"
   >"${STATE_DIR}/fin-service-service.log" 2>&1 &
 FINAL_PIDS+=("$!")
 
-if [ "$MONITOR_MODE" != "off" ] && [ -n "$MONITOR_INDEX" ]; then
+if [ "$MONITOR_MODE" != "off" ] && [ "$MONITOR_MODE" != "krk-stereo" ] && [ -n "$MONITOR_INDEX" ]; then
   MONITOR_FILTER="volume=${VOLUME_FACTOR}"
   if [ "$MONITOR_MODE" = "krk" ]; then
     MONITOR_FILTER="volume=${VOLUME_FACTOR},pan=stereo|c0=0.5*c0+0.5*c1|c1=0*c1"
