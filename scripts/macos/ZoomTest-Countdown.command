@@ -13,6 +13,10 @@ if [ -z "$ZOOM_MEETING_URL" ]; then
   exit 7
 fi
 
+# Loopback can discard a monitor assignment after an app or Mac restart. Repair
+# it before launching any audio so recovery can never interrupt the live service.
+"${SCRIPT_DIR}/Ensure-Loopback-KRK-Stereo.command"
+
 # Clear any earlier music or Spots session before the 7:00 PM program starts.
 if [ -x "${SPOTS_RUNTIME}/Stop-Spots.command" ]; then
   "${SPOTS_RUNTIME}/Stop-Spots.command" >/dev/null 2>&1 || true
