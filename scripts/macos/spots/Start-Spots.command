@@ -172,7 +172,7 @@ printf '%s\n' "$$" > "$CONTROLLER_PID_FILE"
 
 start_output "background-service" "$BACKGROUND_FILE" "$SERVICE_INDEX" "volume=${BACKGROUND_FACTOR}" loop
 BACKGROUND_PIDS+=("$STARTED_PID")
-if [ "$MONITOR_MODE" != "off" ] && [ "$MONITOR_MODE" != "krk-stereo" ] && [ -n "$MONITOR_INDEX" ]; then
+if [ "$MONITOR_MODE" != "off" ] && [ -n "$MONITOR_INDEX" ]; then
   MONITOR_FILTER="volume=${BACKGROUND_FACTOR}"
   if [ "$MONITOR_MODE" = "krk" ]; then
     MONITOR_FILTER="volume=${BACKGROUND_FACTOR},pan=stereo|c0=0.5*c0+0.5*c1|c1=0*c1"
@@ -189,7 +189,7 @@ while :; do
   SPOT_PIDS=()
   start_output "spot-service" "$SPOT_FILE" "$SERVICE_INDEX" "volume=${SPOT_FACTOR}" "$SPOT_DURATION"
   SPOT_PIDS+=("$STARTED_PID")
-  if [ "$MONITOR_MODE" != "off" ] && [ "$MONITOR_MODE" != "krk-stereo" ] && [ -n "$MONITOR_INDEX" ]; then
+  if [ "$MONITOR_MODE" != "off" ] && [ -n "$MONITOR_INDEX" ]; then
     SPOT_MONITOR_FILTER="volume=${SPOT_FACTOR}"
     if [ "$MONITOR_MODE" = "krk" ]; then
       SPOT_MONITOR_FILTER="volume=${SPOT_FACTOR},pan=stereo|c0=0.5*c0+0.5*c1|c1=0*c1"

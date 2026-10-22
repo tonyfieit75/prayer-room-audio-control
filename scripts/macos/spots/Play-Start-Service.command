@@ -67,7 +67,7 @@ trap cleanup EXIT INT TERM
   >"${STATE_DIR}/start-service-service.log" 2>&1 &
 PLAYER_PIDS+=("$!")
 
-if [ "$MONITOR_MODE" != "off" ] && [ "$MONITOR_MODE" != "krk-stereo" ] && [ -n "$MONITOR_INDEX" ]; then
+if [ "$MONITOR_MODE" != "off" ] && [ -n "$MONITOR_INDEX" ]; then
   MONITOR_FILTER="volume=${VOLUME_FACTOR}"
   if [ "$MONITOR_MODE" = "krk" ]; then
     MONITOR_FILTER="volume=${VOLUME_FACTOR},pan=stereo|c0=0.5*c0+0.5*c1|c1=0*c1"

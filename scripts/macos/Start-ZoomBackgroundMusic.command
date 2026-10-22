@@ -95,7 +95,7 @@ trap cleanup EXIT INT TERM
 
 start_player "service-send" "$SERVICE_INDEX" "$PROGRAM_FILTER"
 
-if [ "$MONITOR_MODE" != "krk-stereo" ] && [ -n "$MONITOR_INDEX" ]; then
+if [ -n "$MONITOR_INDEX" ]; then
   start_player "scarlett-monitor" "$MONITOR_INDEX" "$MONITOR_FILTER"
 fi
 
@@ -107,9 +107,7 @@ echo "Requested music level: ${VOLUME}%"
 echo "Monitor mode: ${MONITOR_MODE}"
 echo "LC Service Send output index: ${SERVICE_INDEX}"
 echo "LC Program Record receives music through LC Service Send routing."
-if [ "$MONITOR_MODE" = "krk-stereo" ]; then
-  echo "Local KRK stereo monitoring is provided by Loopback from LC Service Send."
-elif [ -n "$MONITOR_INDEX" ]; then
+if [ -n "$MONITOR_INDEX" ]; then
   echo "Scarlett Solo monitor output index: ${MONITOR_INDEX}"
 else
   echo "Scarlett Solo monitor output not found; Zoom/OBS music still started."

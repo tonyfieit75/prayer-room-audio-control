@@ -16,7 +16,6 @@ mkdir -p "$STATE_DIR"
 
 python3 - "$MODE" "$STATE_FILE" <<'PY'
 import plistlib
-import copy
 import sys
 import time
 import uuid
@@ -67,15 +66,8 @@ def rewire_ui_model():
     root = plistlib.loads(devices_path.read_bytes())
     items = root.get("modelItems", [])
 
-    monitor_template = None
     for item in items:
-        if item.get("name") == "LC Zoom Return":
-            monitor_template = next((m for m in item.get("patchSubModels", []) if m.get("className") == "LBMonitor"), None)
-            break
-
-    for item in items:
-        item_name = item.get("name")
-        if item_name not in ("LC Zoom Return", "LC Service Send"):
+        if item.get("name") != "LC Zoom Return":
             continue
 
         item["enabled"] = True
@@ -83,12 +75,6 @@ def rewire_ui_model():
         submodels = item.get("patchSubModels", [])
         output = next((m for m in submodels if m.get("className") == "LBOutputGroup"), None)
         monitor = next((m for m in submodels if m.get("className") == "LBMonitor"), None)
-        if item_name == "LC Service Send" and mode == "krk-stereo" and monitor is None and monitor_template is not None:
-            monitor = copy.deepcopy(monitor_template)
-            monitor["uid"] = str(uuid.uuid4()).upper()
-            for channel in monitor.get("channels", []):
-                channel["uid"] = str(uuid.uuid4()).upper()
-            submodels.append(monitor)
         if not output or not monitor:
             continue
 
@@ -116,11 +102,6 @@ def rewire_ui_model():
                 "uid": str(uuid.uuid4()).upper(),
             })
 
-        if item_name == "LC Service Send" and mode != "krk-stereo":
-            monitor["enabled"] = False
-            continue
-
-        monitor["enabled"] = True
         if mode in ("headphones", "krk-stereo"):
             wire(output_left, monitor_left)
             wire(output_right, monitor_right)
@@ -138,23 +119,12 @@ prefs_backup = backup(prefs_path)
 root = plistlib.loads(prefs_path.read_bytes())
 found = False
 
-zoom_return = next((device for device in root.get("virtual-devices", {}).values() if device.get("name") == "LC Zoom Return"), None)
-zoom_player = copy.deepcopy((zoom_return or {}).get("players", [None])[0]) if (zoom_return or {}).get("players") else None
-
 for device in root.get("virtual-devices", {}).values():
-    name = device.get("name")
-    if name not in ("LC Zoom Return", "LC Service Send"):
+    if device.get("name") != "LC Zoom Return":
         continue
-    if name == "LC Service Send":
-        if mode == "krk-stereo" and not device.get("players") and zoom_player:
-            zoom_player["uid"] = str(uuid.uuid4()).upper()
-            device["players"] = [zoom_player]
-        elif mode != "krk-stereo":
-            device.pop("players", None)
     for player in device.get("players", []):
         player["map"] = selected_map
-    if name == "LC Zoom Return":
-        found = True
+    found = True
 
 if not found:
     raise SystemExit("Could not find Loopback device: LC Zoom Return")
