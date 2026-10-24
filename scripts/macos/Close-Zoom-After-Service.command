@@ -21,8 +21,13 @@ fi
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 ZOOM_AX_HELPER="$SCRIPT_DIR/ZoomAccessibilityAction"
 if [[ ! -x "$ZOOM_AX_HELPER" ]]; then
-  echo "ERROR: Missing Zoom accessibility helper: $ZOOM_AX_HELPER"
-  exit 7
+  RUNTIME_HELPER="$HOME/Library/Application Support/Le Cri Du Soir/Weekday Service Runtime/ZoomAccessibilityAction"
+  if [[ -x "$RUNTIME_HELPER" ]]; then
+    ZOOM_AX_HELPER="$RUNTIME_HELPER"
+  else
+    echo "ERROR: Missing Zoom accessibility helper in both script and runtime folders."
+    exit 7
+  fi
 fi
 
 # Make the toolbar visible only when it is currently hidden. Command-Q can
