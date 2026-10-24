@@ -6,64 +6,63 @@ exec >>"$LOG_FILE" 2>&1
 
 echo "$(date '+%Y-%m-%d %H:%M:%S') Close Zoom requested."
 
+LOCK_DIR="/tmp/le-cri-close-zoom.lock"
+if ! mkdir "$LOCK_DIR" 2>/dev/null; then
+  echo "Another Close Zoom request is already running; ignoring this press."
+  exit 0
+fi
+trap 'rmdir "$LOCK_DIR" 2>/dev/null || true' EXIT
+
 if ! pgrep -x zoom.us >/dev/null 2>&1; then
   echo "Zoom is already closed."
   exit 0
 fi
 
-# Open Zoom's leave/end dialog. Command-Q can leave the cloud meeting running.
-osascript <<'APPLESCRIPT'
+SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
+ZOOM_AX_HELPER="$SCRIPT_DIR/ZoomAccessibilityAction"
+if [[ ! -x "$ZOOM_AX_HELPER" ]]; then
+  echo "ERROR: Missing Zoom accessibility helper: $ZOOM_AX_HELPER"
+  exit 7
+fi
+
+# Make the toolbar visible only when it is currently hidden. Command-Q can
+# leave the cloud meeting running, and Command-W only closes the current window
+# in recent Zoom releases.
+if ! "$ZOOM_AX_HELPER" find leave >/dev/null 2>&1; then
+  osascript <<'APPLESCRIPT'
 tell application "zoom.us" to activate
-delay 0.5
+delay 0.25
 tell application "System Events"
   tell process "zoom.us"
     set frontmost to true
-    keystroke "w" using command down
+    keystroke "\\" using control down
   end tell
 end tell
 APPLESCRIPT
+fi
 
-# Search all nested Zoom controls. Only the exact host action is accepted;
-# "Leave Meeting" and "Quit Zoom" are deliberately never clicked.
+# Open the host's end/leave confirmation using Zoom's stable accessibility ID.
+opened_end_dialog=0
+for _ in {1..20}; do
+  if "$ZOOM_AX_HELPER" press leave >/dev/null 2>&1; then
+    opened_end_dialog=1
+    break
+  fi
+  sleep 0.5
+done
+
+if [[ "$opened_end_dialog" -ne 1 ]]; then
+  echo "ERROR: Zoom's host End control was not found."
+  echo "Zoom was left open so the meeting is not silently abandoned."
+  exit 8
+fi
+
+# Select only Zoom's exact End Meeting for All identifier. Never select the
+# adjacent Leave Meeting control (zm.meeting.leavemeeting.leaveMeetingButton).
 ended_for_all=0
 for _ in {1..20}; do
-  clicked_button="$({ osascript <<'APPLESCRIPT'
-on buttonLabel(itemRef)
-  repeat with attributeName in {"AXTitle", "AXDescription", "AXValue"}
-    try
-      set labelValue to value of attribute attributeName of itemRef
-      if labelValue is not missing value then return labelValue as text
-    end try
-  end repeat
-  return ""
-end buttonLabel
-
-tell application "System Events"
-  tell process "zoom.us"
-    set frontmost to true
-    repeat with zoomWindow in windows
-      try
-        repeat with itemRef in entire contents of zoomWindow
-          try
-            if role of itemRef is "AXButton" then
-              set labelText to my buttonLabel(itemRef)
-              if labelText is in {"End Meeting for All", "Terminer la réunion pour tous", "Mettre fin à la réunion pour tous"} then
-                click itemRef
-                return labelText
-              end if
-            end if
-          end try
-        end repeat
-      end try
-    end repeat
-  end tell
-end tell
-return ""
-APPLESCRIPT
-  } 2>/dev/null || true)"
-
-  if [[ -n "$clicked_button" ]]; then
-    echo "Confirmed Zoom action: $clicked_button"
+  if "$ZOOM_AX_HELPER" press zm.meeting.leavemeeting.endMeetingButton >/dev/null 2>&1; then
+    echo "Confirmed Zoom action: End meeting for all."
     ended_for_all=1
     break
   fi
@@ -71,8 +70,8 @@ APPLESCRIPT
 done
 
 if [[ "$ended_for_all" -ne 1 ]]; then
-  echo "ERROR: Zoom's 'End Meeting for All' button was not found."
-  echo "Zoom was left open so the meeting is not silently abandoned."
+  echo "ERROR: Zoom's End Meeting for All confirmation was not found."
+  echo "Zoom was left open; use the visible confirmation dialog manually."
   exit 8
 fi
 
