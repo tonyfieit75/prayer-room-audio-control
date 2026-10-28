@@ -109,8 +109,14 @@ let legacyServiceUID = uidForDevice(named: "LC Service Send")
 let legacyRecordUID = uidForDevice(named: "LC Program Record")
 let legacyZoomReturnUID = uidForDevice(named: "LC Zoom Return")
 let micInputChannel = 2
-let micSoftwareGainDB = 12.0
+let micSoftwareGainDB = 0.0
 let micSoftwareGain = pow(10.0, micSoftwareGainDB / 20.0)
+let chromeBundleID = "com.google.Chrome"
+let chromeAppName = "Google Chrome"
+let chromeAppPath = "/Applications/Google Chrome.app"
+let zoomBundleID = "us.zoom.xos"
+let zoomAppName = "zoom.us"
+let zoomAppPath = "/Applications/zoom.us.app"
 
 func gid(from uid: String) -> String {
     guard let range = uid.range(of: ":", options: .backwards) else {
@@ -183,6 +189,18 @@ func monoCenteredMap(source: Int = 1) -> [String: Any] {
             ["dst": 1, "mc": 1, "src": source],
             ["dst": 2, "mc": 1, "src": source]
         ]
+    ]
+}
+
+func dualMonoCenteredMap(sources: [Int] = [1, 2]) -> [String: Any] {
+    [
+        "input": true,
+        "mappings": sources.flatMap { source in
+            [
+                ["dst": 1, "mc": 1, "src": source],
+                ["dst": 2, "mc": 1, "src": source]
+            ]
+        }
     ]
 }
 
@@ -331,11 +349,35 @@ func channelUID(_ subModel: [String: Any], value: Int) -> String? {
     return channels.first(where: { intValue($0["value"]) == value })?["uid"] as? String
 }
 
+func channelUID(_ subModel: [String: Any], value: String) -> String? {
+    guard let channels = subModel["channels"] as? [[String: Any]] else {
+        return nil
+    }
+    return channels.first(where: { ($0["value"] as? String) == value })?["uid"] as? String
+}
+
 func channelUIDs(_ subModel: [String: Any]) -> Set<String> {
     guard let channels = subModel["channels"] as? [[String: Any]] else {
         return []
     }
     return Set(channels.compactMap { $0["uid"] as? String })
+}
+
+func applicationChannels(_ existing: [[String: Any]]) -> [[String: Any]] {
+    var byValue: [String: [String: Any]] = [:]
+    for channel in existing {
+        if let value = channel["value"] as? String {
+            byValue[value] = channel
+        }
+    }
+
+    return ["left", "right"].map { value in
+        var channel = byValue[value] ?? [:]
+        channel["className"] = "LBSourceChannel"
+        channel["uid"] = channel["uid"] as? String ?? UUID().uuidString
+        channel["value"] = value
+        return channel
+    }
 }
 
 func wire(sourceUID: String, targetUID: String) -> [String: Any] {
@@ -396,11 +438,10 @@ func ensureScarlettSource(in subModels: inout [[String: Any]], scarlett: CoreAud
     subModels.insert(source, at: insertIndex)
 }
 
-func centerScarlettInput(in subModels: inout [[String: Any]], channel: Int) {
+func centerScarlettInputs(in subModels: inout [[String: Any]], channels selectedChannels: [Int]) {
     guard
         let sourceIndex = subModels.firstIndex(where: { ($0["className"] as? String) == "LBSourceAudioDevice" }),
         let outputIndex = subModels.firstIndex(where: { ($0["className"] as? String) == "LBOutputGroup" }),
-        let micUID = channelUID(subModels[sourceIndex], value: channel),
         let outputLeftUID = channelUID(subModels[outputIndex], value: 1),
         let outputRightUID = channelUID(subModels[outputIndex], value: 2)
     else {
@@ -412,8 +453,13 @@ func centerScarlettInput(in subModels: inout [[String: Any]], channel: Int) {
         ($0["className"] as? String) == "LBWire"
         && sourceUIDs.contains($0["sourceUID"] as? String ?? "")
     }
-    subModels.append(wire(sourceUID: micUID, targetUID: outputLeftUID))
-    subModels.append(wire(sourceUID: micUID, targetUID: outputRightUID))
+    for channel in selectedChannels {
+        guard let micUID = channelUID(subModels[sourceIndex], value: channel) else {
+            continue
+        }
+        subModels.append(wire(sourceUID: micUID, targetUID: outputLeftUID))
+        subModels.append(wire(sourceUID: micUID, targetUID: outputRightUID))
+    }
 }
 
 func disableVLCApplicationSources(in subModels: inout [[String: Any]]) {
@@ -430,6 +476,83 @@ func disableVLCApplicationSources(in subModels: inout [[String: Any]]) {
         subModels[index]["volumeMuted"] = true
         subModels[index]["muteWhenCapturing"] = true
     }
+}
+
+func applicationFileReference(path: String) -> [String: Any] {
+    var reference: [String: Any] = [
+        "path": path,
+        "pathType": "root"
+    ]
+    let url = URL(fileURLWithPath: path)
+    if FileManager.default.fileExists(atPath: path),
+       let bookmark = try? url.bookmarkData(options: [.withSecurityScope], includingResourceValuesForKeys: nil, relativeTo: nil) {
+        reference["bookmark"] = bookmark
+    }
+    return reference
+}
+
+func ensureApplicationSource(in subModels: inout [[String: Any]], bundleID: String, name: String, appPath: String, executableName: String? = nil) {
+    if let index = subModels.firstIndex(where: {
+        ($0["className"] as? String) == "LBSourceApplication"
+        && ($0["bundleID"] as? String) == bundleID
+    }) {
+        var source = subModels[index]
+        source["channels"] = applicationChannels(source["channels"] as? [[String: Any]] ?? [])
+        source["collapsed"] = false
+        source["enabled"] = true
+        source["executableName"] = executableName ?? name
+        source["fref"] = applicationFileReference(path: appPath)
+        source["muteWhenCapturing"] = false
+        source["name"] = name
+        source["volumeLevel"] = 100
+        source["volumeMuted"] = false
+        subModels[index] = source
+        return
+    }
+
+    let source: [String: Any] = [
+        "bundleID": bundleID,
+        "channels": applicationChannels([]),
+        "className": "LBSourceApplication",
+        "collapsed": false,
+        "enabled": true,
+        "executableName": executableName ?? name,
+        "fref": applicationFileReference(path: appPath),
+        "muteWhenCapturing": false,
+        "name": name,
+        "uid": UUID().uuidString,
+        "used": Date(),
+        "volumeLevel": 100,
+        "volumeMuted": false
+    ]
+    let insertIndex = subModels.firstIndex(where: { ($0["className"] as? String) == "LBSourcePassThru" })
+        ?? subModels.firstIndex(where: { ($0["className"] as? String) == "LBOutputGroup" })
+        ?? subModels.count
+    subModels.insert(source, at: insertIndex)
+}
+
+func wireStereoApplicationSource(in subModels: inout [[String: Any]], bundleID: String) {
+    guard
+        let sourceIndex = subModels.firstIndex(where: {
+            ($0["className"] as? String) == "LBSourceApplication"
+            && ($0["bundleID"] as? String) == bundleID
+        }),
+        let outputIndex = subModels.firstIndex(where: { ($0["className"] as? String) == "LBOutputGroup" }),
+        let sourceLeftUID = channelUID(subModels[sourceIndex], value: "left"),
+        let sourceRightUID = channelUID(subModels[sourceIndex], value: "right"),
+        let outputLeftUID = channelUID(subModels[outputIndex], value: 1),
+        let outputRightUID = channelUID(subModels[outputIndex], value: 2)
+    else {
+        return
+    }
+
+    let sourceUIDs = channelUIDs(subModels[sourceIndex])
+    subModels.removeAll {
+        ($0["className"] as? String) == "LBWire"
+        && sourceUIDs.contains($0["sourceUID"] as? String ?? "")
+    }
+    subModels.append(wire(sourceUID: sourceLeftUID, targetUID: outputLeftUID))
+    subModels.append(wire(sourceUID: sourceRightUID, targetUID: outputRightUID))
 }
 
 func wireOutputToMonitor(in subModels: inout [[String: Any]]) {
@@ -451,6 +574,26 @@ func wireOutputToMonitor(in subModels: inout [[String: Any]]) {
     }
     subModels.append(wire(sourceUID: outputLeftUID, targetUID: monitorLeftUID))
     subModels.append(wire(sourceUID: outputRightUID, targetUID: monitorRightUID))
+}
+
+func removeAllMonitors(in subModels: inout [[String: Any]]) {
+    let monitors = subModels.filter { ($0["className"] as? String) == "LBMonitor" }
+    let monitorUIDs = Set(monitors.compactMap { $0["uid"] as? String })
+    let monitorChannelUIDs = Set(monitors.flatMap { channelUIDs($0) })
+    subModels.removeAll { model in
+        if (model["className"] as? String) == "LBMonitor" {
+            return true
+        }
+        guard (model["className"] as? String) == "LBWire" else {
+            return false
+        }
+        let sourceUID = model["sourceUID"] as? String ?? ""
+        let targetUID = model["targetUID"] as? String ?? ""
+        return monitorUIDs.contains(sourceUID)
+            || monitorUIDs.contains(targetUID)
+            || monitorChannelUIDs.contains(sourceUID)
+            || monitorChannelUIDs.contains(targetUID)
+    }
 }
 
 @discardableResult
@@ -479,10 +622,25 @@ func patchLoopbackDeviceModel(at url: URL, scarlett: CoreAudioDevice, micInputCh
         refreshAudioDeviceReferences(in: &subModels, scarlett: scarlett)
 
         let name = item["name"] as? String ?? ""
+        if name.hasPrefix("LC ") {
+            item["volumeMuted"] = false
+            item["volumeLevel"] = 100
+            item["enabled"] = true
+        }
         if name == "LC Service Send" || name == "LC Program Record" {
+            // These are send/record buses, never local listening devices. A
+            // monitor here feeds the live mic back to the operator and can
+            // create speaker feedback. Only LC Zoom Return may be monitored.
+            removeAllMonitors(in: &subModels)
             ensureScarlettSource(in: &subModels, scarlett: scarlett)
-            centerScarlettInput(in: &subModels, channel: micInputChannel)
+            centerScarlettInputs(in: &subModels, channels: [micInputChannel])
             disableVLCApplicationSources(in: &subModels)
+        }
+        if name == "LC Program Record" {
+            ensureApplicationSource(in: &subModels, bundleID: chromeBundleID, name: chromeAppName, appPath: chromeAppPath)
+            wireStereoApplicationSource(in: &subModels, bundleID: chromeBundleID)
+            ensureApplicationSource(in: &subModels, bundleID: zoomBundleID, name: zoomAppName, appPath: zoomAppPath, executableName: "zoom.us")
+            wireStereoApplicationSource(in: &subModels, bundleID: zoomBundleID)
         }
         if name == "LC Zoom Return" {
             wireOutputToMonitor(in: &subModels)
@@ -515,7 +673,9 @@ virtualDevices[legacyRecordUID] = baseDevice(
     uid: legacyRecordUID,
     sources: [
         source(rawDref: soloInputDref, map: monoCenteredMap(source: micInputChannel), volume: micSoftwareGain),
-        source(rawDref: loopbackDref(uid: legacyRecordUID, input: false, outputDevice: true), map: stereoInputMap()),
+        appSource(bundleID: chromeBundleID, name: chromeAppName),
+        appSource(bundleID: zoomBundleID, name: zoomAppName),
+        source(rawDref: loopbackDref(uid: legacyServiceUID, input: false, outputDevice: true), map: stereoInputMap()),
         source(rawDref: loopbackDref(uid: legacyZoomReturnUID, input: false, outputDevice: true), map: stereoInputMap(), volume: 0.8)
     ]
 )
@@ -550,8 +710,8 @@ try output.write(to: prefsURL, options: .atomic)
 let devicesModelBackupURL = try patchLoopbackDeviceModel(at: devicesModelURL, scarlett: scarlettSolo, micInputChannel: micInputChannel)
 
 print("Configured visible Loopback home-office devices:")
-print("- LC Service Send: repaired to Scarlett Solo input \(micInputChannel) + \(Int(micSoftwareGainDB)) dB mic boost + direct music pass-through")
-print("- LC Program Record: repaired to Scarlett Solo input \(micInputChannel) + \(Int(micSoftwareGainDB)) dB mic boost + direct music pass-through + Zoom return")
+print("- LC Service Send: repaired to Scarlett Solo input \(micInputChannel), copied to L/R at unity gain + direct music pass-through")
+print("- LC Program Record: repaired to Scarlett Solo input \(micInputChannel), copied to L/R at unity gain + Google Chrome + Zoom app + LC Service Send music + Zoom return")
 print("- LC Zoom Return: repaired to Scarlett Solo outputs/headphones")
 print("Detected Scarlett Solo: \(scarlettSolo.name) | \(scarlettSolo.uid)")
 print("Engine backup: \(backupURL.path)")
