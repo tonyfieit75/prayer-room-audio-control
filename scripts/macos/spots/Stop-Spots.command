@@ -4,6 +4,12 @@ set -euo pipefail
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 STATE_DIR="${HOME}/Library/Application Support/Le Cri Du Soir/spots"
 
+# The weekday 7:00 PM workflow and manual launchers can run the controller as
+# named launchd jobs. Remove those owners first; otherwise a job can remain
+# alive after its child audio PIDs are killed and start playback again.
+launchctl remove org.lecridusoir.spots.service >/dev/null 2>&1 || true
+launchctl remove org.lecridusoir.spots.manual >/dev/null 2>&1 || true
+
 stop_pid_file() {
   local path="$1"
   local signal="${2:-TERM}"
@@ -62,6 +68,13 @@ while IFS= read -r orphan_pid; do
   esac
   [ "$orphan_pid" = "$$" ] || kill "$orphan_pid" >/dev/null 2>&1 || true
 done < <(pgrep -f "/Le Cri Du Soir/Spots Runtime/Play-Fin-Service.command" 2>/dev/null || true)
+
+while IFS= read -r orphan_pid; do
+  case "$orphan_pid" in
+    ''|*[!0-9]*) continue ;;
+  esac
+  [ "$orphan_pid" = "$$" ] || kill "$orphan_pid" >/dev/null 2>&1 || true
+done < <(pgrep -f "/Le Cri Du Soir/Spots Runtime/Start-Spots.command" 2>/dev/null || true)
 
 # Also stop any older Le Cri background session before the Spots system was installed.
 LEGACY_STOP="${SCRIPT_DIR}/../Stop-BackgroundMusic.command"
