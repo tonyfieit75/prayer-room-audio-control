@@ -8,8 +8,16 @@ mkdir -p "${RUNTIME_ROOT}"
 cp -f "${SCRIPT_DIR}/OBS-Start-Recording.command" "${RUNTIME_ROOT}/OBS-Start-Recording.command"
 cp -f "${SCRIPT_DIR}/OBS-Stop-Recording.command" "${RUNTIME_ROOT}/OBS-Stop-Recording.command"
 cp -f "${SCRIPT_DIR}/Invoke-OBS-WebSocket-Recording.command" "${RUNTIME_ROOT}/Invoke-OBS-WebSocket-Recording.command"
+cp -f "${SCRIPT_DIR}/OBS-Start-Streaming.command" "${RUNTIME_ROOT}/OBS-Start-Streaming.command"
+cp -f "${SCRIPT_DIR}/OBS-Stop-Streaming.command" "${RUNTIME_ROOT}/OBS-Stop-Streaming.command"
+cp -f "${SCRIPT_DIR}/OBS-Start-Virtual-Camera.command" "${RUNTIME_ROOT}/OBS-Start-Virtual-Camera.command"
+cp -f "${SCRIPT_DIR}/OBS-Stop-Virtual-Camera.command" "${RUNTIME_ROOT}/OBS-Stop-Virtual-Camera.command"
 chmod +x "${RUNTIME_ROOT}/OBS-Start-Recording.command" \
   "${RUNTIME_ROOT}/OBS-Stop-Recording.command" \
+  "${RUNTIME_ROOT}/OBS-Start-Streaming.command" \
+  "${RUNTIME_ROOT}/OBS-Stop-Streaming.command" \
+  "${RUNTIME_ROOT}/OBS-Start-Virtual-Camera.command" \
+  "${RUNTIME_ROOT}/OBS-Stop-Virtual-Camera.command" \
   "${RUNTIME_ROOT}/Invoke-OBS-WebSocket-Recording.command"
 export REPO_ROOT RUNTIME_ROOT
 
@@ -159,6 +167,10 @@ folder_page = {
         "0,0": back_action(),
         "1,0": open_action("Start\nRec", "#ff595e", "Start-OBS-Recording", "OBS-Start-Recording.command"),
         "2,0": open_action("Stop\nRec", "#80ed99", "Stop-OBS-Recording", "OBS-Stop-Recording.command"),
+        "3,0": open_action("Start\nStream", "#e63946", "Start-OBS-Streaming", "OBS-Start-Streaming.command"),
+        "4,0": open_action("Stop\nStream", "#52b788", "Stop-OBS-Streaming", "OBS-Stop-Streaming.command"),
+        "1,1": open_action("VCam\nOn", "#2d8cff", "Start-OBS-Virtual-Camera", "OBS-Start-Virtual-Camera.command"),
+        "2,1": open_action("VCam\nOff", "#8ecae6", "Stop-OBS-Virtual-Camera", "OBS-Stop-Virtual-Camera.command"),
     }, "Type": "Keypad"}],
     "Icon": "", "Name": "OBS Recording",
 }

@@ -3,9 +3,9 @@ set -euo pipefail
 
 ACTION="${1:-status}"
 case "$ACTION" in
-  start|stop|status) ;;
+  start|stop|start-stream|stop-stream|start-vcam|stop-vcam|status) ;;
   *)
-    echo "Usage: Invoke-OBS-WebSocket-Recording.command start|stop|status"
+    echo "Usage: Invoke-OBS-WebSocket-Recording.command start|stop|start-stream|stop-stream|start-vcam|stop-vcam|status"
     exit 1
     ;;
 esac
@@ -163,8 +163,14 @@ try:
             stream_active = bool(stream_status.get("outputActive"))
         except Exception:
             stream_active = False
+        try:
+            vcam_status = request(sock, "GetVirtualCamStatus")
+            vcam_active = bool(vcam_status.get("outputActive"))
+        except Exception:
+            vcam_active = False
         print("OBS recording status: running" if active else "OBS recording status: stopped")
         print("OBS streaming status: running" if stream_active else "OBS streaming status: stopped")
+        print("OBS Virtual Camera status: running" if vcam_active else "OBS Virtual Camera status: stopped")
     elif action == "start":
         if active:
             print("OBS is already recording.")
@@ -180,6 +186,34 @@ try:
             print("Stopped OBS recording.")
             if output_path:
                 print(output_path)
+    elif action == "start-stream":
+        status = request(sock, "GetStreamStatus")
+        if bool(status.get("outputActive")):
+            print("OBS is already streaming.")
+        else:
+            request(sock, "StartStream")
+            print("Started OBS streaming.")
+    elif action == "stop-stream":
+        status = request(sock, "GetStreamStatus")
+        if not bool(status.get("outputActive")):
+            print("OBS streaming is already stopped.")
+        else:
+            request(sock, "StopStream")
+            print("Stopped OBS streaming.")
+    elif action == "start-vcam":
+        status = request(sock, "GetVirtualCamStatus")
+        if bool(status.get("outputActive")):
+            print("OBS Virtual Camera is already running.")
+        else:
+            request(sock, "StartVirtualCam")
+            print("Started OBS Virtual Camera.")
+    elif action == "stop-vcam":
+        status = request(sock, "GetVirtualCamStatus")
+        if not bool(status.get("outputActive")):
+            print("OBS Virtual Camera is already stopped.")
+        else:
+            request(sock, "StopVirtualCam")
+            print("Stopped OBS Virtual Camera.")
 finally:
     sock.close()
 PY
