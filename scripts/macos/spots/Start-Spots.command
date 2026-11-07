@@ -81,7 +81,10 @@ BACKGROUND_PID_FILE="${STATE_DIR}/background.pid"
 SPOT_PID_FILE="${STATE_DIR}/spot.pid"
 STATUS_FILE="${STATE_DIR}/status"
 
-BACKGROUND_VOLUME="${SPOTS_BACKGROUND_VOLUME:-20}"
+# The worship file averages about -20 dBFS. At the old 20% setting it reached
+# Zoom near -34 dBFS and was intermittently gated as background noise. Keep the
+# spoken spot at full level while sending a clearly detectable music bed.
+BACKGROUND_VOLUME="${SPOTS_BACKGROUND_VOLUME:-45}"
 SPOT_VOLUME="${SPOTS_SPOT_VOLUME:-100}"
 STARTUP_DELAY="${SPOTS_STARTUP_DELAY_SECONDS:-2}"
 SPOT_DURATION="${SPOTS_DURATION_SECONDS:-32}"

@@ -20,18 +20,6 @@ fi
 "${SCRIPT_DIR}/Stop-BackgroundMusic.command" >/dev/null 2>&1 || true
 sleep 2
 
-open "$ZOOM_MEETING_URL" >/dev/null 2>&1 || true
-nohup "${SCRIPT_DIR}/Auto-Join-Zoom.command" >/tmp/lc-zoom-auto-join.log 2>&1 &
-disown "$!" 2>/dev/null || true
-
-if [ -x "${SPOTS_RUNTIME}/Start-Spots.command" ]; then
-  launchctl remove org.lecridusoir.spots.service >/dev/null 2>&1 || true
-  launchctl submit -l org.lecridusoir.spots.service -- /usr/bin/env \
-    SPOTS_AUDIO_DIR="${SPOTS_RUNTIME}/audio" \
-    SPOTS_BACKGROUND_FILE="${SPOTS_RUNTIME}/audio/worship sounds.mp3" \
-    "${SPOTS_RUNTIME}/Start-Spots.command" today
-fi
-
 # Arm the 8:00 PM transition before any GUI automation. AppleScript access to
 # OBS/Zoom can time out, but that must never prevent music from stopping or the
 # start-service announcement from playing.
@@ -46,4 +34,22 @@ sleep 4
 "${SCRIPT_DIR}/Start-OBS-Virtual-Camera.command" || \
   echo "Warning: OBS virtual-camera automation failed; the 8:00 PM audio transition remains armed." >&2
 
-echo "Zoom, Spot Today, and the countdown are ready; Spots audio is scheduled to stop at 8:00 PM Central."
+# OBS and its countdown must be ready before Zoom joins so Zoom receives the
+# virtual camera from the first frame. Auto-start video only presses Zoom's
+# explicit Start Video control; it never toggles an already-running camera off.
+open "$ZOOM_MEETING_URL" >/dev/null 2>&1 || true
+nohup /bin/bash -c '"$1" && "$2"' _ \
+  "${SCRIPT_DIR}/Auto-Join-Zoom.command" \
+  "${SCRIPT_DIR}/Auto-Start-Zoom-Video.command" \
+  >/tmp/lc-zoom-auto-join.log 2>&1 &
+disown "$!" 2>/dev/null || true
+
+if [ -x "${SPOTS_RUNTIME}/Start-Spots.command" ]; then
+  launchctl remove org.lecridusoir.spots.service >/dev/null 2>&1 || true
+  launchctl submit -l org.lecridusoir.spots.service -- /usr/bin/env \
+    SPOTS_AUDIO_DIR="${SPOTS_RUNTIME}/audio" \
+    SPOTS_BACKGROUND_FILE="${SPOTS_RUNTIME}/audio/worship sounds.mp3" \
+    "${SPOTS_RUNTIME}/Start-Spots.command" today
+fi
+
+echo "Zoom, camera, Spot Today, and the countdown are ready; Spots audio is scheduled to stop at 8:00 PM Central."
