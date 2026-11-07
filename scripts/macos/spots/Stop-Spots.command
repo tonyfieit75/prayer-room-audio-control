@@ -5,10 +5,13 @@ SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 STATE_DIR="${HOME}/Library/Application Support/Le Cri Du Soir/spots"
 
 # The weekday 7:00 PM workflow and manual launchers can run the controller as
-# named launchd jobs. Remove those owners first; otherwise a job can remain
-# alive after its child audio PIDs are killed and start playback again.
-launchctl remove org.lecridusoir.spots.service >/dev/null 2>&1 || true
-launchctl remove org.lecridusoir.spots.manual >/dev/null 2>&1 || true
+# named launchd jobs. Remove those owners first for a real stop request;
+# Start-Spots sets SPOTS_PRESERVE_LAUNCHD_JOB while cleaning an older session so
+# it cannot accidentally terminate its own newly submitted 7:00 PM job.
+if [ "${SPOTS_PRESERVE_LAUNCHD_JOB:-0}" != "1" ]; then
+  launchctl remove org.lecridusoir.spots.service >/dev/null 2>&1 || true
+  launchctl remove org.lecridusoir.spots.manual >/dev/null 2>&1 || true
+fi
 
 stop_pid_file() {
   local path="$1"

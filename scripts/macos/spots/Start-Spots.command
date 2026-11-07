@@ -72,7 +72,7 @@ if [ "${SPOTS_DRY_RUN:-0}" = "1" ]; then
   exit 0
 fi
 
-"${SCRIPT_DIR}/Stop-Spots.command" >/dev/null 2>&1 || true
+SPOTS_PRESERVE_LAUNCHD_JOB=1 "${SCRIPT_DIR}/Stop-Spots.command" >/dev/null 2>&1 || true
 
 STATE_DIR="${HOME}/Library/Application Support/Le Cri Du Soir/spots"
 mkdir -p "$STATE_DIR"
