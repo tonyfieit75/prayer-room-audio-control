@@ -3,7 +3,15 @@ set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 REPO_ROOT="$(cd "${SCRIPT_DIR}/../.." && pwd)"
-export REPO_ROOT
+RUNTIME_ROOT="${HOME}/Library/Application Support/Le Cri Du Soir/OBS Recording Runtime"
+mkdir -p "${RUNTIME_ROOT}"
+cp -f "${SCRIPT_DIR}/OBS-Start-Recording.command" "${RUNTIME_ROOT}/OBS-Start-Recording.command"
+cp -f "${SCRIPT_DIR}/OBS-Stop-Recording.command" "${RUNTIME_ROOT}/OBS-Stop-Recording.command"
+cp -f "${SCRIPT_DIR}/Invoke-OBS-WebSocket-Recording.command" "${RUNTIME_ROOT}/Invoke-OBS-WebSocket-Recording.command"
+chmod +x "${RUNTIME_ROOT}/OBS-Start-Recording.command" \
+  "${RUNTIME_ROOT}/OBS-Stop-Recording.command" \
+  "${RUNTIME_ROOT}/Invoke-OBS-WebSocket-Recording.command"
+export REPO_ROOT RUNTIME_ROOT
 
 osascript -e 'tell application "Stream Deck" to quit' >/dev/null 2>&1 || true
 osascript -e 'tell application "Elgato Stream Deck" to quit' >/dev/null 2>&1 || true
@@ -20,6 +28,7 @@ from datetime import datetime
 from pathlib import Path
 
 repo = Path(os.environ["REPO_ROOT"]).resolve()
+runtime = Path(os.environ["RUNTIME_ROOT"]).resolve()
 profiles_root = Path.home() / "Library/Application Support/com.elgato.StreamDeck/ProfilesV3"
 profile_manifest = sorted(profiles_root.glob("*.sdProfile/manifest.json"))[0]
 profile_root = profile_manifest.parent
@@ -70,7 +79,7 @@ def launcher(name, script_name):
     executable_dir = app / "Contents/MacOS"
     executable_dir.mkdir(parents=True)
     executable = executable_dir / "launch"
-    target = repo / "scripts/macos" / script_name
+    target = runtime / script_name
     executable.write_text(f'#!/bin/bash\nexec "{target}" > "/tmp/lecri-{name.lower()}.log" 2>&1\n')
     executable.chmod(0o755)
     (app / "Contents/Info.plist").write_bytes(plistlib.dumps({
