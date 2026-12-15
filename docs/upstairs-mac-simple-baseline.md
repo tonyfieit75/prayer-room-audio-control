@@ -2,9 +2,18 @@
 
 ## Purpose
 
-This is the first-stage Mac replacement for the existing upstairs Windows prayer-room computer. It intentionally excludes Stream Deck, music/spots, scheduled service automation, Synergy, and automated Zoom shutdown.
+This is the first-stage Mac replacement for the existing upstairs Windows Sunday-service computer. It intentionally excludes Stream Deck, music/spots, scheduled service automation, Synergy, and automated Zoom shutdown.
 
-The Windows computer remains available as a fallback until the Mac passes a complete 90-minute service test and at least one supervised live service.
+## Separate systems
+
+The Le Cri Du Soir installation consists of two independent systems:
+
+- **Office Mac:** Le Cri Du Soir service, Monday through Friday. Its automation, music, spots, countdown, Stream Deck configuration and schedules remain on the office Mac.
+- **Upstairs MacBook Neo:** Sunday sanctuary service only. It uses the Scarlett 4i4, Zoom, OBS, REAPER, Loopback, Fosi amplifier and ceiling speakers with manual operation.
+
+Do not copy office launch agents, weekday schedules, media automation, Stream Deck profiles, Synergy configuration or office-specific Loopback files to the upstairs Mac. The shared repository is a source of documentation and selected assets, not permission to clone the complete office configuration.
+
+The upstairs Windows computer remains available as a fallback until the Mac passes a complete 90-minute Sunday-service test and at least one supervised Sunday service.
 
 ## Confirmed hardware
 
@@ -196,7 +205,7 @@ If audio crackles or pauses:
 
 ## Acceptance requirements
 
-The Mac is ready to replace Windows only after:
+The upstairs Mac is ready to replace the upstairs Windows Sunday-service computer only after:
 
 - A complete 90-minute test has no audio dropouts
 - A remote Zoom participant hears the microphone clearly
@@ -206,5 +215,5 @@ The Mac is ready to replace Windows only after:
 - OBS records the full program
 - REAPER records the full program independently
 - OBS Virtual Camera remains stable
-- The Windows computer remains immediately available during the first supervised Mac service
+- The upstairs Windows computer remains immediately available during the first supervised Sunday service
 

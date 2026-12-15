@@ -4,7 +4,9 @@ Give the text below to Codex running on the new upstairs Mac.
 
 ---
 
-Configure this Mac as the simple Le Cri Du Soir upstairs sanctuary system by following `docs/upstairs-mac-simple-baseline.md` from the `prayer-room-audio-control` repository.
+Configure this Mac as the simple Le Cri Du Soir upstairs sanctuary system for **Sunday service only** by following `docs/upstairs-mac-simple-baseline.md` from the `prayer-room-audio-control` repository.
+
+This Mac is a separate system from the office Mac. The office Mac continues to operate Le Cri Du Soir Monday through Friday. Do not import, alter or disable anything on the office Mac.
 
 Scope is strictly limited to:
 
@@ -27,6 +29,7 @@ Do not install or configure:
 - Automated Zoom meeting shutdown
 - Synergy
 - Scheduled service automation
+- Office Mac launch agents, weekday configuration or office-specific Loopback preference files
 
 Safety requirements:
 
@@ -37,8 +40,9 @@ Safety requirements:
 5. Never include Zoom return audio in the Zoom microphone device.
 6. Keep OBS and REAPER monitoring off.
 7. Do not play test audio or start a Zoom call without the user's approval.
-8. Do not remove or modify the working Windows system.
+8. Do not remove or modify the working upstairs Windows system until the Sunday Mac setup passes acceptance testing.
 9. Do not claim completion until a remote two-device Zoom test and recording review have passed.
+10. Do not clone the complete office Mac configuration. Recreate only the approved Sunday-service components listed in this prompt.
 
 Required Loopback devices:
 
