@@ -1,5 +1,10 @@
 # Prayer Room Audio Control
 
+## Current Mac production documentation
+
+- [Home-office Farrago and Audio Hijack phase](docs/home-office-farrago-audio-hijack-phase-2026-12-18.md)
+- [Upstairs Sunday Mac Audio Hijack and Farrago deployment prompt](docs/upstairs-audio-hijack-farrago-deployment-prompt.md)
+
 This workspace is for a Windows prayer/conference setup using:
 
 - OBS Studio
