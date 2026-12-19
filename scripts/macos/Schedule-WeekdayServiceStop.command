@@ -6,6 +6,7 @@ echo "$(date '+%Y-%m-%d %H:%M:%S %Z') — 8:00 PM transition watcher started."
 
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 SPOTS_RUNTIME="${HOME}/Library/Application Support/Le Cri Du Soir/Spots Runtime"
+PRODUCTION_RUNTIME="${HOME}/Library/Application Support/Le Cri Du Soir/production"
 PID_FILE="/tmp/lc-weekday-service-stop.pid"
 
 if [ -f "$PID_FILE" ]; then
@@ -32,12 +33,14 @@ while true; do
     if [ -x "${SPOTS_RUNTIME}/Stop-Spots.command" ]; then
       "${SPOTS_RUNTIME}/Stop-Spots.command" >/dev/null 2>&1 || true
     fi
+    if [ -x "${PRODUCTION_RUNTIME}/farrago_control.rb" ]; then
+      /usr/bin/ruby "${PRODUCTION_RUNTIME}/farrago_control.rb" stop >/dev/null 2>&1 || true
+    fi
     launchctl remove org.lecridusoir.spots.service >/dev/null 2>&1 || true
     launchctl remove org.lecridusoir.spots.manual >/dev/null 2>&1 || true
     "${SCRIPT_DIR}/Stop-BackgroundMusic.command" >/dev/null 2>&1 || true
-    if [ -x "${SPOTS_RUNTIME}/Play-Start-Service.command" ]; then
-      if START_SERVICE_FILE="${SPOTS_RUNTIME}/audio/startServiceAudio.mp3" \
-        "${SPOTS_RUNTIME}/Play-Start-Service.command"; then
+    if [ -x "${PRODUCTION_RUNTIME}/farrago_control.rb" ]; then
+      if /usr/bin/ruby "${PRODUCTION_RUNTIME}/farrago_control.rb" start; then
         echo "$(date '+%Y-%m-%d %H:%M:%S %Z') — Start-service announcement completed."
       else
         echo "$(date '+%Y-%m-%d %H:%M:%S %Z') — ERROR: Start-service announcement failed." >&2

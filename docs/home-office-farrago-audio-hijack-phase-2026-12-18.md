@@ -90,7 +90,9 @@ The scheduler was verified loaded and watching all weekday calendar triggers. It
 
 ## Next integration phase
 
-After a successful service, integrate the validated Farrago controller and ducked Audio Hijack program path into the existing 7:00-8:00 PM automation. Preserve a rollback copy of the legacy Spots Runtime and test the transition outside service hours.
+The integration is now installed. Before the 7:00 PM automation opens Zoom, `Ensure-Production-Audio.command` validates Loopback, applies stable clean-voice mode, and confirms both Audio Hijack sessions are running. It then starts Farrago Spot Today. At 8:00 PM the transition stops Farrago and plays the managed start-service tile.
+
+Following a live voice-wobble incident, Speech Denoise and Simple Compressor were bypassed. Scarlett input 2 remains centered, ducking remains active, and `LC Service Send` receives only the combined `LC Ducked Music` path. Direct processed-mic and hardware-mic sources stay muted in the Zoom send.
 
 ## Safety rules
 

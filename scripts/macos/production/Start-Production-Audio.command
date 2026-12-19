@@ -2,6 +2,7 @@
 set -u
 
 LOG_DIR="$HOME/Library/Logs/Le Cri Du Soir"
+SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 mkdir -p "$LOG_DIR"
 
 /usr/bin/open -gj -a "/Applications/Loopback.app"
@@ -17,6 +18,8 @@ done
 
 /usr/bin/open -gj -a "/Applications/Audio Hijack.app"
 /bin/sleep 2
+/usr/bin/open -g -a "/Applications/Audio Hijack.app" "$SCRIPT_DIR/voice_clean.ahcommand"
+/bin/sleep 1
 /usr/bin/open -gj -a "/Applications/Farrago.app"
 /usr/bin/open -gj -a "/Applications/Elgato Stream Deck.app"
 

@@ -3,6 +3,7 @@ set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 SPOTS_RUNTIME="${HOME}/Library/Application Support/Le Cri Du Soir/Spots Runtime"
+PRODUCTION_RUNTIME="${HOME}/Library/Application Support/Le Cri Du Soir/production"
 ZOOM_MEETING_CONFIG="${HOME}/Library/Application Support/Le Cri Du Soir/zoom-meeting-url"
 ZOOM_MEETING_URL="${LE_CRI_ZOOM_MEETING_URL:-}"
 if [ -z "$ZOOM_MEETING_URL" ] && [ -f "$ZOOM_MEETING_CONFIG" ]; then
@@ -12,6 +13,15 @@ if [ -z "$ZOOM_MEETING_URL" ]; then
   echo "Zoom meeting URL is not configured: ${ZOOM_MEETING_CONFIG}" >&2
   exit 7
 fi
+
+# Validate the complete microphone/music path before Zoom opens. This forces
+# stable clean voice (no RNNoise/compressor warble), confirms both Audio Hijack
+# sessions are running, and fails closed instead of starting a broken service.
+if [ ! -x "${PRODUCTION_RUNTIME}/Ensure-Production-Audio.command" ]; then
+  echo "Production audio health check is missing." >&2
+  exit 8
+fi
+"${PRODUCTION_RUNTIME}/Ensure-Production-Audio.command"
 
 # Clear any earlier music or Spots session before the 7:00 PM program starts.
 if [ -x "${SPOTS_RUNTIME}/Stop-Spots.command" ]; then
@@ -44,12 +54,13 @@ nohup /bin/bash -c '"$1" && "$2"' _ \
   >/tmp/lc-zoom-auto-join.log 2>&1 &
 disown "$!" 2>/dev/null || true
 
-if [ -x "${SPOTS_RUNTIME}/Start-Spots.command" ]; then
+if [ -x "${PRODUCTION_RUNTIME}/farrago_control.rb" ]; then
   launchctl remove org.lecridusoir.spots.service >/dev/null 2>&1 || true
-  launchctl submit -l org.lecridusoir.spots.service -- /usr/bin/env \
-    SPOTS_AUDIO_DIR="${SPOTS_RUNTIME}/audio" \
-    SPOTS_BACKGROUND_FILE="${SPOTS_RUNTIME}/audio/worship sounds.mp3" \
-    "${SPOTS_RUNTIME}/Start-Spots.command" today
+  launchctl submit -l org.lecridusoir.spots.service -- \
+    /usr/bin/ruby "${PRODUCTION_RUNTIME}/farrago_control.rb" today
+else
+  echo "Farrago Spot Today controller is missing." >&2
+  exit 9
 fi
 
 echo "Zoom, camera, Spot Today, and the countdown are ready; Spots audio is scheduled to stop at 8:00 PM Central."

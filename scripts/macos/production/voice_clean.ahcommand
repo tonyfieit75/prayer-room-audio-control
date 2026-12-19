@@ -1,0 +1,16 @@
+let voice = app.sessionWithName("LC Voice Processing");
+voice.blockWithName("Speech Denoise").disabled = true;
+voice.blockWithName("Simple Compressor").disabled = true;
+voice.blockWithName("Output Device").disabled = false;
+if (!voice.running) voice.start();
+
+let ducking = app.sessionWithName("LC Background Music Ducking");
+ducking.blockWithName("LC Processed Mic").disabled = false;
+ducking.blockWithName("LC Music Input").disabled = false;
+ducking.blockWithName("Voice-over-Music Ducking").disabled = false;
+ducking.blockWithName("Output Device").disabled = false;
+if (!ducking.running) ducking.start();
+
+let report = "voice-clean|voice=" + voice.running + "|ducking=" + ducking.running;
+app.runShellCommand("/bin/echo " + app.shellEscapeArgument(report) + " > /tmp/lecri-production-audio-health.txt");
+

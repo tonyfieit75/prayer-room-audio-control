@@ -1,6 +1,11 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
+PRODUCTION_RUNTIME="${HOME}/Library/Application Support/Le Cri Du Soir/production"
+if [ -x "${PRODUCTION_RUNTIME}/farrago_control.rb" ]; then
+  /usr/bin/ruby "${PRODUCTION_RUNTIME}/farrago_control.rb" stop >/dev/null 2>&1 || true
+fi
+
 osascript <<'APPLESCRIPT' >/dev/null 2>&1 || true
 tell application "VLC"
   try
