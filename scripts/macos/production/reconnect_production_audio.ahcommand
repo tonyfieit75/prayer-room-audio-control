@@ -1,0 +1,15 @@
+let ducking = app.sessionWithName("LC Background Music Ducking");
+let voice = app.sessionWithName("LC Voice Processing");
+if (ducking.running) ducking.stop();
+if (voice.running) voice.stop();
+voice.blockWithName("Speech Denoise").disabled = true;
+voice.blockWithName("Simple Compressor").disabled = true;
+voice.blockWithName("Output Device").disabled = false;
+voice.start();
+ducking.blockWithName("LC Processed Mic").disabled = false;
+ducking.blockWithName("LC Music Input").disabled = false;
+ducking.blockWithName("Voice-over-Music Ducking").disabled = false;
+ducking.blockWithName("Output Device").disabled = false;
+ducking.start();
+let report = "reconnected|voice=" + voice.running + "|ducking=" + ducking.running;
+app.runShellCommand("/bin/echo " + app.shellEscapeArgument(report) + " > /tmp/lecri-production-audio-reconnect.txt");
